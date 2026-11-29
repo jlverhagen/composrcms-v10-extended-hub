@@ -9,6 +9,8 @@ import unittest
 PHP = os.environ.get('PHP_BINARY') or shutil.which('php')
 BUILDER = Path(__file__).resolve().parents[1] / 'publisher/build_addon_tars.php'
 EXCLUDED = 'composr_homesite_support_credits'
+EXCLUDED_SPREADSHEET = 'excel_support'
+EXCLUDED_NESTED_CSV = 'nested_cpf_csv_lists'
 
 
 @unittest.skipUnless(PHP, 'PHP CLI required')
@@ -37,11 +39,12 @@ function read_addon_info($id, ...$args) {
       'licence'=>'fixture', 'description'=>'fixture');
 }
 function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
-  $version, $category, $copyright, $licence, $description, $stage, $unused, $source) {
+  $version, $category, $copyright, $licence, $description, $stage, $unused, $source, $metadata_mtime) {
+    if ($metadata_mtime !== 0) throw new RuntimeException('Metadata timestamp was not fixed');
     file_put_contents(get_custom_file_base().'/'.$stage.'/'.$filename, 'fixture');
 }
 ''')
-        for name in ('fixture', EXCLUDED):
+        for name in ('fixture', EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV):
             (registry / (name + '.php')).write_text('<?php\n')
         (self.source / 'payload.txt').write_text('fixture')
 
@@ -50,15 +53,19 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
             str(self.source), str(self.output), *ids], capture_output=True, text=True, timeout=20)
 
     def test_explicit_excluded_request_stops_before_source_execution(self):
-        result = self.run_builder(EXCLUDED)
-        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
-        self.assertIn('excluded by Extended maintenance policy', result.stderr)
-        self.assertEqual(list(self.output.iterdir()), [])
+        for addon in (EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV):
+            with self.subTest(addon=addon):
+                result = self.run_builder(addon)
+                self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                self.assertIn('excluded by Extended maintenance policy', result.stderr)
+                self.assertEqual(list(self.output.iterdir()), [])
 
     def test_mixed_request_is_rejected_without_partial_build(self):
-        result = self.run_builder('fixture', EXCLUDED)
-        self.assertEqual(result.returncode, 2)
-        self.assertEqual(list(self.output.iterdir()), [])
+        for addon in (EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV):
+            with self.subTest(addon=addon):
+                result = self.run_builder('fixture', addon)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(list(self.output.iterdir()), [])
 
     def test_automatic_selection_skips_excluded_registry(self):
         result = self.run_builder()
@@ -67,6 +74,8 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
         self.assertEqual(result.stdout.strip(), 'fixture-10.x.tar')
         self.assertEqual((self.output / 'fixture-10.x.tar').read_text(), 'fixture')
         self.assertFalse(any(EXCLUDED in p.name for p in self.output.iterdir()))
+        self.assertFalse(any(EXCLUDED_SPREADSHEET in p.name for p in self.output.iterdir()))
+        self.assertFalse(any(EXCLUDED_NESTED_CSV in p.name for p in self.output.iterdir()))
 
     def test_explicit_maintained_addon_still_builds(self):
         result = self.run_builder('fixture')
@@ -74,6 +83,16 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
         self.assertEqual(result.stderr, '')
         self.assertTrue((self.output / 'fixture-10.x.tar').is_file())
 
+    def test_old_core_without_metadata_timestamp_is_rejected(self):
+        path = self.source / 'sources/addons2.php'
+        content = path.read_text().replace(', $source, $metadata_mtime)', ', $source)')
+        path.write_text(content)
+        result = self.run_builder('fixture')
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('lacks generated metadata timestamp support', result.stderr)
+        self.assertFalse((self.output / 'fixture-10.x.tar').exists())
+
 
 if __name__ == '__main__':
     unittest.main()
+
