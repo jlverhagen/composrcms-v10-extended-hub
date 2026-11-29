@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 31 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 32 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -94,3 +94,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `amazon_affiliate_sales` is queued as entry 30 after installed CMS/Tempcode checks on native CLI PHP 8.2–8.5 and PHP 8.2 FPM (#106). Source is unchanged. The external Amazon widget was not loaded; provider availability is unverified. No new release is implied by this update.
 
 `analysr` is queued as entry 31 after PHP 8.2–8.5 cache/fallback/Tempcode checks (#107). Minimum Core ancestry now requires `fe1d043f820a04a3b9fba44647cd3c1e8fa8b728`, containing the verified cache validation correction. External Alexa availability remains unverified; published alpha.26 assets are unchanged.
+
+`antispam_question` is queued as entry 32 after unchanged-source PHP 8.2–8.5 adapter/native CMS SQL checks and installed PHP8.2 FPM checks (#109). It is a site-customized example; no live join/probation policy claim. See the pinned Core reconciliation. Published alpha.26 assets and signed25 catalogue remain unchanged.
