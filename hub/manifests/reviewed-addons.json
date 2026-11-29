@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "reviewed_core_commit": "6ce929b9ccaec798a7eab645cfbc68d5280bf1b1",
+  "php_tested": [
+    "8.2",
+    "8.3",
+    "8.4",
+    "8.5"
+  ],
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/6ce929b9ccaec798a7eab645cfbc68d5280bf1b1/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
+  "excluded": [
+    "excel_support",
+    "nested_cpf_csv_lists",
+    "composr_homesite_support_credits"
+  ],
+  "addons": [
+    {
+      "id": "better_mail",
+      "name": "Better Mail"
+    },
+    {
+      "id": "cloudinary",
+      "name": "Cloudinary"
+    },
+    {
+      "id": "composr_homesite",
+      "name": "Composr homesite tools"
+    },
+    {
+      "id": "content_read_tracking",
+      "name": "Content Read Tracking"
+    },
+    {
+      "id": "facebook_support",
+      "name": "Facebook Support"
+    },
+    {
+      "id": "free_article_import",
+      "name": "Free Article Import"
+    },
+    {
+      "id": "gallery_syndication",
+      "name": "Gallery Syndication"
+    },
+    {
+      "id": "geshi",
+      "name": "GeSHi"
+    },
+    {
+      "id": "getid3",
+      "name": "getID3"
+    },
+    {
+      "id": "image_slider",
+      "name": "Image Slider"
+    },
+    {
+      "id": "image_syndication",
+      "name": "Image Syndication"
+    },
+    {
+      "id": "less",
+      "name": "LESS"
+    },
+    {
+      "id": "locations_catalogues",
+      "name": "Location Catalogues"
+    },
+    {
+      "id": "multi_domain_login",
+      "name": "Multi-domain Login"
+    },
+    {
+      "id": "openid",
+      "name": "OpenID"
+    },
+    {
+      "id": "related_members",
+      "name": "Related Members"
+    },
+    {
+      "id": "sortable_tables",
+      "name": "Sortable Tables"
+    },
+    {
+      "id": "tag_cloud",
+      "name": "Tag Cloud"
+    },
+    {
+      "id": "testing_platform",
+      "name": "Testing Platform"
+    },
+    {
+      "id": "theme_debug",
+      "name": "Theme Debug"
+    },
+    {
+      "id": "top_posters",
+      "name": "Top Posters"
+    },
+    {
+      "id": "trickstr",
+      "name": "Trickstr"
+    },
+    {
+      "id": "twitter_support",
+      "name": "Twitter Support"
+    },
+    {
+      "id": "user_simple_csv_sync",
+      "name": "User Simple CSV Sync"
+    },
+    {
+      "id": "webdav",
+      "name": "WebDAV"
+    }
+  ],
+  "known_limitations": {
+    "composr_homesite": "Legacy operational/deployment tools were not executed; no blanket homesite deployment approval.",
+    "facebook_support": "Legacy provider/API availability and live OAuth remain unverified.",
+    "gallery_syndication": "Legacy YouTube provider is documented as nonfunctional; Vimeo HTTP transport follow-up #92 remains.",
+    "image_syndication": "Object-initialization mitigation included; HTTP provider transport follow-up #94 remains.",
+    "multi_domain_login": "Security follow-up #89 remains separate from PHP compatibility.",
+    "testing_platform": "Curated probes tested; full legacy suite may modify installations and requires development dependencies.",
+    "theme_debug": "Read-only analyser tested; permission-changing actions are not approved (#75).",
+    "twitter_support": "Legacy provider availability and HTTP transport follow-up #87 remain."
+  }
+}
