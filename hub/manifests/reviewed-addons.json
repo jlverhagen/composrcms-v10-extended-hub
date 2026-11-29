@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "6ce929b9ccaec798a7eab645cfbc68d5280bf1b1",
+  "reviewed_core_commit": "2fb0842cd26e23eda918e4ef230ded89fd451cc9",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/6ce929b9ccaec798a7eab645cfbc68d5280bf1b1/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2fb0842cd26e23eda918e4ef230ded89fd451cc9/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -15,6 +15,10 @@
     "composr_homesite_support_credits"
   ],
   "addons": [
+    {
+      "id": "activity_feed",
+      "name": "Activity Feed"
+    },
     {
       "id": "better_mail",
       "name": "Better Mail"
@@ -124,6 +128,7 @@
     "multi_domain_login": "Security follow-up #89 remains separate from PHP compatibility.",
     "testing_platform": "Curated probes tested; full legacy suite may modify installations and requires development dependencies.",
     "theme_debug": "Read-only analyser tested; permission-changing actions are not approved (#75).",
-    "twitter_support": "Legacy provider availability and HTTP transport follow-up #87 remain."
+    "twitter_support": "Legacy provider availability and HTTP transport follow-up #87 remain.",
+    "activity_feed": "Bounded PHP8.2–8.5 FPM posting/feed/profile/RSS checks pass with updater cursor normalization (#102). Legacy AJAX Unicode display issue remains; external providers and native HTTP deletion not exercised."
   }
 }

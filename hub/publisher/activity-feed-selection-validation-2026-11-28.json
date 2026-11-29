@@ -1,0 +1,29 @@
+{
+  "selection": 26,
+  "source_payloads_match": 1619,
+  "tests": [
+    {
+      "test": "test_reviewed_addons.py",
+      "summary": [
+        "Ran 6 tests in 0.001s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "test": "test_addon_maintenance_policy.py",
+      "summary": [
+        "Ran 5 tests in 0.354s",
+        "",
+        "OK"
+      ]
+    }
+  ],
+  "minimum_core_ancestor": "2fb0842cd26e23eda918e4ef230ded89fd451cc9",
+  "older_core_rejected_before_export": true,
+  "catalogue_entries": 26,
+  "activity_tar_sha256": "c6d2f8e6bce873427de424fa838231c863b95819df90cbffd630127261f6042e",
+  "candidate_only": "provisional alpha.27 label for local verification; no release or catalogue published",
+  "core_evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2fb0842cd26e23eda918e4ef230ded89fd451cc9/docs/extended/php-w15-activity-feed-2026-11-28.json",
+  "published_alpha26_unchanged": true
+}
