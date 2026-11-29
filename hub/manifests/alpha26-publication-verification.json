@@ -1,0 +1,33 @@
+{
+  "core_release": "2026.11.1-alpha.26",
+  "addon_release": "addons-2026.11.1-alpha.26",
+  "core_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+  "hub_commit": "59d0ffc5228d3f4bf093205e9656a527476ece47",
+  "downloaded_assets": 35,
+  "all_asset_digests_and_sha256sums_match": true,
+  "source_payloads_compared": 1591,
+  "catalogue_entries": 25,
+  "catalogue_sha256": "3c6e40d563e2cd685e6d7b92aabba583edf612ab23a9ba6e8635efa4608a2bbe",
+  "signature_sha256": "9cd592a6c3b9243e245a3f7e82e9d68d0d0da77ca721a3402a5003e57da5355a",
+  "key_id": "techie75-addon-catalogue-2026",
+  "existing_public_key_matches_approved_pilot": true,
+  "php_catalogue_checks": [
+    "PASS 8.2.36 catalogue_entries=25",
+    "PASS 8.3.37 catalogue_entries=25",
+    "PASS 8.4.28 catalogue_entries=25",
+    "PASS 8.5.13 catalogue_entries=25"
+  ],
+  "core_public_package_verifier": "pass",
+  "issued_at": 1795922412,
+  "expires_at": 1796527212,
+  "private_key_published": false,
+  "site_source_configuration_changed": false,
+  "core_workflow_run": 46220502344,
+  "addon_workflow_run": 46219854438,
+  "core_release_id": 462043908,
+  "addon_release_id": 462040242,
+  "installed_site_version": "2026.11.1-alpha.25",
+  "alpha26_post_upgrade_validation": "pending user upgrade",
+  "canonical_catalogue_renewal": "Not connected to the existing pilot renewal timer; renew and resign mutable canonical metadata before expiry. Immutable release assets must not be replaced.",
+  "known_limits": "See reviewed-addons.json and existing W15/security issues; compatibility evidence does not establish current external-provider interoperability or a full security review."
+}

@@ -1,0 +1,6 @@
+{
+  "algorithm": "Ed25519",
+  "key_id": "techie75-addon-catalogue-2026",
+  "public_key": "Y92rgEk+hRWeOknXFgl06tzJ7iEkyAwPqylcsj25t6Q=",
+  "note": "Existing test-mirror publisher key; review through an independent trusted channel before adding a source. No trust-store changes are performed by this file."
+}

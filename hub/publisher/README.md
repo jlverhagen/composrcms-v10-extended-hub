@@ -64,3 +64,16 @@ python3 hub/publisher/build_reviewed_addons.py --core /path/to/core \
   --output /path/to/new-packages --tag addons-2026.11.1-alpha.26
 python3 hub/tests/test_reviewed_addons.py
 ```
+
+## Published alpha.26 catalogue
+
+The 25 reviewed TARs are available in [addons-2026.11.1-alpha.26](https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/tag/addons-2026.11.1-alpha.26). The exact release catalogue bytes are now signed offline:
+
+- [Canonical catalogue](https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.json)
+- [Detached signature](https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.sig.json)
+- [Public key metadata](../manifests/catalogue-public-key.json)
+- [Download and PHP verification evidence](../manifests/alpha26-publication-verification.json)
+
+The existing publisher key was reused without publishing private material. A public key served beside its signature does not establish trust; review the key through an independent trusted channel before approving a new source. This publication does not change the live site's sources, trust store or approval/high-water state. The registry remains a prototype.
+
+This signed catalogue expires at 2026-12-06T03:20:12.000Z. The canonical repository copy is not yet connected to the pilot renewal timer. Renew and resign canonical metadata before expiry; preserve immutable release assets. Provider, security and tooling limitations remain in reviewed-addons.json. PHP compatibility coverage does not establish full provider interoperability or a full security audit.
