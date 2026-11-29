@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-28",
+  "core_payload_commit": "3816a87a91fbae6fd7cc07599fd3abdd3f740861",
+  "compatibility_evidence_commit": "2d4e8d06894226f26c1b11095fa236e528aa9bc2",
+  "reviewed_addons": 29,
+  "matching_payload_files": 1655,
+  "selection_tests": 6,
+  "catalogue_schema_and_hash_validation": "pass",
+  "publication": "local unsigned provisional candidate only; alpha.26 unchanged"
+}

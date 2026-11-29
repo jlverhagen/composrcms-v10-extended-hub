@@ -7,7 +7,7 @@
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/3816a87a91fbae6fd7cc07599fd3abdd3f740861/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2d4e8d06894226f26c1b11095fa236e528aa9bc2/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -26,6 +26,10 @@
     {
       "id": "addon_publish",
       "name": "Addon Publishing Tools"
+    },
+    {
+      "id": "alternate_emoticons",
+      "name": "Alternate Emoticons"
     },
     {
       "id": "better_mail",
@@ -139,6 +143,7 @@
     "twitter_support": "Legacy provider availability and HTTP transport follow-up #87 remain.",
     "activity_feed": "Bounded PHP8.2–8.5 FPM posting/feed/profile/RSS checks pass with updater cursor normalization (#102). Legacy AJAX Unicode display issue remains; external providers and native HTTP deletion not exercised.",
     "ad_success": "Administrator report/fixture compatibility checked PHP8.2–8.5; requires existing super_logging analytics for real data; no campaign attribution/performance review.",
-    "addon_publish": "Legacy developer mass-publishing utility. PHP8.2–8.5 isolated helpers/build/publisher/native HTTP fixtures pass with three fixes (#104). Declared downloads/galleries dependencies; unrestricted live publishing, real download DB registration and actual master-password validation not exercised."
+    "addon_publish": "Legacy developer mass-publishing utility. PHP8.2–8.5 isolated helpers/build/publisher/native HTTP fixtures pass with three fixes (#104). Declared downloads/galleries dependencies; unrestricted live publishing, real download DB registration and actual master-password validation not exercised.",
+    "alternate_emoticons": "PHP8.2–8.5 registry/install/cache adapters and 26 image decodes pass (#105); native libpng interlace warnings recorded on every runtime. No live theme replacement or browser rendering acceptance."
   }
 }
