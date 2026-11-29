@@ -1,0 +1,34 @@
+{
+  "status": "pass",
+  "core_commit": "fe1d043f820a04a3b9fba44647cd3c1e8fa8b728",
+  "hub_base_commit": "79a3c6fa23863cd267e71004d55f989c147d1a3b",
+  "reviewed_addons": 31,
+  "matching_payload_files": 1661,
+  "selection_tests": 6,
+  "catalogue_schema_and_hash_validation": "pass",
+  "installed_blobs": {
+    "sources_custom/hooks/systems/addon_registry/analysr.php": "08828d9566792d3a0aed2db698ae185de202647e",
+    "sources_custom/hooks/blocks/side_stats/stats_external.php": "337ce8b209ce5d09d22ddc5479bfd9deca395178"
+  },
+  "protected_hashes": 7,
+  "logs": {
+    "/home/composr/public_html/data_custom/errorlog.php": {
+      "new_bytes": 0,
+      "php_diagnostic_lines": 0,
+      "proxy_polling_timeouts": 0
+    },
+    "/home/composr/logs/php_log": {
+      "new_bytes": 0,
+      "php_diagnostic_lines": 0,
+      "proxy_polling_timeouts": 0
+    },
+    "/home/composr/logs/error_log": {
+      "new_bytes": 0,
+      "php_diagnostic_lines": 0,
+      "proxy_polling_timeouts": 0
+    }
+  },
+  "next_registry_addon": "antispam_question",
+  "publication": "local unsigned provisional candidate only; no new release or replacement of alpha.26 assets",
+  "compatibility_evidence_commit": "d9bd53da9c5ea56e5f347edb5050ef93c0596af7"
+}

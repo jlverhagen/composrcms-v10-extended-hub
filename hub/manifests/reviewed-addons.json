@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "3816a87a91fbae6fd7cc07599fd3abdd3f740861",
+  "reviewed_core_commit": "fe1d043f820a04a3b9fba44647cd3c1e8fa8b728",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/570f737b1b713f73a88b1e258efb6494af86e037/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/d9bd53da9c5ea56e5f347edb5050ef93c0596af7/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -34,6 +34,10 @@
     {
       "id": "amazon_affiliate_sales",
       "name": "Amazon Affiliate Sales"
+    },
+    {
+      "id": "analysr",
+      "name": "Analysr"
     },
     {
       "id": "better_mail",
@@ -149,6 +153,7 @@
     "ad_success": "Administrator report/fixture compatibility checked PHP8.2–8.5; requires existing super_logging analytics for real data; no campaign attribution/performance review.",
     "addon_publish": "Legacy developer mass-publishing utility. PHP8.2–8.5 isolated helpers/build/publisher/native HTTP fixtures pass with three fixes (#104). Declared downloads/galleries dependencies; unrestricted live publishing, real download DB registration and actual master-password validation not exercised.",
     "alternate_emoticons": "PHP8.2–8.5 registry/install/cache adapters and 26 image decodes pass (#105); native libpng interlace warnings recorded on every runtime. No live theme replacement or browser rendering acceptance.",
-    "amazon_affiliate_sales": "Installed PHP8.2 FPM and native CLI CMS/Tempcode checks on PHP8.2–8.5 pass (#106). Amazon client script/provider availability not tested; fixture affiliate ID only. Installation not repeated on all four FPM configurations."
+    "amazon_affiliate_sales": "Installed PHP8.2 FPM and native CLI CMS/Tempcode checks on PHP8.2–8.5 pass (#106). Amazon client script/provider availability not tested; fixture affiliate ID only. Installation not repeated on all four FPM configurations.",
+    "analysr": "Corrected cache tuples and disabled cached PHP class instantiation (#107). 44 native CLI CMS/Tempcode fixture cases PHP8.2–8.5 plus installed PHP8.2 FPM cases pass. Cache/HTTP fixture adapters; external Alexa availability and real-provider integration not exercised."
   }
 }
