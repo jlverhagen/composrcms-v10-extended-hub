@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-28",
+  "core_tested_commit": "6ce929b9ccaec798a7eab645cfbc68d5280bf1b1",
+  "release_branch_commit": "1a09e5ca0f64849aa8e7569650df05cf9ac25e88",
+  "hub_base": "4fa5c34e7101724ff2a4aa848b94ab5c50e17d46",
+  "selected_addons": 25,
+  "payload_files_compared_to_core": 1591,
+  "payload_mismatches": 0,
+  "catalogue_ids_and_archive_hashes_match": true,
+  "workflow_yaml_and_run_shell_syntax": "pass",
+  "tests": {
+    "reviewed_selection": 6,
+    "installer_verification": 4,
+    "maintenance_policy": 5,
+    "addon_reproducibility": 1,
+    "excel_exclusion": 4,
+    "nested_csv_exclusion": 4,
+    "total": 24
+  },
+  "test_runtime": "PHP8.2.36 CLI and Python3.11 isolated venv",
+  "scope": "Build and catalogue-generation checks; existing per-addon PHP8.2–8.5 evidence remains in Core audit reports.",
+  "signing": "Unsigned candidate only; existing offline signing and trust process retained. No signing key copied to GitHub or committed.",
+  "preservation": "Original checkouts and test-site files/PHP/database unchanged; isolated worktrees used."
+}

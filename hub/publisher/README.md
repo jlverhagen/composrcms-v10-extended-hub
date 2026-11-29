@@ -35,3 +35,32 @@ python3 hub/tests/test_composr_packages.py
 ```
 
 The verifier checks the four archive payloads against each other, quick installer index offsets and stock installer bytes, regenerated integrity CRCs, enforcement checksums, version stamp, excluded paths and SHA256SUMS. It executes the generated quick-index PHP declaration; use only reviewed local builds. A successful result establishes archive consistency, not installation, upgrade or CMS workflow acceptance. The regression tests build small real packages and reject digest corruption, rehashed payload changes and excluded members. The builder/test runner uses `php` on PATH.
+
+## Reviewed PHP 8.2–8.5 addon catalogue
+
+`hub/manifests/reviewed-addons.json` is the explicit selection for the addon
+GitHub workflow. Leaving `addon_ids` blank builds all 25 reviewed entries.
+An optional subset must come from that selection; excluded or unreviewed IDs
+are rejected before export. PHP compatibility evidence and known provider,
+security and tooling limits stay attached to the selection and build record.
+
+The TAR payloads remain sourced from the pinned Core commit. Do not duplicate
+the addon source tree or commit generated TARs into Hub. The workflow builds
+TARs, checks identities and metadata, and generates `catalogue-source.json`,
+`catalogue.json`, `build-info.json` and checksums. Download URLs point to that
+Hub release's immutable assets.
+
+`catalogue.json` is an **unsigned candidate**, not an automatically trusted
+catalogue. Use the existing offline Ed25519 publisher to sign the exact final
+bytes, verify the archive URLs/hashes, and retain the established source
+identity and trust review before publishing/approving signed metadata. Signing
+keys stay outside git and GitHub workflow logs. Draft release creation does
+not change the live site, its trusted sources, or its approval/high-water state.
+
+Run locally:
+
+```sh
+python3 hub/publisher/build_reviewed_addons.py --core /path/to/core \
+  --output /path/to/new-packages --tag addons-2026.11.1-alpha.26
+python3 hub/tests/test_reviewed_addons.py
+```
