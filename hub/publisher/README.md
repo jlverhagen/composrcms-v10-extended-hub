@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 29 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 30 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -90,3 +90,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `addon_publish` is queued as entry 28 after bounded isolated PHP 8.2–8.5 execution and three source fixes in Core `3816a87a91fbae6fd7cc07599fd3abdd3f740861` (#104). The minimum Core ancestry requires those corrections. No unrestricted live publishing or master-password action was performed. The published 25-entry alpha.26 catalogue is unchanged.
 
 `alternate_emoticons` is queued as entry 29 with unchanged source after its PHP 8.2–8.5 hook and native image checks (#105). Native libpng interlace warnings are retained in the evidence; live theme replacement/rendering was not exercised.
+
+`amazon_affiliate_sales` is queued as entry 30 after installed CMS/Tempcode checks on native CLI PHP 8.2–8.5 and PHP 8.2 FPM (#106). Source is unchanged. The external Amazon widget was not loaded; provider availability is unverified. No new release is implied by this update.
