@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 25 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 26 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -77,3 +77,10 @@ The 25 reviewed TARs are available in [addons-2026.11.1-alpha.26](https://github
 The existing publisher key was reused without publishing private material. A public key served beside its signature does not establish trust; review the key through an independent trusted channel before approving a new source. This publication does not change the live site's sources, trust store or approval/high-water state. The registry remains a prototype.
 
 This signed catalogue expires at 2026-12-06T03:20:12.000Z. The canonical repository copy is not yet connected to the pilot renewal timer. Renew and resign canonical metadata before expiry; preserve immutable release assets. Provider, security and tooling limitations remain in reviewed-addons.json. PHP compatibility coverage does not establish full provider interoperability or a full security audit.
+
+
+Activity Feed was added to the next-build selection after PHP 8.2–8.5 testing
+and the updater cursor security correction in Core `2fb0842cd26e23eda918e4ef230ded89fd451cc9`.
+The selection's minimum reviewed Core ancestry now requires that correction.
+The published alpha.26 release and its signed 25-entry catalogue remain immutable;
+this selection update queues entry 26 for the next consolidated build and signing pass.
