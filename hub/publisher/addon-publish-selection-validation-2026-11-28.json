@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-28",
+  "core_commit": "3816a87a91fbae6fd7cc07599fd3abdd3f740861",
+  "hub_base_commit": "95ee1a0debb624af2a0d078fe716330ae22f98fc",
+  "reviewed_addons": 28,
+  "matching_payload_files": 1628,
+  "selection_tests": 6,
+  "catalogue_schema_and_hash_validation": "pass",
+  "addon_publish_payloads": 6,
+  "addon_publish_tar_sha256": "e0ccbe31454d7fc20d3c01487575ffa2125755f425209308e260f669b7fc8e6e",
+  "publication": "local unsigned provisional alpha.27-labelled candidate only; no release created; alpha.26 assets unchanged"
+}
