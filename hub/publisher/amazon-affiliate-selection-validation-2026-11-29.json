@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-29",
+  "core_payload_commit": "2d4e8d06894226f26c1b11095fa236e528aa9bc2",
+  "compatibility_evidence_commit": "b746ee720819dd04d0a748b5228e0c20ed1e67e7",
+  "strict_replay_evidence_commit": "570f737b1b713f73a88b1e258efb6494af86e037",
+  "hub_base_commit": "cec4916a7787ee0f7cb9566e6b14c91a03984393",
+  "reviewed_addons": 30,
+  "matching_payload_files": 1659,
+  "selection_tests": 6,
+  "catalogue_schema_and_hash_validation": "pass",
+  "publication": "local unsigned provisional candidate only; published alpha.26 assets unchanged"
+}
