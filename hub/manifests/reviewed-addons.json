@@ -7,7 +7,7 @@
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/a2cfa1ede95142b8c2f3d915015ba5b14d77e54f/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/0884b2dbb60329234114231bd3074e2c088df768/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -46,6 +46,10 @@
     {
       "id": "bankr",
       "name": "Bankr"
+    },
+    {
+      "id": "banner_click_points",
+      "name": "Banner Click Points"
     },
     {
       "id": "better_mail",
@@ -164,6 +168,7 @@
     "amazon_affiliate_sales": "Installed PHP8.2 FPM and native CLI CMS/Tempcode checks on PHP8.2–8.5 pass (#106). Amazon client script/provider availability not tested; fixture affiliate ID only. Installation not repeated on all four FPM configurations.",
     "analysr": "Corrected cache tuples and disabled cached PHP class instantiation (#107). 44 native CLI CMS/Tempcode fixture cases PHP8.2–8.5 plus installed PHP8.2 FPM cases pass. Cache/HTTP fixture adapters; external Alexa availability and real-provider integration not exercised.",
     "antispam_question": "Site-customized question/probation example (#109), unchanged source. PHP8.2–8.5 isolated adapters and native CLI CMS/temporary-table SQL checks pass; installed PHP8.2 FPM absent-question and adapted SQL checks pass. No live join/configured probation policy or PHP8.3–8.5 FPM deployment claim.",
-    "bankr": "Positive-amount validation (#111); 31 strict in-memory assertions per PHP8.2–8.5 runtime and six-file packages pass (#110). Final checks do not bootstrap CMS or access real points/database; dependencies points/pointstore absent. No live installation/FPM or full deposit/payout/concurrency acceptance. Existing current-rate payout policy retained."
+    "bankr": "Positive-amount validation (#111); 31 strict in-memory assertions per PHP8.2–8.5 runtime and six-file packages pass (#110). Final checks do not bootstrap CMS or access real points/database; dependencies points/pointstore absent. No live installation/FPM or full deposit/payout/concurrency acceptance. Existing current-rate payout policy retained.",
+    "banner_click_points": "Unchanged source; 47 strict direct-source in-memory assertions per PHP8.2–8.5 runtime and two-file package checks pass (#112). No real banners/points/database/CMS/FPM or live installation acceptance. Existing reward-count behavior retained; full reward policy/provider integration not established."
   }
 }

@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 33 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 34 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -98,3 +98,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `antispam_question` is queued as entry 32 after unchanged-source PHP 8.2–8.5 adapter/native CMS SQL checks and installed PHP8.2 FPM checks (#109). It is a site-customized example; no live join/probation policy claim. See the pinned Core reconciliation. Published alpha.26 assets and signed25 catalogue remain unchanged.
 
 `bankr` is queued as entry33 after strict isolated PHP8.2–8.5 regression checks and package validation (#110). Minimum Core ancestry requires `00ae4a23515582bdee0f6d9c12446d7a4cfaece4`, with positive-amount validation (#111). No installed/FPM or live points acceptance is claimed; see the pinned evidence. Alpha.26 remains immutable.
+
+`banner_click_points` is queued as unchanged entry34 after direct-source isolated PHP8.2–8.5 checks (#112). No real banner requests, point transfers, installation or FPM workflow claim. See pinned Core evidence; published alpha.26 assets remain unchanged.
