@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 26 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 27 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -84,3 +84,5 @@ and the updater cursor security correction in Core `2fb0842cd26e23eda918e4ef230d
 The selection's minimum reviewed Core ancestry now requires that correction.
 The published alpha.26 release and its signed 25-entry catalogue remain immutable;
 this selection update queues entry 26 for the next consolidated build and signing pass.
+
+The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and is queued as entry 27; see the current Core reconciliation. No new release is implied by this selection update.

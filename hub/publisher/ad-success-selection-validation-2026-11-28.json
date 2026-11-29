@@ -1,0 +1,10 @@
+{
+  "selection": 27,
+  "source_payloads_match": 1622,
+  "catalogue_schema_and_hash_checks": "pass",
+  "reviewed_selection_tests": 6,
+  "minimum_reviewed_core": "2fb0842cd26e23eda918e4ef230ded89fd451cc9",
+  "core_evidence_commit": "bb57cdd042f23fa1a9c0a9fab747d576fcbe53ef",
+  "ad_success_tar_sha256": "bbd42ef649b27728fd17236efde39557c9c63a1a43cc7722d6f30efa3a7f11fb",
+  "status": "local candidate validation only; no new release or catalogue publication"
+}

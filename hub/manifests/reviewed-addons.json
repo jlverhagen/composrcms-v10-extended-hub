@@ -7,7 +7,7 @@
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2fb0842cd26e23eda918e4ef230ded89fd451cc9/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/bb57cdd042f23fa1a9c0a9fab747d576fcbe53ef/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -18,6 +18,10 @@
     {
       "id": "activity_feed",
       "name": "Activity Feed"
+    },
+    {
+      "id": "ad_success",
+      "name": "Ad Success"
     },
     {
       "id": "better_mail",
@@ -129,6 +133,7 @@
     "testing_platform": "Curated probes tested; full legacy suite may modify installations and requires development dependencies.",
     "theme_debug": "Read-only analyser tested; permission-changing actions are not approved (#75).",
     "twitter_support": "Legacy provider availability and HTTP transport follow-up #87 remain.",
-    "activity_feed": "Bounded PHP8.2–8.5 FPM posting/feed/profile/RSS checks pass with updater cursor normalization (#102). Legacy AJAX Unicode display issue remains; external providers and native HTTP deletion not exercised."
+    "activity_feed": "Bounded PHP8.2–8.5 FPM posting/feed/profile/RSS checks pass with updater cursor normalization (#102). Legacy AJAX Unicode display issue remains; external providers and native HTTP deletion not exercised.",
+    "ad_success": "Administrator report/fixture compatibility checked PHP8.2–8.5; requires existing super_logging analytics for real data; no campaign attribution/performance review."
   }
 }
