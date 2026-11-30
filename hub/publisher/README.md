@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 35 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 36 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -102,3 +102,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `banner_click_points` is queued as unchanged entry34 after direct-source isolated PHP8.2–8.5 checks (#112). No real banner requests, point transfers, installation or FPM workflow claim. See pinned Core evidence; published alpha.26 assets remain unchanged.
 
 `bantr` is queued as corrected entry35 after direct-source isolated PHP8.2–8.5 checks (#113). Minimum Core ancestry requires `772b121170ea14508a916011bdaa6f4df523bf84` for empty-file/first-post guards. No actual private messages, notifications, point transfers, installation or FPM workflow claim. Published alpha.26 remains unchanged.
+
+`booking` is queued as unchanged demo entry36 after bounded isolated PHP8.2–8.5 helpers, all19 PHP payload syntax checks and43-file package verification (#114). It remains incomplete; this is no production-readiness or installed/FPM/reservation/payment acceptance claim. Published alpha.26 assets remain unchanged.

@@ -7,7 +7,7 @@
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/69da2c1e3f38b14fa68b37e29de7b67038c894e4/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/ac9d78416d07398375045b884a16f8559277efe4/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -58,6 +58,10 @@
     {
       "id": "better_mail",
       "name": "Better Mail"
+    },
+    {
+      "id": "booking",
+      "name": "Booking (incomplete demo)"
     },
     {
       "id": "cloudinary",
@@ -174,6 +178,7 @@
     "antispam_question": "Site-customized question/probation example (#109), unchanged source. PHP8.2–8.5 isolated adapters and native CLI CMS/temporary-table SQL checks pass; installed PHP8.2 FPM absent-question and adapted SQL checks pass. No live join/configured probation policy or PHP8.3–8.5 FPM deployment claim.",
     "bankr": "Positive-amount validation (#111); 31 strict in-memory assertions per PHP8.2–8.5 runtime and six-file packages pass (#110). Final checks do not bootstrap CMS or access real points/database; dependencies points/pointstore absent. No live installation/FPM or full deposit/payout/concurrency acceptance. Existing current-rate payout policy retained.",
     "banner_click_points": "Unchanged source; 47 strict direct-source in-memory assertions per PHP8.2–8.5 runtime and two-file package checks pass (#112). No real banners/points/database/CMS/FPM or live installation acceptance. Existing reward-count behavior retained; full reward policy/provider integration not established.",
-    "bantr": "Empty-file and missing-first-post guards (#113); 56 strict direct-source synthetic-file/in-memory assertions per PHP8.2–8.5 runtime and ten-file packages pass. Captured topic/post/notification/point calls only; no actual messages, installed CMS/database/FPM or real Conversr API acceptance. Existing daily/reply/reward policy retained."
+    "bantr": "Empty-file and missing-first-post guards (#113); 56 strict direct-source synthetic-file/in-memory assertions per PHP8.2–8.5 runtime and ten-file packages pass. Captured topic/post/notification/point calls only; no actual messages, installed CMS/database/FPM or real Conversr API acceptance. Existing daily/reply/reward policy retained.",
+    "booking": "Incomplete demo, unchanged source (#114). Bounded isolated CLI PHP8.2–8.5 helper checks and all packaged PHP syntax checks pass. No feature completeness, production readiness, installation/CMS database/FPM, reservations, iCalendar response, mail, payments or provider acceptance. Existing customer-directory exposure warning retained."
   }
 }
