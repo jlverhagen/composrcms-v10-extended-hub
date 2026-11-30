@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 43 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 44 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -118,3 +118,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `challengr` is queued as unchanged entry42 after360 isolated transformed-module cases and48 actual CMS Tempcode fixtures across PHP8.2–8.5 (#122). Five-payload packages match source. In-memory scoring/points/notifications; stock template include expanded in memory. No installed/FPM/real balance/scoring/concurrency or economy-policy claim. Published alpha.26 unchanged.
 
 `charity_banners` is queued as unchanged entry43 after isolated install/block, native GIF and actual CMS Tempcode PHP8.2–8.5 checks (#124). Known GNU image path case mismatch remains outside PHP scope; height output follow-up #123 is separate. No installed/FPM/live banner/cache/provider claim. Published alpha.26 remains unchanged.
+
+`classified_ads` is queued as corrected incomplete-demo entry44 (#125). Minimum Core ancestry requires `7593b66b1ecb0609d9a6712ebccd124ea931dbe7` for advert dedup id correction. Bounded PHP8.2–8.5 helper/guard and limited native template smoke checks pass; no installed/FPM/payment/provider security, populated template or production-readiness claim. Published alpha.26 unchanged.

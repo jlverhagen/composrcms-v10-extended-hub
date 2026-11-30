@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "6153e3e1caa89212559a01f4c33e7c21ba6bad5b",
+  "reviewed_core_commit": "7593b66b1ecb0609d9a6712ebccd124ea931dbe7",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/8270cba5e1c67be312b01a25031d590f25d2b048/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/f4fd5b9c1abfe6b4a8df653d789a7854353ffe7a/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -90,6 +90,10 @@
     {
       "id": "charity_banners",
       "name": "Charity Banners"
+    },
+    {
+      "id": "classified_ads",
+      "name": "Classified Ads (incomplete demo)"
     },
     {
       "id": "cloudinary",
@@ -214,6 +218,7 @@
     "calculatr": "Required-parameter guard avoids missing-key/null-strtolower diagnostics (#119). Direct-source renderer PHP8.2–8.5 checks and two-payload packages pass with CMS adapters. No installed CMS/FPM/Comcode or browser-side JavaScript/arithmetic/modal/DOM acceptance. Output-context encoding concern #120 remains separate; no live exposure or untrusted-author boundary established.",
     "calendar_from_6am": "Unchanged source (#121): four overrides compile/render with real CMS Tempcode on CLI PHP8.2–8.5 using synthetic cells/hours/date URLs;108 template cases total, syntax and five-file packages pass. No override installation or events created. Calendar dependency absent; no installed Calendar/FPM/browser/page workflow acceptance. Strict diagnostics after CMS bootstrap; current site week-start/mobile configuration only.",
     "challengr": "Unchanged source (#122): hook applies to current stock quiz module;360 isolated transformed-module cases plus48 actual CMS Tempcode fixtures across CLI PHP8.2–8.5 pass. Database/scoring/points/notifications are in-memory adapters. Template stock include expanded in memory; request-local language/addon fixtures. No installed quizzes/FPM/routing/real balances/scoring/concurrency or economy correctness claim; existing charge/reporting rules retained.",
-    "charity_banners": "Unchanged source (#124): isolated install/reinstall/helper/block checks,17 native GIF decodes per PHP8.2–8.5 runtime and actual CMS Tempcode fixtures pass;24-file packages match source. GNU seed references lowercase gnu.gif while packaged asset is GNU.gif; known non-PHP asset issue remains. Height HTML context follow-up #123; live untrusted-author exposure not established. No installed/FPM/database/real show_banner/cache/provider claim."
+    "charity_banners": "Unchanged source (#124): isolated install/reinstall/helper/block checks,17 native GIF decodes per PHP8.2–8.5 runtime and actual CMS Tempcode fixtures pass;24-file packages match source. GNU seed references lowercase gnu.gif while packaged asset is GNU.gif; known non-PHP asset issue remains. Height HTML context follow-up #123; live untrusted-author exposure not established. No installed/FPM/database/real show_banner/cache/provider claim.",
+    "classified_ads": "Incomplete demo (#125), PHP/security scope only. Advert dedup id fix passes280 isolated PHP8.2–8.5 checks, native compilation of three templates/two empty renders per runtime, syntax/package verification. Database/payment/cron/access helpers use in-memory adapters; no actual payments or providers. No installed/FPM/populated templates/provider security or production-readiness claim."
   }
 }
