@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 38 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 39 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -108,3 +108,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `browser_bookmarks` is queued as unchanged entry37 after ten direct-source export scenarios per PHP8.2–8.5 runtime, all three PHP payload syntax checks and package verification (#115). Sitemap/URL/Tempcode adapters; no installed CMS/FPM/attachment-header, real authorization or browser-import acceptance. Published alpha.26 remains unchanged.
 
 `browser_detect` is queued as corrected entry38 after native parser and adapted miniblock PHP8.2–8.5 checks (#117). Minimum Core ancestry requires `55aa36da9961c2c97a934a1e6a3bb5ff9701f10f` for missing-version fallbacks. No installed CMS/FPM or modern recognition/advice accuracy claim. HTML summary follow-up #116 remains separate; published alpha.26 unchanged.
+
+`buildr` is queued as unchanged entry39 after bounded direct-source helper/action/module/hook and native GD map checks on PHP8.2–8.5 (#118). All13 PHP payloads lint and113-file packages match source. CMS services are adapters; no installed/FPM/full gameplay/economy/concurrency claim. Published alpha.26 remains unchanged.
