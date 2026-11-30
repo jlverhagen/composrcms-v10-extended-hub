@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "772b121170ea14508a916011bdaa6f4df523bf84",
+  "reviewed_core_commit": "55aa36da9961c2c97a934a1e6a3bb5ff9701f10f",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/bfb852e672e230848c4e5d05245d731a98a43da6/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/d3026c3005cee9795c321b9b5802cf0242c95e79/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -66,6 +66,10 @@
     {
       "id": "browser_bookmarks",
       "name": "Browser Bookmarks"
+    },
+    {
+      "id": "browser_detect",
+      "name": "Browser Detect"
     },
     {
       "id": "cloudinary",
@@ -184,6 +188,7 @@
     "banner_click_points": "Unchanged source; 47 strict direct-source in-memory assertions per PHP8.2–8.5 runtime and two-file package checks pass (#112). No real banners/points/database/CMS/FPM or live installation acceptance. Existing reward-count behavior retained; full reward policy/provider integration not established.",
     "bantr": "Empty-file and missing-first-post guards (#113); 56 strict direct-source synthetic-file/in-memory assertions per PHP8.2–8.5 runtime and ten-file packages pass. Captured topic/post/notification/point calls only; no actual messages, installed CMS/database/FPM or real Conversr API acceptance. Existing daily/reply/reward policy retained.",
     "booking": "Incomplete demo, unchanged source (#114). Bounded isolated CLI PHP8.2–8.5 helper checks and all packaged PHP syntax checks pass. No feature completeness, production readiness, installation/CMS database/FPM, reservations, iCalendar response, mail, payments or provider acceptance. Existing customer-directory exposure warning retained.",
-    "browser_bookmarks": "Unchanged source (#115): ten direct-source export scenarios per CLI PHP8.2–8.5 runtime pass, with synthetic sitemap/URL/Tempcode adapters; all three payloads lint/package cleanly. Permission-filter request arguments and escaped UTF-8 output checked. No installed CMS/database/FPM/attachment headers, real authorization or browser-import acceptance."
+    "browser_bookmarks": "Unchanged source (#115): ten direct-source export scenarios per CLI PHP8.2–8.5 runtime pass, with synthetic sitemap/URL/Tempcode adapters; all three payloads lint/package cleanly. Permission-filter request arguments and escaped UTF-8 output checked. No installed CMS/database/FPM/attachment headers, real authorization or browser-import acceptance.",
+    "browser_detect": "Missing-version fallback fixes19 partial-agent warning cases per PHP8.2–8.5 runtime (#117);315 native-parser/adapted-miniblock assertions per runtime, syntax and four-payload packages pass. No installed CMS/FPM/actual Tempcode or modern browser detection/advice accuracy claim. Unescaped HTML summary concern #116 logged; packaged miniblock does not call summary; no live exposure established."
   }
 }
