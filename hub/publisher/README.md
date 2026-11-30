@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 40 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 41 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -112,3 +112,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `buildr` is queued as unchanged entry39 after bounded direct-source helper/action/module/hook and native GD map checks on PHP8.2–8.5 (#118). All13 PHP payloads lint and113-file packages match source. CMS services are adapters; no installed/FPM/full gameplay/economy/concurrency claim. Published alpha.26 remains unchanged.
 
 `calculatr` is queued as corrected entry40 after direct-source renderer PHP8.2–8.5 checks (#119). Minimum Core ancestry requires `6153e3e1caa89212559a01f4c33e7c21ba6bad5b` for missing/null configuration guard. Generated JavaScript inspected as text only; no installed CMS/FPM/browser-arithmetic acceptance. Output-encoding follow-up #120 remains separate; alpha.26 assets unchanged.
+
+`calendar_from_6am` is queued as unchanged entry41 after real CMS Tempcode CLI PHP8.2–8.5 checks (#121):108 synthetic template cases, boundary/overnight/span/reset/escaping paths, and five-payload packages. Calendar dependency is absent; no override installation, events, installed/FPM/page workflow claim. Published alpha.26 remains unchanged.
