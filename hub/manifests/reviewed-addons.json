@@ -7,7 +7,7 @@
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/09b66e0ca10234b1231a34507d9b056b2a8c3b0b/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/a62410e50c1f55337a9905cd4aaa62f5f1d2e85d/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -82,6 +82,10 @@
     {
       "id": "calendar_from_6am",
       "name": "Calendar from 6am"
+    },
+    {
+      "id": "challengr",
+      "name": "Challengr"
     },
     {
       "id": "cloudinary",
@@ -204,6 +208,7 @@
     "browser_detect": "Missing-version fallback fixes19 partial-agent warning cases per PHP8.2–8.5 runtime (#117);315 native-parser/adapted-miniblock assertions per runtime, syntax and four-payload packages pass. No installed CMS/FPM/actual Tempcode or modern browser detection/advice accuracy claim. Unescaped HTML summary concern #116 logged; packaged miniblock does not call summary; no live exposure established.",
     "buildr": "Unchanged source (#118): selected helpers/actions/module/hooks, adapted messages and native GD map output pass CLI PHP8.2–8.5, with all13 PHP payloads linted and113-file packages checked. In-memory database/forum/Tempcode adapters; no installed CMS/FPM/actual Tempcode, full gameplay/economy/concurrency or installation acceptance. No real points or world data changes.",
     "calculatr": "Required-parameter guard avoids missing-key/null-strtolower diagnostics (#119). Direct-source renderer PHP8.2–8.5 checks and two-payload packages pass with CMS adapters. No installed CMS/FPM/Comcode or browser-side JavaScript/arithmetic/modal/DOM acceptance. Output-context encoding concern #120 remains separate; no live exposure or untrusted-author boundary established.",
-    "calendar_from_6am": "Unchanged source (#121): four overrides compile/render with real CMS Tempcode on CLI PHP8.2–8.5 using synthetic cells/hours/date URLs;108 template cases total, syntax and five-file packages pass. No override installation or events created. Calendar dependency absent; no installed Calendar/FPM/browser/page workflow acceptance. Strict diagnostics after CMS bootstrap; current site week-start/mobile configuration only."
+    "calendar_from_6am": "Unchanged source (#121): four overrides compile/render with real CMS Tempcode on CLI PHP8.2–8.5 using synthetic cells/hours/date URLs;108 template cases total, syntax and five-file packages pass. No override installation or events created. Calendar dependency absent; no installed Calendar/FPM/browser/page workflow acceptance. Strict diagnostics after CMS bootstrap; current site week-start/mobile configuration only.",
+    "challengr": "Unchanged source (#122): hook applies to current stock quiz module;360 isolated transformed-module cases plus48 actual CMS Tempcode fixtures across CLI PHP8.2–8.5 pass. Database/scoring/points/notifications are in-memory adapters. Template stock include expanded in memory; request-local language/addon fixtures. No installed quizzes/FPM/routing/real balances/scoring/concurrency or economy correctness claim; existing charge/reporting rules retained."
   }
 }
