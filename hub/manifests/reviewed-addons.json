@@ -7,7 +7,7 @@
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2275e3cd16effd44f42555080030e36b42e2537d/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/f34eafe8c9e517fc4a8c8aa60845709420b34455/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -106,6 +106,10 @@
     {
       "id": "comcode_flip_tag",
       "name": "Comcode Flip Tag"
+    },
+    {
+      "id": "comcode_html_whitelist",
+      "name": "Comcode HTML Whitelist"
     },
     {
       "id": "composr_homesite",
@@ -229,6 +233,7 @@
     "charity_banners": "Unchanged source (#124): isolated install/reinstall/helper/block checks,17 native GIF decodes per PHP8.2–8.5 runtime and actual CMS Tempcode fixtures pass;24-file packages match source. GNU seed references lowercase gnu.gif while packaged asset is GNU.gif; known non-PHP asset issue remains. Height HTML context follow-up #123; live untrusted-author exposure not established. No installed/FPM/database/real show_banner/cache/provider claim.",
     "classified_ads": "Incomplete demo (#125), PHP/security scope only. Advert dedup id fix passes280 isolated PHP8.2–8.5 checks, native compilation of three templates/two empty renders per runtime, syntax/package verification. Database/payment/cron/access helpers use in-memory adapters; no actual payments or providers. No installed/FPM/populated templates/provider security or production-readiness claim.",
     "columns": "Direct-source registry/startup CLI checks with named require_css/require_javascript adapters; no CMS bootstrap, real asset queue resolution/cache, installation, FPM or browser JavaScript/CSS/column-layout acceptance. No new apparent security finding established; not a security certification.",
-    "comcode_flip_tag": "Direct-source hook/registry CLI and actual installed CMS Tempcode with synthetic parameters only. No addon installation, hook discovery through Comcode parser, FPM/routing, actual browser animation/JavaScript/jQuery compatibility or full authorization/security acceptance. Strict native diagnostics start after CMS bootstrap. Registry states third-party open code posted without a license; existing provenance caveat retained."
+    "comcode_flip_tag": "Direct-source hook/registry CLI and actual installed CMS Tempcode with synthetic parameters only. No addon installation, hook discovery through Comcode parser, FPM/routing, actual browser animation/JavaScript/jQuery compatibility or full authorization/security acceptance. Strict native diagnostics start after CMS bootstrap. Registry states third-party open code posted without a license; existing provenance caveat retained.",
+    "comcode_html_whitelist": "Bounded CLI: direct-source registry/menu/whitelist/callback tests and extracted transformed filter_html with actual native CMS filter in guest context, using harmless in-memory whitelist text. Override init names and selected filter function renamed to coexist with stock CMS; native read_text_file call replaced by named fixture adapter. No addon installation, full transformed parser/renderer execution, FPM/browser, real whitelist editing, privilege changes, arbitrary admin-regex behavior, provider or full authorization/security acceptance. Native strict diagnostics start after bootstrap."
   }
 }
