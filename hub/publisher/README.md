@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 46 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 47 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -124,3 +124,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 `columns` is queued as unchanged entry45 after68 direct-source startup/registry assertions across PHP8.2–8.5,12 syntax checks and four4-payload packages (#126). Named asset-registration adapters; no installed CMS/FPM/real asset queue/browser layout acceptance. Published alpha.26 unchanged.
 
 `comcode_flip_tag` is queued as unchanged entry46 (#127):140 direct-source hook/registry assertions and48 native CMS Tempcode cases across PHP8.2–8.5,16 syntax checks and five-payload packages. No installed/FPM/browser animation or full parser acceptance. Registry's existing third-party license caveat remains unresolved. Published alpha.26 unchanged.
+
+`comcode_html_whitelist` is queued as unchanged entry47 (#128):424 isolated assertions and48 native CMS filter cases/168 assertions PHP8.2–8.5,32 syntax checks including full transformed modules and six-payload package checks. Named in-memory whitelist adapter; live whitelist/privileges unchanged. No full-parser/installed/FPM/browser/security certification. Published alpha.26 unchanged.
