@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "e75fc91d7e5382edd233c78b11328d90fa50bfaa",
+  "reviewed_core_commit": "873044c804b81e7940be827a003ed8afe1911cf5",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/e75fc91d7e5382edd233c78b11328d90fa50bfaa/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/873044c804b81e7940be827a003ed8afe1911cf5/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -157,6 +157,10 @@
       "name": "Downloads Follow-up Email"
     },
     {
+      "id": "ebay_store",
+      "name": "eBay Store"
+    },
+    {
       "id": "facebook_support",
       "name": "Facebook Support"
     },
@@ -281,6 +285,7 @@
     "directory_protect": "Direct-source CLI request body and namespaced registry; named CMS/page-permission/MIME/header/output-buffer adapters with actual temporary files and binary streams. Legacy streaming diagnostic suppression intercepted for strict checks. No addon installation, actual user/page authorization, Apache rewrite, HTTP/FPM/header emission or full security acceptance. Unchanged source; 496 request cases/4,116 assertions across PHP8.2-8.5, syntax and four source-matching packages pass (#143).",
     "disastr": "Direct-source CLI cron/shop/install/upgrade/admin/navigation/notification checks use named in-memory database, points, notification, upload, language, URL and UI adapters. Actual Core CRUD/notification parent sources are loaded in a separate declaration/metadata probe without initialization. No live disease release, real points charges, messages, uploads or user rows changed. Native CMS class/Tempcode probe prepared but blocked before bootstrap by OS site-directory permissions; noninteractive service-account sudo requires a password and the existing Webmin Command Shell is unresponsive. No installed addon, actual CMS bootstrap/templates, SQL, cron scheduling, FPM/browser/HTTP/permissions or full gameplay/security acceptance.",
     "downloads_carousel": "Direct-source CLI miniblock/registry fixtures use named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box and do_image_thumb bodies are extracted/renamed and executed with synthetic download/rating/licence rows and fixture templates. No actual Tempcode compiler or Core initialization, installed addon/CMS/FPM/browser/JavaScript/animation, SQL/category-permission enforcement, remote image access, thumbnail generation or filesystem/database/user writes. Native CMS route remains unavailable to the current terminal account; not retried or claimed passed here. Existing galleries-off/no-image empty display retained. Visibility/validation follow-up #145 is source-only, no live exposure established; no exclusion.",
-    "downloads_followup_email": "Direct-source CLI cron/registry/notification fixtures use named in-memory database, member, language, URL, template, preference and mail-delivery adapters. Template fallback failures are reproduced by a named missing-template adapter, not the actual CMS compiler. Separate declaration/metadata probe loads the actual Core Hook_Notification parent without initialization. Native CMS/Tempcode/FPM/site access remains unavailable under the current terminal account; no installed acceptance or actual SMTP/private-topic/push dispatch, database query/schedule execution, live preferences/lockdown/category filtering/authorization or full security claim. All outgoing notices and watermark writes captured; no messages sent or site/user data/settings changed. Existing aggregate blank-category dispatch and recipient SQL retained as non-PHP behavior."
+    "downloads_followup_email": "Direct-source CLI cron/registry/notification fixtures use named in-memory database, member, language, URL, template, preference and mail-delivery adapters. Template fallback failures are reproduced by a named missing-template adapter, not the actual CMS compiler. Separate declaration/metadata probe loads the actual Core Hook_Notification parent without initialization. Native CMS/Tempcode/FPM/site access remains unavailable under the current terminal account; no installed acceptance or actual SMTP/private-topic/push dispatch, database query/schedule execution, live preferences/lockdown/category filtering/authorization or full security claim. All outgoing notices and watermark writes captured; no messages sent or site/user data/settings changed. Existing aggregate blank-category dispatch and recipient SQL retained as non-PHP behavior.",
+    "ebay_store": "Direct-source registry/block CLI fixtures use named language/configuration/Tempcode adapters; template/language checks are static source inspection. No actual template compiler/rendering/Core initialization, addon installation, native CMS/FPM/browser/JavaScript/Auction Nudge/eBay provider availability or live seller inventory, HTTP/provider/purchase requests or full security acceptance. The block only hands parameters to a third-party script template; no server-side provider response parser exists in this addon. Native site access remains unavailable under the current terminal account. No production source change, site/user data/settings change or apparent new security issue established."
   }
 }
