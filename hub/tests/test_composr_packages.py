@@ -114,6 +114,29 @@ class ComposrPackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Excluded release member'):
             verify(self.output, VERSION, PHP)
 
+    def test_git_status_inventory_rejected_before_export(self):
+        source = self.root / 'source'
+        path = source / 'sources_custom/hooks/systems/addon_registry/git_status.php'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b'<?php')
+        inventory = source / 'data/files.bin'
+        data = subprocess.check_output([PHP, '-r',
+            '$a=unserialize(file_get_contents($argv[1])); $a[$argv[2]]=[]; echo serialize($a);',
+            str(inventory), path.relative_to(source).as_posix()])
+        inventory.write_bytes(data)
+        with self.assertRaisesRegex(ValueError, 'Excluded git_status addon payload'):
+            build(source, self.root / 'rejected-git-package', VERSION)
+
+    def test_rehashed_git_status_member_still_fails(self):
+        path = self.output / f'composr_upgrader-{VERSION}.cms'
+        with tarfile.open(path, 'a') as archive:
+            member = tarfile.TarInfo('adminzone/pages/minimodules_custom/admin_git_status.php')
+            member.size = 1
+            archive.addfile(member, io.BytesIO(b'x'))
+        self.rehash()
+        with self.assertRaisesRegex(ValueError, 'Excluded release member'):
+            verify(self.output, VERSION, PHP)
+
 
 if __name__ == '__main__':
     unittest.main()

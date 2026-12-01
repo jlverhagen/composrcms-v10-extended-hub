@@ -18,3 +18,8 @@ The policy tests cover automatic and explicit selection, mixed requests, and unr
 ## Nested CSV profile fields, 2026-11-26
 
 The owner excluded `nested_cpf_csv_lists` from Extended releases pending a rewrite (core issue #74). Offline and site-side addon builders omit it. Installer building, package verification, release staging, and source-release packaging reject its four addon-specific payload paths. The shared `custom_globals.js` is not excluded. Upstream reference source, existing installations, historical packages, and third-party addon sources are unchanged. Before publishing, separately verify the signed catalogue and final release inventory.
+
+
+## Git status, 2026-12-01
+
+Owner-authorized Core #155 excludes the legacy `git_status` addon from maintained export and all six addon-specific installer payloads. It has no hardcoded GitHub/GitLab/compo.sr target, but assumes a local CMS checkout and origin/same-branch tracking, fails slash/hyphen branch names, and combines web shell commands with delete/revert/export operations requiring a redesign. Optional read-only Extended-aware Git viewer requirements are in #155. Historical source and installed sites remain untouched; reviewed selection stays at60. No PHP compatibility pass or live Git operation is claimed.

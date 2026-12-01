@@ -140,3 +140,8 @@ Addon TAR/download/preflight allowance is200MiB, user-authorized after offline b
 `custom_ratings` is queued as unchanged demo configuration entry51 (#139). Core minimum ancestry requires `5497a5db5b867923ef9fc8eab7d935c0ed216216` for shared ratings null-template cache-key normalization on PHP8.5.460 isolated assertions plus72 native CMS template cases/172 assertions across PHP8.2–8.5 pass;20 syntax checks/four two-payload packages. Existing loader-order configuration reset #140 remains; no actual override installation/FPM/submission/review-write or production-readiness claim. Alpha.26 unchanged.
 
 `data_mappr` is queued as unchanged entry52 (#142):464 isolated assertions/60 block cases plus88 actual CMS Tempcode cases/328 assertions PHP8.2–8.5,32 syntax checks and four10-payload packages pass. Named catalogue/database/field adapters; no installed/FPM/browser/Google provider/real CRUD/privacy-policy acceptance. Source-only query grouping/privacy follow-up #141 remains, no live exposure established. Existing legacy external scripts retained/unrequested; alpha.26 unchanged.
+
+
+## Git status, 2026-12-01
+
+Owner-authorized Core #155 excludes the legacy `git_status` addon from maintained export and all six addon-specific installer payloads. It has no hardcoded GitHub/GitLab/compo.sr target, but assumes a local CMS checkout and origin/same-branch tracking, fails slash/hyphen branch names, and combines web shell commands with delete/revert/export operations requiring a redesign. Optional read-only Extended-aware Git viewer requirements are in #155. Historical source and installed sites remain untouched; reviewed selection stays at60. No PHP compatibility pass or live Git operation is claimed.

@@ -15,7 +15,7 @@ from build_catalogue import build, encode_catalogue, inspect_tar
 
 ID = re.compile(r'^[a-zA-Z0-9_]+$')
 TAG = re.compile(r'^addons-[1-9][0-9]{3}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(-(alpha|beta|rc)\.[1-9][0-9]*)?$')
-BLOCKED = {'excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build'}
+BLOCKED = {'excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'git_status'}
 
 
 def select_addons(selection, requested=None):
