@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "7593b66b1ecb0609d9a6712ebccd124ea931dbe7",
+  "reviewed_core_commit": "7c33fcce8804219837ebf56f9567950148883e4f",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/f34eafe8c9e517fc4a8c8aa60845709420b34455/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/4cf2309cb3bcd082e3ed9b818ee0308f4f024549/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -115,6 +115,10 @@
     {
       "id": "composr_homesite",
       "name": "Composr homesite tools"
+    },
+    {
+      "id": "composr_tutorials",
+      "name": "Composr Tutorials (offline documentation)"
     },
     {
       "id": "content_read_tracking",
@@ -236,6 +240,7 @@
     "columns": "Direct-source registry/startup CLI checks with named require_css/require_javascript adapters; no CMS bootstrap, real asset queue resolution/cache, installation, FPM or browser JavaScript/CSS/column-layout acceptance. No new apparent security finding established; not a security certification.",
     "comcode_flip_tag": "Direct-source hook/registry CLI and actual installed CMS Tempcode with synthetic parameters only. No addon installation, hook discovery through Comcode parser, FPM/routing, actual browser animation/JavaScript/jQuery compatibility or full authorization/security acceptance. Strict native diagnostics start after CMS bootstrap. Registry states third-party open code posted without a license; existing provenance caveat retained.",
     "comcode_html_whitelist": "Bounded CLI: direct-source registry/menu/whitelist/callback tests and extracted transformed filter_html with actual native CMS filter in guest context, using harmless in-memory whitelist text. Override init names and selected filter function renamed to coexist with stock CMS; native read_text_file call replaced by named fixture adapter. No addon installation, full transformed parser/renderer execution, FPM/browser, real whitelist editing, privilege changes, arbitrary admin-regex behavior, provider or full authorization/security acceptance. Native strict diagnostics start after bootstrap.",
-    "composr_release_build": "Excluded by user-authorized scope decision #130: obsolete installed-tree/compo.sr release process replaced by Extended GitHub+Hub builders. Historical source/shared installer assets retained; optional read-only Extended release dashboard is future work. No PHP compatibility pass claimed."
+    "composr_release_build": "Excluded by user-authorized scope decision #130: obsolete installed-tree/compo.sr release process replaced by Extended GitHub+Hub builders. Historical source/shared installer assets retained; optional read-only Extended release dashboard is future work. No PHP compatibility pass claimed.",
+    "composr_tutorials": "Direct-source CLI metadata/cache/order/tag/schema/rating/carousel checks use named CMS/database/URL/image/Tempcode/sort adapters; internal documentation read from source with temporary cache only. Native CMS templates use synthetic rows, strict diagnostics after bootstrap. No addon/zone installation, FPM/browser animation, actual SQL schema/rating/permissions, CMS CRUD/search/snippet routing, generators, full documentation Comcode rendering or external provider/link/content-accuracy acceptance. Existing upstream docs/links and optional recommendations for retired addons retained; source boundary review #133 remains unverified. Package requires the200MiB allowance (#134); existing alpha.26 clients retain50MiB cap until upgraded. No addon split/exclusion needed."
   }
 }
