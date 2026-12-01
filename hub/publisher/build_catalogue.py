@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 
 from jsonschema import Draft202012Validator
 
-MAX_ARCHIVE_BYTES = 50 * 1024 * 1024
+MAX_ARCHIVE_BYTES = 200 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 200 * 1024 * 1024
 MAX_TAR_ENTRIES = 10000
 TAR_BLOCK_SIZE = tarfile.BLOCKSIZE
@@ -145,7 +145,8 @@ def validate_entry(entry, package_root):
     identity = re.compile(r'^[ \t]*name[ \t]*=[ \t]*(?:"' + quoted_id + r'"|\'' + quoted_id + r'\'|' + quoted_id + r')[ \t]*\r?$', re.IGNORECASE | re.MULTILINE)
     if len(assignments) != 1 or not identity.search(info):
         raise CatalogueError('addon.inf identity mismatch')
-    digest = hashlib.sha256(package.read_bytes()).hexdigest()
+    with package.open('rb') as stream:
+        digest = hashlib.file_digest(stream, 'sha256').hexdigest()
     result = {k:v for k,v in entry.items() if k != 'package_file'}
     result['sha256'] = digest
     return result
