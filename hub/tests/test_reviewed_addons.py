@@ -20,7 +20,7 @@ class ReviewedSelectionTests(unittest.TestCase):
         self.assertEqual([e['id'] for e in select_addons(self.selection, ['webdav', 'less'])], ['webdav', 'less'])
 
     def test_unreviewed_and_excluded_addons_rejected(self):
-        for value in ['excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'unknown']:
+        for value in ['excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'unknown']:
             with self.subTest(value=value), self.assertRaises(ValueError):
                 select_addons(self.selection, [value])
 
@@ -29,9 +29,11 @@ class ReviewedSelectionTests(unittest.TestCase):
             select_addons(self.selection, ['less', 'less'])
 
     def test_excluded_entry_cannot_be_added_to_config(self):
-        self.selection['addons'].append({'id': 'excel_support', 'name': 'Excluded'})
-        with self.assertRaises(ValueError):
-            select_addons(self.selection)
+        for addon_id in ('excel_support', 'composr_release_build'):
+            with self.subTest(addon_id=addon_id):
+                selection = dict(self.selection, addons=self.selection['addons'] + [{'id': addon_id, 'name': 'Excluded'}])
+                with self.assertRaises(ValueError):
+                    select_addons(selection)
 
     def test_release_tag_validation(self):
         self.assertIsNotNone(TAG.fullmatch('addons-2026.11.1-alpha.26'))
