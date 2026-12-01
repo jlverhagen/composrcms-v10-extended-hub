@@ -28,3 +28,15 @@ def is_excluded_legacy_release_payload(name):
         'data_custom/build_rewrite_rules.php',
         'data_custom/build_db_meta_file.php',
     }
+
+
+def is_excluded_git_status_payload(name):
+    """Retain legacy source, exclude the superseded browser Git deployment tool."""
+    return name in {
+        'sources_custom/hooks/systems/addon_registry/git_status.php',
+        'sources_custom/hooks/systems/page_groupings/git_status.php',
+        'sources_custom/git_status.php',
+        'adminzone/pages/minimodules_custom/admin_git_status.php',
+        'themes/default/templates_custom/GIT_STATUS_SCREEN.tpl',
+        'themes/default/templates_custom/GIT_STATUS_DIFF_SCREEN.tpl',
+    }

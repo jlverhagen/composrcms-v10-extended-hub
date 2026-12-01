@@ -15,7 +15,7 @@ import zipfile
 import zlib
 
 from catalogue_enforcement import GUARDED_FILES, render_checksums
-from addon_maintenance_policy import is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_legacy_release_payload
+from addon_maintenance_policy import is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_legacy_release_payload, is_excluded_git_status_payload
 
 
 def validate_names(names):
@@ -30,7 +30,8 @@ def validate_names(names):
                 or name == '_config.php' or 'composr_homesite_support_credits' in name
                 or is_excluded_spreadsheet_payload(name)
                 or is_excluded_nested_csv_payload(name)
-                or is_excluded_legacy_release_payload(name)):
+                or is_excluded_legacy_release_payload(name)
+                or is_excluded_git_status_payload(name)):
             raise ValueError(f'Excluded release member: {name}')
 
 
