@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 48 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 49 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -132,3 +132,5 @@ The unchanged `ad_success` administrator utility also passed PHP 8.2–8.5 and i
 Addon TAR/download/preflight allowance is200MiB, user-authorized after offline boundary and32MiB-memory preflight/stock-preview checks on PHP8.2–8.5 (#134). Aggregate extracted-content cap remains200MiB, entry cap10,000, addon metadata64KiB and catalogue document2MiB. Package SHA256 hashing streams. HTTP30-second timeout is unchanged; adequate bandwidth/disk is still required. Existing alpha.26 clients retain50MiB cap until upgraded.
 
 `composr_tutorials` is queued as unchanged entry48 after bounded PHP8.2–8.5 checks (#132). Its97,283,584-byte TAR now fits the reviewed200MiB policy; minimum Core ancestry requires `7c33fcce8804219837ebf56f9567950148883e4f`. Original Hub #37 blocker is resolved only after full candidate verification, with no archive splitting or immutable alpha.26 replacement. Content/installed/FPM/full documentation workflow limits and source follow-up #133 remain.
+
+`content_oop_api` is queued as unchanged entry49 (#136).220 isolated library checks plus20 native CMS database-object checks/four temporary-table workflows across PHP8.2–8.5,16 syntax checks/four two-payload packages pass. No addon installation/FPM/full catalogue SQL/translation/consumer/security acceptance. PHP developer library, not REST endpoint; alpha.26 unchanged.
