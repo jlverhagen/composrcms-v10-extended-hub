@@ -12,7 +12,8 @@
   "excluded": [
     "excel_support",
     "nested_cpf_csv_lists",
-    "composr_homesite_support_credits"
+    "composr_homesite_support_credits",
+    "composr_release_build"
   ],
   "addons": [
     {
@@ -234,6 +235,7 @@
     "classified_ads": "Incomplete demo (#125), PHP/security scope only. Advert dedup id fix passes280 isolated PHP8.2–8.5 checks, native compilation of three templates/two empty renders per runtime, syntax/package verification. Database/payment/cron/access helpers use in-memory adapters; no actual payments or providers. No installed/FPM/populated templates/provider security or production-readiness claim.",
     "columns": "Direct-source registry/startup CLI checks with named require_css/require_javascript adapters; no CMS bootstrap, real asset queue resolution/cache, installation, FPM or browser JavaScript/CSS/column-layout acceptance. No new apparent security finding established; not a security certification.",
     "comcode_flip_tag": "Direct-source hook/registry CLI and actual installed CMS Tempcode with synthetic parameters only. No addon installation, hook discovery through Comcode parser, FPM/routing, actual browser animation/JavaScript/jQuery compatibility or full authorization/security acceptance. Strict native diagnostics start after CMS bootstrap. Registry states third-party open code posted without a license; existing provenance caveat retained.",
-    "comcode_html_whitelist": "Bounded CLI: direct-source registry/menu/whitelist/callback tests and extracted transformed filter_html with actual native CMS filter in guest context, using harmless in-memory whitelist text. Override init names and selected filter function renamed to coexist with stock CMS; native read_text_file call replaced by named fixture adapter. No addon installation, full transformed parser/renderer execution, FPM/browser, real whitelist editing, privilege changes, arbitrary admin-regex behavior, provider or full authorization/security acceptance. Native strict diagnostics start after bootstrap."
+    "comcode_html_whitelist": "Bounded CLI: direct-source registry/menu/whitelist/callback tests and extracted transformed filter_html with actual native CMS filter in guest context, using harmless in-memory whitelist text. Override init names and selected filter function renamed to coexist with stock CMS; native read_text_file call replaced by named fixture adapter. No addon installation, full transformed parser/renderer execution, FPM/browser, real whitelist editing, privilege changes, arbitrary admin-regex behavior, provider or full authorization/security acceptance. Native strict diagnostics start after bootstrap.",
+    "composr_release_build": "Excluded by user-authorized scope decision #130: obsolete installed-tree/compo.sr release process replaced by Extended GitHub+Hub builders. Historical source/shared installer assets retained; optional read-only Extended release dashboard is future work. No PHP compatibility pass claimed."
   }
 }

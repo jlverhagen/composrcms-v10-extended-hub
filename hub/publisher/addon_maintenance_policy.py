@@ -14,3 +14,17 @@ def is_excluded_nested_csv_payload(name):
         'sources_custom/nested_csv.php',
         'lang_custom/EN/nested_csv.ini',
     }
+
+
+def is_excluded_legacy_release_payload(name):
+    """Retire legacy publisher PHP; shared installer/build-input assets remain usable."""
+    return name in {
+        'sources_custom/hooks/systems/addon_registry/composr_release_build.php',
+        'sources_custom/make_release.php',
+        'sources_custom/hooks/systems/page_groupings/make_release.php',
+        'adminzone/pages/minimodules_custom/make_release.php',
+        'adminzone/pages/minimodules_custom/push_bugfix.php',
+        'adminzone/pages/minimodules_custom/plug_guid.php',
+        'data_custom/build_rewrite_rules.php',
+        'data_custom/build_db_meta_file.php',
+    }
