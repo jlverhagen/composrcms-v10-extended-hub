@@ -77,7 +77,7 @@ try {
     def test_transport_byte_budget_with_in_memory_service_adapters(self):
         # Exercise the original write callback without DNS, TLS or provider requests.
         source = (CORE / 'sources_custom/extended_http_transport.php').read_text()
-        adapted = source.replace('<?php', '<?php\nnamespace LargeAddonFixture; use \\RuntimeException;', 1)
+        adapted = source.replace('<?php', '<?php\nnamespace LargeAddonFixture; use \\RuntimeException; use \\Throwable;', 1)
         adapters = r"""
 function dns_get_record($host,$flags){return [['ip'=>'8.8.8.8']];}
 function curl_init(){return (object)[];}
