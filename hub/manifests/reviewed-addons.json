@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "03c5ba289600706fc43aa89ce6ae9bd6ccefdcaa",
+  "reviewed_core_commit": "662e8bc2dbbc5b40c3d26559690e6fc086f7ea67",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/03c5ba289600706fc43aa89ce6ae9bd6ccefdcaa/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/662e8bc2dbbc5b40c3d26559690e6fc086f7ea67/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -149,6 +149,10 @@
       "name": "Disastr"
     },
     {
+      "id": "downloads_carousel",
+      "name": "Downloads Carousel"
+    },
+    {
       "id": "facebook_support",
       "name": "Facebook Support"
     },
@@ -271,6 +275,7 @@
     "custom_ratings": "Demo configuration/source consumer checks only. Isolated stock feedback initializer renamed to coexist with addon; CMS/database/template helpers are named adapters. Native consumer function extracted/renamed from corrected Core, rating SELECT and already-rated calls replaced by named fixtures; actual CMS Tempcode and other helpers run after bootstrap with request-local configuration. No addon installation/actual override-loader/FPM/browser/rating submission/review posting/real rating SQL/points/authorization acceptance. Native strict diagnostics start after bootstrap. Existing loader-order configuration reset tracked in #140; addon retained, not excluded. No new apparent security issue established.",
     "data_mappr": "Direct-source CLI registry/block/field/config/cache hooks use named in-memory CMS/catalogue/database/URL/language/Tempcode/float adapters. SQL fragments are captured, not executed; authorization is not established by these fixtures. Actual installed CMS compiler renders both templates with synthetic parameters and request-local map-key cache only; strict diagnostics start after bootstrap. No addon installation, FPM/browser/JavaScript/geolocation, live catalogue CRUD/field pairing, actual Google Maps/API/key/billing/cluster-provider availability or full security acceptance. Legacy external script URLs retained and not requested. Query grouping/privacy follow-up #141 remains source-only, no live exposure established; no exclusion.",
     "directory_protect": "Direct-source CLI request body and namespaced registry; named CMS/page-permission/MIME/header/output-buffer adapters with actual temporary files and binary streams. Legacy streaming diagnostic suppression intercepted for strict checks. No addon installation, actual user/page authorization, Apache rewrite, HTTP/FPM/header emission or full security acceptance. Unchanged source; 496 request cases/4,116 assertions across PHP8.2-8.5, syntax and four source-matching packages pass (#143).",
-    "disastr": "Direct-source CLI cron/shop/install/upgrade/admin/navigation/notification checks use named in-memory database, points, notification, upload, language, URL and UI adapters. Actual Core CRUD/notification parent sources are loaded in a separate declaration/metadata probe without initialization. No live disease release, real points charges, messages, uploads or user rows changed. Native CMS class/Tempcode probe prepared but blocked before bootstrap by OS site-directory permissions; noninteractive service-account sudo requires a password and the existing Webmin Command Shell is unresponsive. No installed addon, actual CMS bootstrap/templates, SQL, cron scheduling, FPM/browser/HTTP/permissions or full gameplay/security acceptance."
+    "disastr": "Direct-source CLI cron/shop/install/upgrade/admin/navigation/notification checks use named in-memory database, points, notification, upload, language, URL and UI adapters. Actual Core CRUD/notification parent sources are loaded in a separate declaration/metadata probe without initialization. No live disease release, real points charges, messages, uploads or user rows changed. Native CMS class/Tempcode probe prepared but blocked before bootstrap by OS site-directory permissions; noninteractive service-account sudo requires a password and the existing Webmin Command Shell is unresponsive. No installed addon, actual CMS bootstrap/templates, SQL, cron scheduling, FPM/browser/HTTP/permissions or full gameplay/security acceptance.",
+    "downloads_carousel": "Direct-source CLI miniblock/registry fixtures use named in-memory CMS/database/selectcode/URL/language/UI/image services. Selected actual Core render_download_box and do_image_thumb bodies are extracted/renamed and executed with synthetic download/rating/licence rows and fixture templates. No actual Tempcode compiler or Core initialization, installed addon/CMS/FPM/browser/JavaScript/animation, SQL/category-permission enforcement, remote image access, thumbnail generation or filesystem/database/user writes. Native CMS route remains unavailable to the current terminal account; not retried or claimed passed here. Existing galleries-off/no-image empty display retained. Visibility/validation follow-up #145 is source-only, no live exposure established; no exclusion."
   }
 }
