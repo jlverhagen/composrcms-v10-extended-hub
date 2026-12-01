@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "a6e174197091cb75cbbd7ae6dbd953ad0764abd7",
+  "reviewed_core_commit": "5497a5db5b867923ef9fc8eab7d935c0ed216216",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/73007d60833927f9280300b26c0c0c76525fe8f5/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/3ccdd71d5726f68f1c62939aa28e6c2e00cf5ce1/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -133,6 +133,10 @@
       "name": "Crosswordr"
     },
     {
+      "id": "custom_ratings",
+      "name": "Custom Ratings (configuration example)"
+    },
+    {
       "id": "facebook_support",
       "name": "Facebook Support"
     },
@@ -251,6 +255,7 @@
     "composr_release_build": "Excluded by user-authorized scope decision #130: obsolete installed-tree/compo.sr release process replaced by Extended GitHub+Hub builders. Historical source/shared installer assets retained; optional read-only Extended release dashboard is future work. No PHP compatibility pass claimed.",
     "composr_tutorials": "Direct-source CLI metadata/cache/order/tag/schema/rating/carousel checks use named CMS/database/URL/image/Tempcode/sort adapters; internal documentation read from source with temporary cache only. Native CMS templates use synthetic rows, strict diagnostics after bootstrap. No addon/zone installation, FPM/browser animation, actual SQL schema/rating/permissions, CMS CRUD/search/snippet routing, generators, full documentation Comcode rendering or external provider/link/content-accuracy acceptance. Existing upstream docs/links and optional recommendations for retired addons retained; source boundary review #133 remains unverified. Package requires the200MiB allowance (#134); existing alpha.26 clients retain50MiB cap until upgraded. No addon split/exclusion needed.",
     "content_oop_api": "Direct-source CLI catalogue query/filter/count/field/language helpers are named in-memory adapters; SQL text is not executed in these cases. Actual installed CMS database wrapper read/cache/update tested with connection-local temporary tables only. No addon installation, FPM, real catalogue schema/field translations/filter SQL, full application consumer, inherited developer subclasses, cache invalidation/coherency or access-policy/security certification. Native strict diagnostics start after CMS bootstrap. This is a server-side developer library, not an HTTP API.",
-    "crosswordr": "Direct-source CLI generator/grid/cell/registry and cached miniblock checks with named synthetic forum/meta/cache/CMS adapters. No addon installation, native CMS bootstrap/Tempcode/database/FPM, browser puzzle interaction, live username pool/cache/authorization or full puzzle-generation quality acceptance. Unused legacy client is not runtime-tested: missing XML/HTTP helpers and obsolete generator API tracked separately in #138. No new apparent security issue established; not a security certification."
+    "crosswordr": "Direct-source CLI generator/grid/cell/registry and cached miniblock checks with named synthetic forum/meta/cache/CMS adapters. No addon installation, native CMS bootstrap/Tempcode/database/FPM, browser puzzle interaction, live username pool/cache/authorization or full puzzle-generation quality acceptance. Unused legacy client is not runtime-tested: missing XML/HTTP helpers and obsolete generator API tracked separately in #138. No new apparent security issue established; not a security certification.",
+    "custom_ratings": "Demo configuration/source consumer checks only. Isolated stock feedback initializer renamed to coexist with addon; CMS/database/template helpers are named adapters. Native consumer function extracted/renamed from corrected Core, rating SELECT and already-rated calls replaced by named fixtures; actual CMS Tempcode and other helpers run after bootstrap with request-local configuration. No addon installation/actual override-loader/FPM/browser/rating submission/review posting/real rating SQL/points/authorization acceptance. Native strict diagnostics start after bootstrap. Existing loader-order configuration reset tracked in #140; addon retained, not excluded. No new apparent security issue established."
   }
 }

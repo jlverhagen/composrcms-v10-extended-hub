@@ -39,7 +39,7 @@ The verifier checks the four archive payloads against each other, quick installe
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
-GitHub workflow. Leaving `addon_ids` blank builds all 50 reviewed entries.
+GitHub workflow. Leaving `addon_ids` blank builds all 51 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs
 are rejected before export. PHP compatibility evidence and known provider,
 security and tooling limits stay attached to the selection and build record.
@@ -136,3 +136,5 @@ Addon TAR/download/preflight allowance is200MiB, user-authorized after offline b
 `content_oop_api` is queued as unchanged entry49 (#136).220 isolated library checks plus20 native CMS database-object checks/four temporary-table workflows across PHP8.2–8.5,16 syntax checks/four two-payload packages pass. No addon installation/FPM/full catalogue SQL/translation/consumer/security acceptance. PHP developer library, not REST endpoint; alpha.26 unchanged.
 
 `crosswordr` is queued as corrected entry50 (#137). Minimum Core ancestry requires `a6e174197091cb75cbbd7ae6dbd953ad0764abd7` for generator/grid/reference guards.140 isolated assertions/56 cases on PHP8.2–8.5,32 syntax checks and four11-payload packages pass. No installed CMS/FPM/browser/full puzzle-quality acceptance. Unused legacy client remains incomplete (#138); retained, not excluded. Alpha.26 unchanged.
+
+`custom_ratings` is queued as unchanged demo configuration entry51 (#139). Core minimum ancestry requires `5497a5db5b867923ef9fc8eab7d935c0ed216216` for shared ratings null-template cache-key normalization on PHP8.5.460 isolated assertions plus72 native CMS template cases/172 assertions across PHP8.2–8.5 pass;20 syntax checks/four two-payload packages. Existing loader-order configuration reset #140 remains; no actual override installation/FPM/submission/review-write or production-readiness claim. Alpha.26 unchanged.
