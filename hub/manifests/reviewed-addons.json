@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "c66b9ce2aaf23edb125b9597aa1afc1e83e61433",
+  "reviewed_core_commit": "102ebe3d7c179f403276c8de8efb1521f67ca313",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/c66b9ce2aaf23edb125b9597aa1afc1e83e61433/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/102ebe3d7c179f403276c8de8efb1521f67ca313/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -206,6 +206,10 @@
       "name": "Health Check"
     },
     {
+      "id": "idolisr",
+      "name": "Idolisr"
+    },
+    {
       "id": "image_slider",
       "name": "Image Slider"
     },
@@ -318,6 +322,7 @@
     "git_status": "Excluded by owner-authorized scope decision Core #155: legacy browser Git deployment tool assumes a CMS checkout and origin/same branch, fails modern branch names, and needs command/path boundary redesign. No PHP compatibility pass. Historical source and existing installations retained; optional Extended-aware read-only Git viewer specified in #155. Reviewed60 unchanged.",
     "google_search": "Direct-source registry/block/cache expressions use named configuration/language/Tempcode adapters; ID/result-page variations and both TTL modes covered. Template/page checks are static source inspection, not actual compilation/rendering. No native CMS/bootstrap/installed/FPM/browser/Google client/provider or full security acceptance; no HTTP requests/site writes. Client initialization/metadata follow-up #157 remains unverified; no exclusion. Native site access remains unavailable to the current terminal account.",
     "group_points": "Exact addon source bodies execute in a fixture namespace. Clock/date, SQL, forum, stock total, points awards, configuration/watermarks, language, URL and Tempcode services are named adapters; all effects captured. No actual override-loader/native CMS/DB/Tempcode/installed/FPM/browser, real settings/points/watermarks/cron scheduling, authorization/concurrency or full security acceptance. Shared support-credit accounting preserved; one-off bonus/configuration review #159 separate, no exclusion. Native site access remains unavailable to the current terminal account.",
-    "health_check": "Exact addon source executes in a fixture namespace. All22 category declarations,80 section discovery and empty-selection routes in install/test/live contexts covered, plus31 config metadata hooks. Selected engine/result filtering/admin GET+empty POST/cron/helper/cache/RAM/PHP/PCRE bodies use named CMS/clock/shell/HTTP/notification/UI adapters. Not every operational check body. No actual network/shell scans, mail, automatic repair/accounts, native CMS/SQL/Tempcode/installed/FPM/browser or full security acceptance. Extended catalogue/updater and legacy service/check modernization deferred per owner in #161; addon retained."
+    "health_check": "Exact addon source executes in a fixture namespace. All22 category declarations,80 section discovery and empty-selection routes in install/test/live contexts covered, plus31 config metadata hooks. Selected engine/result filtering/admin GET+empty POST/cron/helper/cache/RAM/PHP/PCRE bodies use named CMS/clock/shell/HTTP/notification/UI adapters. Not every operational check body. No actual network/shell scans, mail, automatic repair/accounts, native CMS/SQL/Tempcode/installed/FPM/browser or full security acceptance. Extended catalogue/updater and legacy service/check modernization deferred per owner in #161; addon retained.",
+    "idolisr": "Exact registry/member-hook/miniblock sources use named in-memory SQL/forum/member/rank/signature/translation/URL/Tempcode adapters. SQL captured, not executed. Category/default/development/deleted-member/recent-transfer filters, anonymity flags and profile counts covered; static template markers only. No actual CMS/DB/template compiler/browser anonymity/points form or transfer/install/FPM/permissions/full security acceptance. Hardcoded role labels and Conversr-specific helpers retained; cross-forum portability/query authorization not established. No live points or user data changed."
   }
 }
