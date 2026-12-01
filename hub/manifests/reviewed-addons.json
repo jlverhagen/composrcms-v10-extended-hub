@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "6a26747a38c063f289d33d66d00b776cd96a669c",
+  "reviewed_core_commit": "145703bcbfa3a73e93d649f0e9e7bdf87f2e8cc8",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/6a26747a38c063f289d33d66d00b776cd96a669c/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/145703bcbfa3a73e93d649f0e9e7bdf87f2e8cc8/docs/extended/probes/jestr-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -280,6 +280,10 @@
     {
       "id": "webdav",
       "name": "WebDAV"
+    },
+    {
+      "id": "jestr",
+      "name": "Jestr"
     }
   ],
   "known_limitations": {
@@ -333,6 +337,7 @@
     "health_check": "Exact addon source executes in a fixture namespace. All22 category declarations,80 section discovery and empty-selection routes in install/test/live contexts covered, plus31 config metadata hooks. Selected engine/result filtering/admin GET+empty POST/cron/helper/cache/RAM/PHP/PCRE bodies use named CMS/clock/shell/HTTP/notification/UI adapters. Not every operational check body. No actual network/shell scans, mail, automatic repair/accounts, native CMS/SQL/Tempcode/installed/FPM/browser or full security acceptance. Extended catalogue/updater and legacy service/check modernization deferred per owner in #161; addon retained.",
     "idolisr": "Exact registry/member-hook/miniblock sources use named in-memory SQL/forum/member/rank/signature/translation/URL/Tempcode adapters. SQL captured, not executed. Category/default/development/deleted-member/recent-transfer filters, anonymity flags and profile counts covered; static template markers only. No actual CMS/DB/template compiler/browser anonymity/points form or transfer/install/FPM/permissions/full security acceptance. Hardcoded role labels and Conversr-specific helpers retained; cross-forum portability/query authorization not established. No live points or user data changed.",
     "installprofile_generator": "Exact generator source in fixture namespace; final exit becomes fixture exception. Actual Core php_addslashes helper and replacement table, temporary fixture pages, compiled generated profile class and inert install_code round trips covered. CMS database/addon/hook-extraction/Comcode-parser/settings/headers/TAR services are named adapters. No actual streamed TAR engine, native CMS/Setup Wizard/hook-loader/Comcode/compiler integration/install/FPM/browser/full security acceptance or live configuration/credential/site-data inspection. Export hardening #165 remains open; owner-requested bundled profiles/descriptions/screenshots #164 is separate future work. No exclusion.",
-    "iotds": "Actual helpers/main block/preview/trackback/setup block/module schema/install/uninstall use named in-memory DB/forum/language/thumbnail/translation/URL/Tempcode/points/notification/upload/sitemap adapters. Actual Core CRUD/notification parents load separately for declaration/metadata only. All effects captured. No native CMS/SQL/template compilation/image processing/uploads/deletion/real points/messages/installed/FPM/browser or authorization/security acceptance. Remaining RSS/search/Commandr/import/sitemap/page workflows not runtime accepted. Upload/feedback/visibility follow-up #167 remains separate; no exclusion."
+    "iotds": "Actual helpers/main block/preview/trackback/setup block/module schema/install/uninstall use named in-memory DB/forum/language/thumbnail/translation/URL/Tempcode/points/notification/upload/sitemap adapters. Actual Core CRUD/notification parents load separately for declaration/metadata only. All effects captured. No native CMS/SQL/template compilation/image processing/uploads/deletion/real points/messages/installed/FPM/browser or authorization/security acceptance. Remaining RSS/search/Commandr/import/sitemap/page workflows not runtime accepted. Upload/feedback/visibility follow-up #167 remains separate; no exclusion.",
+    "jestr": "Actual addon source and Core replacement helper, forum parent/modified driver declarations and transformed topic declaration; fixture options/selectcode/usergroups/member/avatar services. PHP8.2\u20138.5:432 assertions/180 cases and64 syntax checks. No native CMS initialization/real DB/installed/FPM/browser/Tempcode compilation or emoticon JavaScript acceptance. Empty/missing prefixes and terminating replacement cursor corrected; no exclusion."
   }
 }
