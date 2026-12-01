@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "5497a5db5b867923ef9fc8eab7d935c0ed216216",
+  "reviewed_core_commit": "6ae92e428bad13dbf71e5715d7a65a32ebc3433a",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/caf9be279495851a1508ad6fb7fdf9a3bda790c7/docs/extended/php-w15-reconciliation-2026-11-28.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/6ae92e428bad13dbf71e5715d7a65a32ebc3433a/docs/extended/php-w15-reconciliation-2026-11-28.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -141,6 +141,10 @@
       "name": "Data Mappr"
     },
     {
+      "id": "directory_protect",
+      "name": "Directory Protect"
+    },
+    {
       "id": "facebook_support",
       "name": "Facebook Support"
     },
@@ -261,6 +265,7 @@
     "content_oop_api": "Direct-source CLI catalogue query/filter/count/field/language helpers are named in-memory adapters; SQL text is not executed in these cases. Actual installed CMS database wrapper read/cache/update tested with connection-local temporary tables only. No addon installation, FPM, real catalogue schema/field translations/filter SQL, full application consumer, inherited developer subclasses, cache invalidation/coherency or access-policy/security certification. Native strict diagnostics start after CMS bootstrap. This is a server-side developer library, not an HTTP API.",
     "crosswordr": "Direct-source CLI generator/grid/cell/registry and cached miniblock checks with named synthetic forum/meta/cache/CMS adapters. No addon installation, native CMS bootstrap/Tempcode/database/FPM, browser puzzle interaction, live username pool/cache/authorization or full puzzle-generation quality acceptance. Unused legacy client is not runtime-tested: missing XML/HTTP helpers and obsolete generator API tracked separately in #138. No new apparent security issue established; not a security certification.",
     "custom_ratings": "Demo configuration/source consumer checks only. Isolated stock feedback initializer renamed to coexist with addon; CMS/database/template helpers are named adapters. Native consumer function extracted/renamed from corrected Core, rating SELECT and already-rated calls replaced by named fixtures; actual CMS Tempcode and other helpers run after bootstrap with request-local configuration. No addon installation/actual override-loader/FPM/browser/rating submission/review posting/real rating SQL/points/authorization acceptance. Native strict diagnostics start after bootstrap. Existing loader-order configuration reset tracked in #140; addon retained, not excluded. No new apparent security issue established.",
-    "data_mappr": "Direct-source CLI registry/block/field/config/cache hooks use named in-memory CMS/catalogue/database/URL/language/Tempcode/float adapters. SQL fragments are captured, not executed; authorization is not established by these fixtures. Actual installed CMS compiler renders both templates with synthetic parameters and request-local map-key cache only; strict diagnostics start after bootstrap. No addon installation, FPM/browser/JavaScript/geolocation, live catalogue CRUD/field pairing, actual Google Maps/API/key/billing/cluster-provider availability or full security acceptance. Legacy external script URLs retained and not requested. Query grouping/privacy follow-up #141 remains source-only, no live exposure established; no exclusion."
+    "data_mappr": "Direct-source CLI registry/block/field/config/cache hooks use named in-memory CMS/catalogue/database/URL/language/Tempcode/float adapters. SQL fragments are captured, not executed; authorization is not established by these fixtures. Actual installed CMS compiler renders both templates with synthetic parameters and request-local map-key cache only; strict diagnostics start after bootstrap. No addon installation, FPM/browser/JavaScript/geolocation, live catalogue CRUD/field pairing, actual Google Maps/API/key/billing/cluster-provider availability or full security acceptance. Legacy external script URLs retained and not requested. Query grouping/privacy follow-up #141 remains source-only, no live exposure established; no exclusion.",
+    "directory_protect": "Direct-source CLI request body and namespaced registry; named CMS/page-permission/MIME/header/output-buffer adapters with actual temporary files and binary streams. Legacy streaming diagnostic suppression intercepted for strict checks. No addon installation, actual user/page authorization, Apache rewrite, HTTP/FPM/header emission or full security acceptance. Unchanged source; 496 request cases/4,116 assertions across PHP8.2-8.5, syntax and four source-matching packages pass (#143)."
   }
 }
