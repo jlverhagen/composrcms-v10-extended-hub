@@ -12,6 +12,7 @@ on:
       - 'hub/tests/run_newsletter_no_members_audit.py'
       - 'hub/tests/run_nusearch_audit.py'
       - 'hub/tests/run_pagination_protection_audit.py'
+      - 'hub/tests/run_password_censor_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -103,6 +104,12 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_pagination_protection_audit.py --core core --output results/${{ matrix.php }}/pagination-protection
+      - name: Run password censor compatibility and package checks
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_password_censor_audit.py --core core --output results/${{ matrix.php }}/password-censor
       - uses: actions/upload-artifact@v4
         if: always()
         with:
