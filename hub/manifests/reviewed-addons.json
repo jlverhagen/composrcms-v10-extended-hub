@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "e64473244ca08cf7fe5da9e24bd8777f3a070ba6",
+  "reviewed_core_commit": "7ba8a94f6af19f3e3e7a8f1859c8a0a95485438c",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/e64473244ca08cf7fe5da9e24bd8777f3a070ba6/docs/extended/probes/member-filedumps-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/7ba8a94f6af19f3e3e7a8f1859c8a0a95485438c/docs/extended/probes/mentorr-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -304,6 +304,10 @@
     {
       "id": "member_filedumps",
       "name": "Member file libraries"
+    },
+    {
+      "id": "mentorr",
+      "name": "Mentorr"
     }
   ],
   "known_limitations": {
@@ -363,6 +367,7 @@
     "language_TA": "Unchanged translation payloads. Actual Core require_lang/parser/do_lang English fallback and temporal C-locale rendering; actual Tamil CSS filter/parents. Cache disabled and runtime/path/brand/spelling/newline services are explicit fixtures. No complete CMS initialization/install/FPM/browser/Comcode/Tempcode/OS Spanish-Tamil locale or font availability/linguistic/security acceptance. Translation coverage/placeholder/provenance/update-workflow candidates deferred in #170; no exclusion.",
     "mediaelement": "Bounded PHP8.2\u20138.5 direct-source compatibility checks pass. Actual registry/Core audio-video media parent/hooks/parameter normalization with explicit service fixtures, native image headers and static template contracts only. Audio explicitly requests jQuery. No actual Tempcode compiler/install/FPM/browser/player/codec/network/Flash/Silverlight/security acceptance. Vendored2.19.0/plugin/browser modernization deferred in Core#173; no exclusion.",
     "member_comments": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only. No native CMS/SQL/real forums/subscriptions/main_comments/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Username-derived categories and lazy creation/notification-policy follow-up deferred in Core#174. No exclusion.",
-    "member_filedumps": "Actual addon hooks/miniblock and Core get_directory_contents use native owned directory enumeration/filesize with named forum/DB/language/URL/Tempcode/privilege/ignore/format services. Missing/unsafe username folders are rejected and file URL segments encoded. No live member data, SQL/upload/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Access/storage/rename/schema/lifecycle review remains Core#176; no exclusion."
+    "member_filedumps": "Actual addon hooks/miniblock and Core get_directory_contents use native owned directory enumeration/filesize with named forum/DB/language/URL/Tempcode/privilege/ignore/format services. Missing/unsafe username folders are rejected and file URL segments encoded. No live member data, SQL/upload/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Access/storage/rename/schema/lifecycle review remains Core#176; no exclusion.",
+    "mentorr": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies with named DB/forum/config/language/points-field/topic/post/notification/promotion services; all effects captured, SQL not executed. Empty query/invalid insert/missing names guarded, ID and legacy-name group selection supported, Core include_in_log API preserved. No real accounts/points/friendships/topics/messages or actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance. Reward/eligibility/lifecycle/default migration review deferred in Core#178; no exclusion."
   }
 }
