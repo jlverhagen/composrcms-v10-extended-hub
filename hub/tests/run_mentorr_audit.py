@@ -4,7 +4,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import shutil
 import tempfile
@@ -22,7 +21,7 @@ def main():
     repo = Path(__file__).resolve().parents[2]
     probe = core / 'docs/extended/probes/mentorr-isolated.php'
     registry = core / 'sources_custom/hooks/systems/addon_registry/mentorr.php'
-    files = re.findall(r"'([^']+)'", registry.read_text().split('function get_file_list()')[1])
+    files = json.loads(subprocess.check_output(['php', '-r', 'require $argv[1]; echo json_encode((new Hook_addon_registry_mentorr())->get_file_list(), JSON_THROW_ON_ERROR);', str(registry)], text=True))
     assert len(files) == len(set(files)) == 5
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
