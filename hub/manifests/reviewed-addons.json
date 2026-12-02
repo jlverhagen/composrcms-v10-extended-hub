@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "7395f025dabdde88b337836d331b99966e8f2766",
+  "reviewed_core_commit": "a63e4061aed82756f220fb07008f04803ddc92aa",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/7395f025dabdde88b337836d331b99966e8f2766/docs/extended/probes/meta-toolkit-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/a63e4061aed82756f220fb07008f04803ddc92aa/docs/extended/probes/meta-toolkit-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",

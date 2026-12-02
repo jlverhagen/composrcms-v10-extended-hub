@@ -84,6 +84,9 @@ def main():
         assert old.returncode != 0 and not old.stderr, (old.stdout, old.stderr)
         baseline_result = json.loads(old.stdout)
         assert len(baseline_result['failures']) >= 5, baseline_result
+        old_upgrade, _ = probe_run(probe, baseline, 'upgrade', base_out)
+        assert old_upgrade.returncode != 0 and 'filemtime()' in old_upgrade.stderr, (old_upgrade.stdout, old_upgrade.stderr)
+        baseline_result['upgrade_diagnostic'] = old_upgrade.stderr
     native_out = output / 'native'
     native_out.mkdir()
     run, _ = probe_run(probe, core, 'main', native_out)
@@ -112,6 +115,7 @@ def main():
             assert state['tar_files'][0][1] == 'sources/blocks/fixture.php'
         mode_results.append({'mode': mode, 'checks': state['checks'], 'result': 'pass', 'effects': 'fixture services only'})
     result['baseline_failures'] = baseline_result['failures']
+    result['baseline_upgrade_diagnostic'] = baseline_result['upgrade_diagnostic']
     result['component_modes'] = mode_results
     php_files = [core / p for p in files if p.endswith('.php')] + [probe] + [core / p for p in SUPPORT]
     for path in php_files:
