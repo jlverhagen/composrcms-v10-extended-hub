@@ -17,6 +17,9 @@ on:
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
+      - 'hub/tests/test_performance_compile_scope.py'
+      - 'hub/tests/test_addon_maintenance_policy.py'
+      - 'hub/publisher/**'
 
 permissions:
   contents: read
@@ -57,6 +60,14 @@ jobs:
           node --check core/themes/default/javascript_custom/mediaelement-and-player.js
       - name: Build existing PHP component image
         run: docker build --pull --build-arg PHP_MINOR=${{ matrix.php }} --tag w15-php --file hub/tests/php-components.Dockerfile hub/tests
+      - name: Verify owner-excluded performance compiler publication guards
+        run: |
+          docker run --rm --network none --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint w15-php sh -e -c '
+            php -l hub/publisher/build_addon_tars.php
+            python3 -m unittest discover -s hub/tests -p test_performance_compile_scope.py
+            python3 -m unittest discover -s hub/tests -p test_addon_maintenance_policy.py
+            python3 -m unittest discover -s hub/tests -p test_composr_packages.py
+          '
       - name: Run offline compatibility and package checks
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \

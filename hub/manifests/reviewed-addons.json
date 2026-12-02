@@ -14,7 +14,8 @@
     "nested_cpf_csv_lists",
     "composr_homesite_support_credits",
     "composr_release_build",
-    "git_status"
+    "git_status",
+    "performance_compile"
   ],
   "addons": [
     {
@@ -398,6 +399,7 @@
     "nusearch": "Experimental search index prototype. Actual tokeniser/engine/cron and Core language/FieldsSearchHook declarations use captured services. No SQL/schema/site-content/cron/benchmark/install/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensive. Lifecycle/migrations/ranking/permissions/diagnostic-access modernization Core #184 deferred; retained. Existing CRC character-bit calculation causes same-length ASCII collisions; index rebuild/checksum correction deferred in Core #184. No checksum/search-result correctness acceptance.",
     "pagination_protection": "Unchanged source; bounded startup hook/native query parsing/Core integer getter with explicit parser fixture. Lowercase max substring, numeric strings and GET only; Core slash/hash parsing and non-string inputs preserved. No actual startup/cache/HTTP/result-limit/authorization/install/FPM/browser/security acceptance. Scope/configurable limits deferred Core #186; retained.",
     "password_censor": "Actual source/Core native legacy crypto and patched notification function with captured DB/dispatcher services and owned synthetic fixture keys. No real SQL/posts/site keys/notification delivery/cron/loader/Tempcode/JS/install/FPM/browser/security/detection completeness acceptance. Retention/heuristics/crypto format/lifecycle modernization Core #188; retained.",
-    "pdf_viewer": "Actual registry/Core PDF renderer/parameters/fallback with named services; static template and isolated bundled Node option/glyph checks. No CMS bootstrap/real Tempcode/install/FPM/browser/PDF rendering/CORS/attachment authorization/security acceptance. Viewer eval default disabled per CVE-2024-4367 workaround; old PDF.js modernization remains Core #190. Retained; hidden controls are not document access protection."
+    "pdf_viewer": "Actual registry/Core PDF renderer/parameters/fallback with named services; static template and isolated bundled Node option/glyph checks. No CMS bootstrap/real Tempcode/install/FPM/browser/PDF rendering/CORS/attachment authorization/security acceptance. Viewer eval default disabled per CVE-2024-4367 workaround; old PDF.js modernization remains Core #190. Retained; hidden controls are not document access protection.",
+    "performance_compile": "Excluded by owner decision Core #192: HipHop PHP compilation is explicitly a purpose of its override compiler. Skip compatibility audit; preserve historical source and installations. Both addon payloads blocked from maintained publication."
   }
 }
