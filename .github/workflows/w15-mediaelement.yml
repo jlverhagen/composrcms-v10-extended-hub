@@ -10,6 +10,7 @@ on:
       - 'hub/tests/run_mentorr_audit.py'
       - 'hub/tests/run_meta_toolkit_audit.py'
       - 'hub/tests/run_newsletter_no_members_audit.py'
+      - 'hub/tests/run_nusearch_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -89,6 +90,12 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_newsletter_no_members_audit.py --core core --output results/${{ matrix.php }}/newsletter-no-members
+      - name: Run nusearch compatibility and package checks
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_nusearch_audit.py --core core --output results/${{ matrix.php }}/nusearch
       - uses: actions/upload-artifact@v4
         if: always()
         with:
