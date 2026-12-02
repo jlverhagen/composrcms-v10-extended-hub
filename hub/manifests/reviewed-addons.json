@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "0f115e0429b5ae3b82392aaff51ab5628065b2f0",
+  "reviewed_core_commit": "2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/0f115e0429b5ae3b82392aaff51ab5628065b2f0/docs/extended/probes/mediaelement-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2bcb9e9ffc473fc43ab05b4ac7bdcf64a778e761/docs/extended/probes/member-comments-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -296,6 +296,10 @@
     {
       "id": "mediaelement",
       "name": "MediaElement player"
+    },
+    {
+      "id": "member_comments",
+      "name": "Member profile comments"
     }
   ],
   "known_limitations": {
@@ -353,6 +357,7 @@
     "jestr": "Actual addon source and Core replacement helper, forum parent/modified driver declarations and transformed topic declaration; fixture options/selectcode/usergroups/member/avatar services. PHP8.2\u20138.5:432 assertions/180 cases and64 syntax checks. No native CMS initialization/real DB/installed/FPM/browser/Tempcode compilation or emoticon JavaScript acceptance. Empty/missing prefixes and terminating replacement cursor corrected; no exclusion.",
     "language_ES": "Unchanged translation payloads. Actual Core require_lang/parser/do_lang English fallback and temporal C-locale rendering; actual Tamil CSS filter/parents. Cache disabled and runtime/path/brand/spelling/newline services are explicit fixtures. No complete CMS initialization/install/FPM/browser/Comcode/Tempcode/OS Spanish-Tamil locale or font availability/linguistic/security acceptance. Translation coverage/placeholder/provenance/update-workflow candidates deferred in #170; no exclusion.",
     "language_TA": "Unchanged translation payloads. Actual Core require_lang/parser/do_lang English fallback and temporal C-locale rendering; actual Tamil CSS filter/parents. Cache disabled and runtime/path/brand/spelling/newline services are explicit fixtures. No complete CMS initialization/install/FPM/browser/Comcode/Tempcode/OS Spanish-Tamil locale or font availability/linguistic/security acceptance. Translation coverage/placeholder/provenance/update-workflow candidates deferred in #170; no exclusion.",
-    "mediaelement": "Bounded PHP8.2\u20138.5 direct-source compatibility checks pass. Actual registry/Core audio-video media parent/hooks/parameter normalization with explicit service fixtures, native image headers and static template contracts only. Audio explicitly requests jQuery. No actual Tempcode compiler/install/FPM/browser/player/codec/network/Flash/Silverlight/security acceptance. Vendored2.19.0/plugin/browser modernization deferred in Core#173; no exclusion."
+    "mediaelement": "Bounded PHP8.2\u20138.5 direct-source compatibility checks pass. Actual registry/Core audio-video media parent/hooks/parameter normalization with explicit service fixtures, native image headers and static template contracts only. Audio explicitly requests jQuery. No actual Tempcode compiler/install/FPM/browser/player/codec/network/Flash/Silverlight/security acceptance. Vendored2.19.0/plugin/browser modernization deferred in Core#173; no exclusion.",
+    "member_comments": "Actual registry/profile-tab hook with fixture DB/forum/language/notification/Tempcode/preprocessing services; all writes captured in memory. Static template contract only. No native CMS/SQL/real forums/subscriptions/main_comments/posting/notification delivery/Tempcode compilation/install/FPM/browser/authorization/security acceptance. Username-derived categories and lazy creation/notification-policy follow-up deferred in Core#174. No exclusion."
   }
 }
