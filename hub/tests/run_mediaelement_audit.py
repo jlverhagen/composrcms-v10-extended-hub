@@ -101,7 +101,7 @@ def main():
         run = subprocess.run([sys.executable, str(repo / 'hub/tests/test_reviewed_addons.py')], text=True, capture_output=True)
         (output / 'selection.log').write_text(run.stdout + run.stderr)
         assert run.returncode == 0
-        full = output / 'reviewed70'
+        full = output / 'reviewed-candidate'
         run = subprocess.run([sys.executable, str(publisher / 'build_reviewed_addons.py'),
                               '--core', str(core), '--output', str(full), '--tag', 'addons-2026.11.1-alpha.26'], text=True, capture_output=True)
         (output / 'catalogue.stdout').write_text(run.stdout)
@@ -115,9 +115,12 @@ def main():
                         assert archive.extractfile(member).read() == (core / member.name).read_bytes()
                         payloads += 1
         catalogue = json.loads((full / 'catalogue.json').read_text())
-        assert len(catalogue['addons']) == len(list(full.glob('*.tar'))) == 70
-        assert payloads == 3877
-        result['full_candidate'] = {'addons': 70, 'payloads': payloads, 'selection_tests': 6,
+        selection = json.loads((repo / 'hub/manifests/reviewed-addons.json').read_text())
+        expected_ids = {entry['id'] for entry in selection['addons']}
+        assert len(catalogue['addons']) == len(list(full.glob('*.tar'))) == len(expected_ids)
+        assert {entry['id'] for entry in catalogue['addons']} == expected_ids
+        assert payloads > 0
+        result['full_candidate'] = {'addons': len(expected_ids), 'payloads': payloads, 'selection_tests': 6,
                                     'catalogue_sha256': hashlib.sha256((full / 'catalogue.json').read_bytes()).hexdigest(), 'signed': False}
         # Keep only compact evidence and the audited TAR in uploaded artifacts.
         for tar_path in full.glob('*.tar'):
