@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "28714a3cff58e82db8a0f063e0379422cd88b0c0",
+  "reviewed_core_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/28714a3cff58e82db8a0f063e0379422cd88b0c0/docs/extended/probes/pdf-viewer-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/dba8e33e0d4670e2c3e1940dc3ac3de89138007e/docs/extended/probes/pdf-viewer-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
