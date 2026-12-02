@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "6f6e27916b060d096f279adc25aa5773c4eb38eb",
+  "reviewed_core_commit": "2b01f52a716a46f604e214a3b27e0e75f954d644",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/6f6e27916b060d096f279adc25aa5773c4eb38eb/docs/extended/probes/password-censor-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2b01f52a716a46f604e214a3b27e0e75f954d644/docs/extended/probes/password-censor-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
