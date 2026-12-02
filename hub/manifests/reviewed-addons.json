@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "a86923afb7aae7c5942c51564eec2b01bf5aa88b",
+  "reviewed_core_commit": "bc1951cc892a9ae7145906e13196577ff57cd817",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/a86923afb7aae7c5942c51564eec2b01bf5aa88b/docs/extended/probes/newsletter-no-members-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/bc1951cc892a9ae7145906e13196577ff57cd817/docs/extended/probes/nusearch-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -316,6 +316,10 @@
     {
       "id": "newsletter_no_members",
       "name": "Newsletter no members"
+    },
+    {
+      "id": "nusearch",
+      "name": "NuSearch"
     }
   ],
   "known_limitations": {
@@ -378,6 +382,7 @@
     "member_filedumps": "Actual addon hooks/miniblock and Core get_directory_contents use native owned directory enumeration/filesize with named forum/DB/language/URL/Tempcode/privilege/ignore/format services. Missing/unsafe username folders are rejected and file URL segments encoded. No live member data, SQL/upload/download routes/authorization/symlink containment/Tempcode/install/FPM/browser/security acceptance. Access/storage/rename/schema/lifecycle review remains Core#176; no exclusion.",
     "mentorr": "Actual addon source and extracted actual Core Comcode/point_info/gift helper bodies with named DB/forum/config/language/points-field/topic/post/notification/promotion services; all effects captured, SQL not executed. Empty query/invalid insert/missing names guarded, ID and legacy-name group selection supported, Core include_in_log API preserved. No real accounts/points/friendships/topics/messages or actual override loader/CMS/SQL/registration/expiry/permission/Tempcode/install/FPM/browser/security acceptance. Reward/eligibility/lifecycle/default migration review deferred in Core#178; no exclusion.",
     "meta_toolkit": "Bounded isolated source/component checks with captured DB, cleanup, HTTP installer and TAR/ZIP/export services. Actual Core metadata/MySQL SQL generator and owned native file reads/config restoration. No real site/SQL/shell export/cleanup/installation/backup-restore/override-loader/FPM/browser/security acceptance. Legacy destructive-tool and Extended integration modernization: Core #180; retained.",
-    "newsletter_no_members": "Actual cron/registry and Core SQL comparison source with captured DB services and synthetic Python SQLite statement checks. No real member/subscription/cron/mail/install/FPM/browser/MySQL/security acceptance. Subscription policy/catch-up follow-up Core #182; retained."
+    "newsletter_no_members": "Actual cron/registry and Core SQL comparison source with captured DB services and synthetic Python SQLite statement checks. No real member/subscription/cron/mail/install/FPM/browser/MySQL/security acceptance. Subscription policy/catch-up follow-up Core #182; retained.",
+    "nusearch": "Experimental search index prototype. Actual tokeniser/engine/cron and Core language/FieldsSearchHook declarations use captured services. No SQL/schema/site-content/cron/benchmark/install/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensive. Lifecycle/migrations/ranking/permissions/diagnostic-access modernization Core #184 deferred; retained."
   }
 }
