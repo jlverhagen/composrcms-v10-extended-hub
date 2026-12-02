@@ -44,12 +44,12 @@ def main():
         original = subprocess.check_output(['git', '-C', str(core), 'show',
                                            '0f115e0429b5ae3b82392aaff51ab5628065b2f0^:themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl'])
         (baseline / 'themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl').write_bytes(original)
-        run = subprocess.run(['php', str(probe), str(baseline)], text=True, capture_output=True)
+        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(baseline)], text=True, capture_output=True)
         (output / 'baseline.stdout').write_text(run.stdout)
         (output / 'baseline.stderr').write_text(run.stderr)
-        assert run.returncode != 0 and 'jQuery declared before player' in run.stderr
+        assert run.returncode != 0 and 'jQuery declared before player' in run.stderr, (run.stdout, run.stderr)
 
-    run = subprocess.run(['php', str(probe), str(core)], text=True, capture_output=True)
+    run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(core)], text=True, capture_output=True)
     (output / 'native.stdout').write_text(run.stdout)
     (output / 'native.stderr').write_text(run.stderr)
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)

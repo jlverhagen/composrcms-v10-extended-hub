@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w15-mediaelement.yml'
       - 'hub/tests/run_mediaelement_audit.py'
+      - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
 
