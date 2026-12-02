@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w15-mediaelement.yml'
       - 'hub/tests/run_mediaelement_audit.py'
       - 'hub/tests/run_member_comments_audit.py'
+      - 'hub/tests/run_member_filedumps_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -61,6 +62,12 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_member_comments_audit.py --core core --output results/${{ matrix.php }}/member-comments
+      - name: Run member filedumps compatibility and package checks
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_member_filedumps_audit.py --core core --output results/${{ matrix.php }}/member-filedumps
       - uses: actions/upload-artifact@v4
         if: always()
         with:
