@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "2b01f52a716a46f604e214a3b27e0e75f954d644",
+  "reviewed_core_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2b01f52a716a46f604e214a3b27e0e75f954d644/docs/extended/probes/password-censor-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/dba8e33e0d4670e2c3e1940dc3ac3de89138007e/docs/extended/probes/pdf-viewer-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -328,6 +328,10 @@
     {
       "id": "password_censor",
       "name": "Password Censor"
+    },
+    {
+      "id": "pdf_viewer",
+      "name": "PDF Viewer"
     }
   ],
   "known_limitations": {
@@ -393,6 +397,7 @@
     "newsletter_no_members": "Actual cron/registry and Core SQL comparison source with captured DB services and synthetic Python SQLite statement checks. No real member/subscription/cron/mail/install/FPM/browser/MySQL/security acceptance. Subscription policy/catch-up follow-up Core #182; retained.",
     "nusearch": "Experimental search index prototype. Actual tokeniser/engine/cron and Core language/FieldsSearchHook declarations use captured services. No SQL/schema/site-content/cron/benchmark/install/FPM/browser/security/performance acceptance; hook run/render/full indexing not comprehensive. Lifecycle/migrations/ranking/permissions/diagnostic-access modernization Core #184 deferred; retained. Existing CRC character-bit calculation causes same-length ASCII collisions; index rebuild/checksum correction deferred in Core #184. No checksum/search-result correctness acceptance.",
     "pagination_protection": "Unchanged source; bounded startup hook/native query parsing/Core integer getter with explicit parser fixture. Lowercase max substring, numeric strings and GET only; Core slash/hash parsing and non-string inputs preserved. No actual startup/cache/HTTP/result-limit/authorization/install/FPM/browser/security acceptance. Scope/configurable limits deferred Core #186; retained.",
-    "password_censor": "Actual source/Core native legacy crypto and patched notification function with captured DB/dispatcher services and owned synthetic fixture keys. No real SQL/posts/site keys/notification delivery/cron/loader/Tempcode/JS/install/FPM/browser/security/detection completeness acceptance. Retention/heuristics/crypto format/lifecycle modernization Core #188; retained."
+    "password_censor": "Actual source/Core native legacy crypto and patched notification function with captured DB/dispatcher services and owned synthetic fixture keys. No real SQL/posts/site keys/notification delivery/cron/loader/Tempcode/JS/install/FPM/browser/security/detection completeness acceptance. Retention/heuristics/crypto format/lifecycle modernization Core #188; retained.",
+    "pdf_viewer": "Actual registry/Core PDF renderer/parameters/fallback with named services; static template and isolated bundled Node option/glyph checks. No CMS bootstrap/real Tempcode/install/FPM/browser/PDF rendering/CORS/attachment authorization/security acceptance. Viewer eval default disabled per CVE-2024-4367 workaround; old PDF.js modernization remains Core #190. Retained; hidden controls are not document access protection."
   }
 }
