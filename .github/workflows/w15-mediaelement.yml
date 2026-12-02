@@ -1,0 +1,63 @@
+name: W15 MediaElement PHP matrix
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/w15-mediaelement.yml'
+      - 'hub/tests/run_mediaelement_audit.py'
+      - 'hub/tests/php-components.Dockerfile'
+      - 'hub/manifests/reviewed-addons.json'
+      - 'hub/tests/test_reviewed_addons.py'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read reviewed source pin
+        id: pin
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re
+          from pathlib import Path
+          pin = json.loads(Path('hub/manifests/reviewed-addons.json').read_text())['reviewed_core_commit']
+          assert re.fullmatch(r'[0-9a-f]{40}', pin)
+          print('sha=' + pin)
+          PY
+      - uses: actions/checkout@v4
+        with:
+          repository: jlverhagen/composrcms-v10-extended
+          ref: ${{ steps.pin.outputs.sha }}
+          fetch-depth: 0
+          path: core
+          persist-credentials: false
+      - name: Check vendored JavaScript syntax
+        run: |
+          mkdir -p results/${{ matrix.php }}
+          node --version > results/${{ matrix.php }}/node-version.txt
+          node --check core/themes/default/javascript_custom/mediaelement-and-player.js
+      - name: Build existing PHP component image
+        run: docker build --pull --build-arg PHP_MINOR=${{ matrix.php }} --tag w15-php --file hub/tests/php-components.Dockerfile hub/tests
+      - name: Run offline compatibility and package checks
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_mediaelement_audit.py --core core --output results/${{ matrix.php }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w15-mediaelement-${{ matrix.php }}
+          path: results/${{ matrix.php }}/
+          if-no-files-found: error
+          retention-days: 5
