@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -27,6 +28,14 @@ def main():
     minor = '.'.join(version.split('.')[:2])
     assert minor in ('8.2', '8.3', '8.4', '8.5')
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
+    # Fresh checkouts carry wall-clock mtimes. Normalize only this disposable CI
+    # checkout to its commit timestamp so separate matrix jobs export equal TARs.
+    snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
+    for raw_path in subprocess.check_output(['git', '-C', str(core), 'ls-files', '-z']).split(b'\0'):
+        if raw_path:
+            path = core / os.fsdecode(raw_path)
+            if path.is_file() and not path.is_symlink():
+                os.utime(path, (snapshot_mtime, snapshot_mtime))
     registry = core / 'sources_custom/hooks/systems/addon_registry/mediaelement.php'
     files = re.findall(r"'([^']+)'", registry.read_text().split('function get_file_list()')[1])
     assert len(files) == len(set(files)) == 15
@@ -83,7 +92,7 @@ def main():
                 assert archive.extractfile(member).read() == (core / member.name).read_bytes()
                 count += 1
     assert count == 15
-    result = {'php': version, 'core_commit': source_pin,
+    result = {'php': version, 'core_commit': source_pin, 'snapshot_mtime_epoch': snapshot_mtime,
               'assertions': native['checks'], 'cases': native['cases'], 'syntax_checks': len(syntax_files),
               'baseline_expected_failure': 'missing audio jQuery dependency',
               'package_payloads': count, 'package_sha256': hashlib.sha256(tar_path.read_bytes()).hexdigest(),
