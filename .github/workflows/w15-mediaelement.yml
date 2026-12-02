@@ -1,6 +1,7 @@
 name: W15 MediaElement PHP matrix
 
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - '.github/workflows/w15-mediaelement.yml'
