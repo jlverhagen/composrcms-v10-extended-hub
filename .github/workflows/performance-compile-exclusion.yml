@@ -1,0 +1,43 @@
+name: Performance compiler publication exclusion
+on:
+  pull_request:
+    paths:
+      - 'hub/publisher/**'
+      - 'hub/tests/test_*scope.py'
+      - 'hub/tests/test_addon_maintenance_policy.py'
+      - 'hub/tests/test_reviewed_addons.py'
+      - 'hub/manifests/reviewed-addons.json'
+      - '.github/workflows/performance-compile-exclusion.yml'
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.2', '8.3', '8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: jlverhagen/composrcms-v10-extended
+          ref: 9ecf0b1a62a58c4314b8bc7b7a750e052f6163fc
+          path: core
+          persist-credentials: false
+      - name: Build isolated policy test image
+        run: docker build --build-arg PHP_MINOR=${{ matrix.php }} --tag policy-php --file hub/tests/php-components.Dockerfile hub/tests
+      - name: Check publication guards with inert fixtures
+        run: |
+          docker run --rm --network none --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint policy-php sh -e -c '
+            php -l core/adminzone/pages/minimodules_custom/build_addons.php
+            php -l hub/publisher/build_addon_tars.php
+            python3 -m unittest discover -s hub/tests -p test_performance_compile_scope.py
+            python3 -m unittest discover -s hub/tests -p test_reviewed_addons.py
+            python3 -m unittest discover -s hub/tests -p test_addon_maintenance_policy.py
+            python3 -m unittest discover -s hub/tests -p test_composr_packages.py
+            python3 -m unittest discover -s hub/tests -p test_git_status_scope.py
+            python3 -m unittest discover -s hub/tests -p test_nested_csv_exclusion.py
+          '

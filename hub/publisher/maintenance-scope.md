@@ -23,3 +23,6 @@ The owner excluded `nested_cpf_csv_lists` from Extended releases pending a rewri
 ## Git status, 2026-12-01
 
 Owner-authorized Core #155 excludes the legacy `git_status` addon from maintained export and all six addon-specific installer payloads. It has no hardcoded GitHub/GitLab/compo.sr target, but assumes a local CMS checkout and origin/same-branch tracking, fails slash/hyphen branch names, and combines web shell commands with delete/revert/export operations requiring a redesign. Optional read-only Extended-aware Git viewer requirements are in #155. Historical source and installed sites remain untouched; reviewed selection stays at60. No PHP compatibility pass or live Git operation is claimed.
+
+
+Owner-authorized Core #192 excludes `performance_compile` (2026-12-02): its override compiler explicitly supports Hip Hop PHP compilation. Both addon-specific payloads are rejected by addon export, reviewed selection, installer building/verification and staged release packaging. Skip compatibility testing. Historical source and existing installations/data remain unchanged; no alpha.26 replacement. Reviewed selection stays79.

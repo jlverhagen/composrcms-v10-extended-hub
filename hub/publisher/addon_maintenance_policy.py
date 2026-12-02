@@ -40,3 +40,11 @@ def is_excluded_git_status_payload(name):
         'themes/default/templates_custom/GIT_STATUS_SCREEN.tpl',
         'themes/default/templates_custom/GIT_STATUS_DIFF_SCREEN.tpl',
     }
+
+
+def is_excluded_performance_compile_payload(name):
+    """Owner-excluded HipHop-era override compiler; keep historical source only."""
+    return name in {
+        'sources_custom/hooks/systems/addon_registry/performance_compile.php',
+        'data_custom/compile_in_includes.php',
+    }
