@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "dba8e33e0d4670e2c3e1940dc3ac3de89138007e",
+  "reviewed_core_commit": "07fd7583e49917ffce69946a19022182814858f2",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/dba8e33e0d4670e2c3e1940dc3ac3de89138007e/docs/extended/probes/pdf-viewer-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/07fd7583e49917ffce69946a19022182814858f2/docs/extended/probes/pointstore-to-main-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -333,6 +333,10 @@
     {
       "id": "pdf_viewer",
       "name": "PDF Viewer"
+    },
+    {
+      "id": "pointstore_to_main",
+      "name": "Point Store to eCommerce"
     }
   ],
   "known_limitations": {
@@ -400,6 +404,7 @@
     "pagination_protection": "Unchanged source; bounded startup hook/native query parsing/Core integer getter with explicit parser fixture. Lowercase max substring, numeric strings and GET only; Core slash/hash parsing and non-string inputs preserved. No actual startup/cache/HTTP/result-limit/authorization/install/FPM/browser/security acceptance. Scope/configurable limits deferred Core #186; retained.",
     "password_censor": "Actual source/Core native legacy crypto and patched notification function with captured DB/dispatcher services and owned synthetic fixture keys. No real SQL/posts/site keys/notification delivery/cron/loader/Tempcode/JS/install/FPM/browser/security/detection completeness acceptance. Retention/heuristics/crypto format/lifecycle modernization Core #188; retained.",
     "pdf_viewer": "Actual registry/Core PDF renderer/parameters/fallback with named services; static template and isolated bundled Node option/glyph checks. No CMS bootstrap/real Tempcode/install/FPM/browser/PDF rendering/CORS/attachment authorization/security acceptance. Viewer eval default disabled per CVE-2024-4367 workaround; old PDF.js modernization remains Core #190. Retained; hidden controls are not document access protection.",
-    "performance_compile": "Excluded by owner decision Core #192: HipHop PHP compilation is explicitly a purpose of its override compiler. Skip compatibility audit; preserve historical source and installations. Both addon payloads blocked from maintained publication."
+    "performance_compile": "Excluded by owner decision Core #192: HipHop PHP compilation is explicitly a purpose of its override compiler. Skip compatibility audit; preserve historical source and installations. Both addon payloads blocked from maintained publication.",
+    "pointstore_to_main": "Actual registry/eCommerce custom and permission hooks plus Core find_product_row with named projection-aware DB/forum/config/language/formatting/Tempcode/mail/notification services; no real SQL/payments/providers/grants/mail/CMS/bootstrap/install/FPM/browser/security/payment lifecycle acceptance. Custom mail projection/body key corrected. Broader fulfillment/expiry/idempotency work Core #193; retained."
   }
 }
