@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "4d06a0f4ba4b23c5b5256585b96853248bf1046e",
+  "reviewed_core_commit": "9c98dd1d1dffd8d6d481a53dfe435bc4d01a77c2",
   "php_tested": [
     "8.2",
     "8.3",
@@ -364,6 +364,10 @@
       "name": "Theme Debug"
     },
     {
+      "id": "thumbnail_editor",
+      "name": "Thumbnail Editor"
+    },
+    {
       "id": "top_posters",
       "name": "Top Posters"
     },
@@ -462,6 +466,7 @@
     "static_export": "Actual registry/menu/helper/minimodule source in fixture namespace; entry exit replaced with fixture exception and regex callback names routed by fixture dispatcher. Native regex/string/date and owned source-file metadata only; configuration/session/HTTP/SQL/sitemap/TAR/headers/temp writes/deletes/extraction/UI captured. Generated PHP syntax checked, not mail executed. Missing records/files/download field/optional dates/null HTTP guarded; hard staff_messaging dependency declared. No real CMS/FPM/browser/export/extraction/site changes/guest privacy/path/mail/security/full deployment acceptance. Existing settings/auto-open and exceptional session gap remain Core #210; retained.",
     "stealr": "Actual registry/config/cron and extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/SQL/forum/points/language/topic/notification services are captured; conventional primary/secondary membership executes with fixture rows, implicit/probation/LDAP disabled. Context/selection/query guards and ID/legacy group support corrected. No real balances/SQL/cron/groups/messages/native CMS/install/FPM/browser/security/authorization/points economy/lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charges/raw negative amount policy preserved; Core #212; retained.",
     "stress_test": "Owner excluded from maintained Extended/Hub publication under Core #214 (2026-12-03): explicitly unmaintained bulk loader, native invalid ranges/missing fields after partial work, nonpositive-target mutations and product field-ID/value assumptions. Historical source and existing data retained. Diagnostic fixtures are defect evidence only; no CMS/FPM/browser/schema/stress/performance/security acceptance. Future disposable-instance replacement is separate work.",
-    "tester": "Actual source/registry/config/navigation/content and captured manual-test module services; native PHP regex/string/array/INI only, no real SQL/CMS/schema/Tempcode/FPM/browser/feedback/authorization/security or install/uninstall acceptance. Inverted report missing-row guard corrected; stats/inherited-row/assignment and lifecycle correctness deferred Core #215."
+    "tester": "Actual source/registry/config/navigation/content and captured manual-test module services; native PHP regex/string/array/INI only, no real SQL/CMS/schema/Tempcode/FPM/browser/feedback/authorization/security or install/uninstall acceptance. Inverted report missing-row guard corrected; stats/inherited-row/assignment and lifecycle correctness deferred Core #215.",
+    "thumbnail_editor": "Native GD on owned PNG/JPEG fixtures and actual endpoint/function code with isolated bootstrap/CMS request/auth/UI adapters. Correct request/dimension/decode guards and thumbnail destination. GET still rewrites original; workflow/security/resource/format/frontend modernization remains Core #217. No live CMS/FPM/browser/jQuery/attachment/path/CSRF/authorization/security acceptance."
   }
 }
