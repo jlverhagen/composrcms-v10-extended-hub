@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "f6d4772003cce89afd7e94a98f443dbc9aabefd0",
+  "reviewed_core_commit": "f7563307a404d5c3884c5632976dd448afe25d49",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/f6d4772003cce89afd7e94a98f443dbc9aabefd0/docs/extended/probes/reported-content-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/f7563307a404d5c3884c5632976dd448afe25d49/docs/extended/probes/shoutr-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -323,6 +323,10 @@
       "name": "Reported Content"
     },
     {
+      "id": "shoutr",
+      "name": "Shoutr"
+    },
+    {
       "id": "sortable_tables",
       "name": "Sortable Tables"
     },
@@ -430,6 +434,7 @@
     "purrrr": "Unchanged registry/install/wrapper and Core add_iotd with captured DB/translation/dedup/log/sitemap/Commandr/forum services; native image headers and separate Pillow JPEG decoding. No real SQL/language storage/deduplication/resource FS/sitemap/addon install/uninstall/file deletion/CMS/loader/FPM/browser/visual/security or photo-rights acceptance. Repeat-seed/current/uninstall/provenance work Core #196; retained.",
     "referrals": "Actual addon config/registry/hooks/admin/report/award helpers, native disposable INI parsing, selected Core notification parent declarations/override replacement helper; all DB/forum/cookie/notification/language/URL/form/Tempcode/CSV services captured. Stock signup/eCommerce transforms syntax-checked, not workflow executed. No real SQL/registration/payment/points/mail/CMS/install/FPM/browser/CSV quoting/security/privacy/report-count/qualification correctness acceptance. Counts/SQL/lifecycle review Core #198; retained.",
     "remote_content_grabber": "Actual addon source with captured HTTP/database/permission/sync services and native owned disposable file operations. Nullable content normalized. No actual network/SQL/CMS/install/FPM/browser/provider/security, safe dry-run or migration acceptance. testing_mode still writes files; filename/download/rewrite lifecycle review Core #200; retained as developer utility.",
-    "reported_content": "Actual report module/registry/config and extracted Core composite-ID helper with captured database/forum/content-detail/language/URL/Tempcode/form/CAPTCHA/post/cache services; template/language contracts static/native INI only. No actual reports/SQL/posts/unvalidation/install/uninstall/CMS/FPM/browser/moderation authorization/privacy/security or full lifecycle acceptance. Defined author fallback, missing forum/content guards and reporting dependency corrected. Session thresholds/permission bypass/title-key topic matching/database guess remain Core #202; retained."
+    "reported_content": "Actual report module/registry/config and extracted Core composite-ID helper with captured database/forum/content-detail/language/URL/Tempcode/form/CAPTCHA/post/cache services; template/language contracts static/native INI only. No actual reports/SQL/posts/unvalidation/install/uninstall/CMS/FPM/browser/moderation authorization/privacy/security or full lifecycle acceptance. Defined author fallback, missing forum/content guards and reporting dependency corrected. Session thresholds/permission bypass/title-key topic matching/database guess remain Core #202; retained.",
+    "shoutr": "Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services; static template/CSS contracts and isolated bundled Node VM with synthetic DOM/timer/AJAX only. Negative limits normalized to zero and translated regex delimiter escaped. No actual messages/SQL/posts/presence/Tempcode compilation/install/FPM/browser/privacy/security or full polling/animation acceptance. Existing iframe counter defect reproduced, not accepted; frontend/chat integration work Core #204; retained."
   }
 }
