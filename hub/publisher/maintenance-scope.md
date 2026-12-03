@@ -26,3 +26,5 @@ Owner-authorized Core #155 excludes the legacy `git_status` addon from maintaine
 
 
 Owner-authorized Core #192 excludes `performance_compile` (2026-12-02): its override compiler explicitly supports Hip Hop PHP compilation. Both addon-specific payloads are rejected by addon export, reviewed selection, installer building/verification and staged release packaging. Skip compatibility testing. Historical source and existing installations/data remain unchanged; no alpha.26 replacement. Reviewed selection stays79.
+
+Owner-authorized Core #214 excludes `stress_test` (2026-12-03): the explicitly unmaintained bulk loader has native range/missing-field failures, partial mutations and schema/value assumptions. Block both addon payloads from export, reviewed selection, installers and staged releases. Historical source and existing installations/data remain; no alpha.26 replacement. Reviewed selection stays90. A future disposable-instance generator requires separate work.

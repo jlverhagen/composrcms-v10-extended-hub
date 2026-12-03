@@ -1,12 +1,10 @@
 """Diagnostic-only unchanged stress loader, with all side effects captured. Not compatibility acceptance."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
-import tarfile
 
 
 def main():
@@ -39,27 +37,25 @@ def main():
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
         assert run.returncode == 0 and not run.stderr, (path, run.stdout, run.stderr)
-    tars = output / 'package'
-    tars.mkdir()
-    run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(tars), 'stress_test'], text=True, capture_output=True)
-    (output / 'package.stdout').write_text(run.stdout)
-    assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
-    tar_path = tars / 'stress_test-10.x.tar'
-    found = []
-    with tarfile.open(tar_path) as archive:
-        for member in archive.getmembers():
-            if member.isfile() and member.name != 'addon.inf':
-                assert member.name in files and member.name not in found
-                assert archive.extractfile(member).read() == (core / member.name).read_bytes()
-                found.append(member.name)
-    assert set(found) == set(files)
+    # Owner excluded publication. The diagnostic no longer builds even a provisional archive.
+    rejected = output / 'rejected-package'
+    rejected.mkdir()
+    run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(rejected), 'stress_test'], text=True, capture_output=True)
+    assert run.returncode == 2 and 'excluded by Extended maintenance policy' in run.stderr, (run.stdout, run.stderr)
+    assert not list(rejected.iterdir())
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=2, unchanged_from=historical, changed_payloads=[],
-                  package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
+                  syntax_checks=len(php_files), package_payloads=0, unchanged_from=historical, changed_payloads=[],
+                  maintenance_decision='owner_excluded', publication_rejected=True, published=False)
     selection = json.loads((repo / 'hub/manifests/reviewed-addons.json').read_text())
     assert 'stress_test' not in {a['id'] for a in selection['addons']}
+    assert 'stress_test' in selection['excluded']
+    core_export_modes = ['ALL', 'fixture', 'stress_test']
+    for mode in core_export_modes:
+        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(core / '_tests/addon_export_exclusions_probe.php'), str(core / 'adminzone/pages/minimodules_custom/build_addons.php'), mode], text=True, capture_output=True)
+        assert run.returncode == 0 and not run.stderr and 'CORE_EXPORT_PASS ' + mode in run.stdout, (mode, run.stdout, run.stderr)
+    result['core_export_fixture_processes'] = len(core_export_modes)
     result['reviewed_selection_unchanged'] = True
-    result['package_scope'] = 'diagnostic archive consistency only; not ready-to-publish acceptance'
+    result['package_scope'] = 'owner-excluded; export rejected before source execution; no archive generated'
     (output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print('STRESS_TEST_DIAGNOSTIC_SUMMARY ' + json.dumps(result))
 
