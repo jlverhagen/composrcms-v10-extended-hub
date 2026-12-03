@@ -24,6 +24,7 @@ on:
       - 'hub/tests/run_shoutr_audit.py'
       - 'hub/tests/run_group_avatars_audit.py'
       - 'hub/tests/run_simplified_emails_audit.py'
+      - 'hub/tests/run_static_export_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -210,6 +211,12 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_simplified_emails_audit.py --core core --output results/${{ matrix.php }}/simplified-emails
+      - name: Run isolated static export compatibility and package checks
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_static_export_audit.py --core core --output results/${{ matrix.php }}/static-export
       - uses: actions/upload-artifact@v4
         if: always()
         with:
