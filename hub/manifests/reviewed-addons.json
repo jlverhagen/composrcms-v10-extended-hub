@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "3f744cd8a3d009eac4a8d55c62d8eb99fc3a552b",
+  "reviewed_core_commit": "f560b0433f26c726f61b26c747720f8743d389b2",
   "php_tested": [
     "8.2",
     "8.3",
@@ -16,7 +16,8 @@
     "composr_release_build",
     "git_status",
     "performance_compile",
-    "stress_test"
+    "stress_test",
+    "transcoder"
   ],
   "addons": [
     {
@@ -468,6 +469,6 @@
     "stress_test": "Owner excluded from maintained Extended/Hub publication under Core #214 (2026-12-03): explicitly unmaintained bulk loader, native invalid ranges/missing fields after partial work, nonpositive-target mutations and product field-ID/value assumptions. Historical source and existing data retained. Diagnostic fixtures are defect evidence only; no CMS/FPM/browser/schema/stress/performance/security acceptance. Future disposable-instance replacement is separate work.",
     "tester": "Actual source/registry/config/navigation/content and captured manual-test module services; native PHP regex/string/array/INI only, no real SQL/CMS/schema/Tempcode/FPM/browser/feedback/authorization/security or install/uninstall acceptance. Inverted report missing-row guard corrected; stats/inherited-row/assignment and lifecycle correctness deferred Core #215.",
     "thumbnail_editor": "Native GD on owned PNG/JPEG fixtures and actual endpoint/function code with isolated bootstrap/CMS request/auth/UI adapters. Correct request/dimension/decode guards and thumbnail destination. GET still rewrites original; workflow/security/resource/format/frontend modernization remains Core #217. No live CMS/FPM/browser/jQuery/attachment/path/CSRF/authorization/security acceptance.",
-    "transcoder": "Not in reviewed selection. Diagnostic-only unchanged legacy queue/server source with shell/network/filesystem/DB effects captured. Queue failure/pass-through retention, malformed callback path, request errors and unauthenticated/unmatched-job receiver/callback design need owner case-by-case maintenance decision Core #219. No encoder/CMS/FPM/browser/media/security or compatibility acceptance."
+    "transcoder": "Owner excluded from maintained Extended/Hub publication under Core #219 (2026-12-03). Entire legacy server directory, CMS callback and registry are blocked. Input-loss/request/callback and unauthenticated job-handling diagnostics are defect evidence only, no encoder/media/CMS/FPM/browser/security compatibility acceptance. Historical source and existing data retained; possible authenticated job-based replacement is separate work."
   }
 }

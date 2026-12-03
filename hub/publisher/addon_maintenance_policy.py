@@ -56,3 +56,10 @@ def is_excluded_stress_test_payload(name):
         'sources_custom/hooks/systems/addon_registry/stress_test.php',
         'data_custom/stress_test_loader.php',
     }
+
+
+def is_excluded_transcoder_payload(name):
+    """Owner-retired legacy server/worker; preserve source and existing data only."""
+    return (name == 'transcoder' or name.startswith('transcoder/')
+            or name in {'sources_custom/hooks/systems/addon_registry/transcoder.php',
+                        'data_custom/receive_transcoded_file.php'})
