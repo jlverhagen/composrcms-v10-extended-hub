@@ -48,3 +48,11 @@ def is_excluded_performance_compile_payload(name):
         'sources_custom/hooks/systems/addon_registry/performance_compile.php',
         'data_custom/compile_in_includes.php',
     }
+
+
+def is_excluded_stress_test_payload(name):
+    """Owner-excluded unmaintained bulk loader; historical source is retained."""
+    return name in {
+        'sources_custom/hooks/systems/addon_registry/stress_test.php',
+        'data_custom/stress_test_loader.php',
+    }
