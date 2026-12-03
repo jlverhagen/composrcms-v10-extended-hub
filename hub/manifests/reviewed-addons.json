@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "fa79d58278beaeb3effb5a27c39ac67051d5a492",
+  "reviewed_core_commit": "10cda4851c6aa8e31e1afa6a056e8d997541b1e8",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/fa79d58278beaeb3effb5a27c39ac67051d5a492/docs/extended/probes/simplified-emails-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/10cda4851c6aa8e31e1afa6a056e8d997541b1e8/docs/extended/probes/simplified-emails-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
