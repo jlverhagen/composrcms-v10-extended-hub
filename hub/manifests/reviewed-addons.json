@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "4bc378b60972ae9dccd0458cf7720ca126f10ba4",
+  "reviewed_core_commit": "883e9780a754ce301d2b4c717d37311e8cb7fb19",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/4bc378b60972ae9dccd0458cf7720ca126f10ba4/docs/extended/probes/referrals-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/883e9780a754ce301d2b4c717d37311e8cb7fb19/docs/extended/probes/remote-content-grabber-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -227,6 +227,18 @@
       "name": "Images of the Day"
     },
     {
+      "id": "jestr",
+      "name": "Jestr"
+    },
+    {
+      "id": "language_ES",
+      "name": "Spanish language pack"
+    },
+    {
+      "id": "language_TA",
+      "name": "Tamil language pack"
+    },
+    {
       "id": "less",
       "name": "LESS"
     },
@@ -235,16 +247,76 @@
       "name": "Location Catalogues"
     },
     {
+      "id": "mediaelement",
+      "name": "MediaElement player"
+    },
+    {
+      "id": "member_comments",
+      "name": "Member profile comments"
+    },
+    {
+      "id": "member_filedumps",
+      "name": "Member file libraries"
+    },
+    {
+      "id": "mentorr",
+      "name": "Mentorr"
+    },
+    {
+      "id": "meta_toolkit",
+      "name": "Meta Toolkit"
+    },
+    {
       "id": "multi_domain_login",
       "name": "Multi-domain Login"
+    },
+    {
+      "id": "newsletter_no_members",
+      "name": "Newsletter no members"
+    },
+    {
+      "id": "nusearch",
+      "name": "NuSearch"
     },
     {
       "id": "openid",
       "name": "OpenID"
     },
     {
+      "id": "pagination_protection",
+      "name": "Pagination Protection"
+    },
+    {
+      "id": "password_censor",
+      "name": "Password Censor"
+    },
+    {
+      "id": "pdf_viewer",
+      "name": "PDF Viewer"
+    },
+    {
+      "id": "pointstore_to_main",
+      "name": "Point Store to eCommerce"
+    },
+    {
+      "id": "psds",
+      "name": "PSD graphic sources and dark emoticons"
+    },
+    {
+      "id": "purrrr",
+      "name": "Purrrr LOLCAT image seeds"
+    },
+    {
+      "id": "referrals",
+      "name": "Referrals"
+    },
+    {
       "id": "related_members",
       "name": "Related Members"
+    },
+    {
+      "id": "remote_content_grabber",
+      "name": "Remote Content Grabber"
     },
     {
       "id": "sortable_tables",
@@ -281,74 +353,6 @@
     {
       "id": "webdav",
       "name": "WebDAV"
-    },
-    {
-      "id": "jestr",
-      "name": "Jestr"
-    },
-    {
-      "id": "language_ES",
-      "name": "Spanish language pack"
-    },
-    {
-      "id": "language_TA",
-      "name": "Tamil language pack"
-    },
-    {
-      "id": "mediaelement",
-      "name": "MediaElement player"
-    },
-    {
-      "id": "member_comments",
-      "name": "Member profile comments"
-    },
-    {
-      "id": "member_filedumps",
-      "name": "Member file libraries"
-    },
-    {
-      "id": "mentorr",
-      "name": "Mentorr"
-    },
-    {
-      "id": "meta_toolkit",
-      "name": "Meta Toolkit"
-    },
-    {
-      "id": "newsletter_no_members",
-      "name": "Newsletter no members"
-    },
-    {
-      "id": "nusearch",
-      "name": "NuSearch"
-    },
-    {
-      "id": "pagination_protection",
-      "name": "Pagination Protection"
-    },
-    {
-      "id": "password_censor",
-      "name": "Password Censor"
-    },
-    {
-      "id": "pdf_viewer",
-      "name": "PDF Viewer"
-    },
-    {
-      "id": "pointstore_to_main",
-      "name": "Point Store to eCommerce"
-    },
-    {
-      "id": "psds",
-      "name": "PSD graphic sources and dark emoticons"
-    },
-    {
-      "id": "purrrr",
-      "name": "Purrrr LOLCAT image seeds"
-    },
-    {
-      "id": "referrals",
-      "name": "Referrals"
     }
   ],
   "known_limitations": {
@@ -420,6 +424,7 @@
     "pointstore_to_main": "Actual registry/eCommerce custom and permission hooks plus Core find_product_row with named projection-aware DB/forum/config/language/formatting/Tempcode/mail/notification services; no real SQL/payments/providers/grants/mail/CMS/bootstrap/install/FPM/browser/security/payment lifecycle acceptance. Custom mail projection/body key corrected. Broader fulfillment/expiry/idempotency work Core #193; retained.",
     "psds": "Unchanged registry and15 graphic payloads. Direct registry/native PHP image-header/file-hash checks; Pillow decodes PNG,53 GIF frames and3 PSD merged composites separately. No CMS install/loader/FPM/browser/Photoshop layer-editing fidelity/visual or text accuracy/security acceptance. No production source change.",
     "purrrr": "Unchanged registry/install/wrapper and Core add_iotd with captured DB/translation/dedup/log/sitemap/Commandr/forum services; native image headers and separate Pillow JPEG decoding. No real SQL/language storage/deduplication/resource FS/sitemap/addon install/uninstall/file deletion/CMS/loader/FPM/browser/visual/security or photo-rights acceptance. Repeat-seed/current/uninstall/provenance work Core #196; retained.",
-    "referrals": "Actual addon config/registry/hooks/admin/report/award helpers, native disposable INI parsing, selected Core notification parent declarations/override replacement helper; all DB/forum/cookie/notification/language/URL/form/Tempcode/CSV services captured. Stock signup/eCommerce transforms syntax-checked, not workflow executed. No real SQL/registration/payment/points/mail/CMS/install/FPM/browser/CSV quoting/security/privacy/report-count/qualification correctness acceptance. Counts/SQL/lifecycle review Core #198; retained."
+    "referrals": "Actual addon config/registry/hooks/admin/report/award helpers, native disposable INI parsing, selected Core notification parent declarations/override replacement helper; all DB/forum/cookie/notification/language/URL/form/Tempcode/CSV services captured. Stock signup/eCommerce transforms syntax-checked, not workflow executed. No real SQL/registration/payment/points/mail/CMS/install/FPM/browser/CSV quoting/security/privacy/report-count/qualification correctness acceptance. Counts/SQL/lifecycle review Core #198; retained.",
+    "remote_content_grabber": "Actual addon source with captured HTTP/database/permission/sync services and native owned disposable file operations. Nullable content normalized. No actual network/SQL/CMS/install/FPM/browser/provider/security, safe dry-run or migration acceptance. testing_mode still writes files; filename/download/rewrite lifecycle review Core #200; retained as developer utility."
   }
 }
