@@ -28,6 +28,7 @@ on:
       - 'hub/tests/run_stealr_audit.py'
       - 'hub/tests/run_stress_test_diagnostic.py'
       - 'hub/tests/run_tester_audit.py'
+      - 'hub/tests/run_thumbnail_editor_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -240,6 +241,14 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_tester_audit.py --core core --output results/${{ matrix.php }}/tester
+      - name: Run thumbnail editor native GD and package checks
+        run: |
+          node --check core/data_custom/upload-crop/js/jquery-pack.js
+          node --check core/data_custom/upload-crop/js/jquery.imgareaselect.min.js
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_thumbnail_editor_audit.py --core core --output results/${{ matrix.php }}/thumbnail-editor
       - uses: actions/upload-artifact@v4
         if: always()
         with:
