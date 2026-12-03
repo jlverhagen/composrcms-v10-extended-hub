@@ -18,6 +18,7 @@ on:
       - 'hub/tests/run_pointstore_to_main_audit.py'
       - 'hub/tests/run_psds_audit.py'
       - 'hub/tests/run_purrrr_audit.py'
+      - 'hub/tests/run_referrals_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -162,6 +163,12 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_purrrr_audit.py --core core --output results/${{ matrix.php }}/purrrr
+      - name: Run referrals configuration, hook and package checks
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_referrals_audit.py --core core --output results/${{ matrix.php }}/referrals
       - uses: actions/upload-artifact@v4
         if: always()
         with:
