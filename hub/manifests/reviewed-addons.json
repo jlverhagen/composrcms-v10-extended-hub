@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "c4d58582594f29f81ec2fe229fd679bf0bf8391f",
+  "reviewed_core_commit": "4d06a0f4ba4b23c5b5256585b96853248bf1046e",
   "php_tested": [
     "8.2",
     "8.3",
@@ -352,6 +352,10 @@
       "name": "Tag Cloud"
     },
     {
+      "id": "tester",
+      "name": "Tester"
+    },
+    {
       "id": "testing_platform",
       "name": "Testing Platform"
     },
@@ -457,6 +461,7 @@
     "simplified_emails": "Unchanged registry/HTML/plain templates. Actual Core Tempcode/compiler/symbol functions and selected Core string helpers execute with named language/charset/config/locale/loader/PCRE services; no full CMS bootstrap. Synthetic trusted content and CSS/caller substitution only. No actual mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/install/FPM/browser/mail-client/security/full email integration acceptance. Remaining CSS/font/branding documentation and client/accessibility verification Core #208; retained.",
     "static_export": "Actual registry/menu/helper/minimodule source in fixture namespace; entry exit replaced with fixture exception and regex callback names routed by fixture dispatcher. Native regex/string/date and owned source-file metadata only; configuration/session/HTTP/SQL/sitemap/TAR/headers/temp writes/deletes/extraction/UI captured. Generated PHP syntax checked, not mail executed. Missing records/files/download field/optional dates/null HTTP guarded; hard staff_messaging dependency declared. No real CMS/FPM/browser/export/extraction/site changes/guest privacy/path/mail/security/full deployment acceptance. Existing settings/auto-open and exceptional session gap remain Core #210; retained.",
     "stealr": "Actual registry/config/cron and extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/SQL/forum/points/language/topic/notification services are captured; conventional primary/secondary membership executes with fixture rows, implicit/probation/LDAP disabled. Context/selection/query guards and ID/legacy group support corrected. No real balances/SQL/cron/groups/messages/native CMS/install/FPM/browser/security/authorization/points economy/lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charges/raw negative amount policy preserved; Core #212; retained.",
-    "stress_test": "Owner excluded from maintained Extended/Hub publication under Core #214 (2026-12-03): explicitly unmaintained bulk loader, native invalid ranges/missing fields after partial work, nonpositive-target mutations and product field-ID/value assumptions. Historical source and existing data retained. Diagnostic fixtures are defect evidence only; no CMS/FPM/browser/schema/stress/performance/security acceptance. Future disposable-instance replacement is separate work."
+    "stress_test": "Owner excluded from maintained Extended/Hub publication under Core #214 (2026-12-03): explicitly unmaintained bulk loader, native invalid ranges/missing fields after partial work, nonpositive-target mutations and product field-ID/value assumptions. Historical source and existing data retained. Diagnostic fixtures are defect evidence only; no CMS/FPM/browser/schema/stress/performance/security acceptance. Future disposable-instance replacement is separate work.",
+    "tester": "Actual source/registry/config/navigation/content and captured manual-test module services; native PHP regex/string/array/INI only, no real SQL/CMS/schema/Tempcode/FPM/browser/feedback/authorization/security or install/uninstall acceptance. Inverted report missing-row guard corrected; stats/inherited-row/assignment and lifecycle correctness deferred Core #215."
   }
 }
