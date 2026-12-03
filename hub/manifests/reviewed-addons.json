@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "a3f484ac40a2a9857deb5739ca22682c51cb8f8a",
+  "reviewed_core_commit": "d350c30eb0c09e178069ae1d2213f6a15caae5b4",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/a3f484ac40a2a9857deb5739ca22682c51cb8f8a/docs/extended/probes/static-export-isolated.php",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/d350c30eb0c09e178069ae1d2213f6a15caae5b4/docs/extended/probes/stealr-isolated.php",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -343,6 +343,10 @@
       "name": "Static Export"
     },
     {
+      "id": "stealr",
+      "name": "Stealr"
+    },
+    {
       "id": "tag_cloud",
       "name": "Tag Cloud"
     },
@@ -450,6 +454,7 @@
     "shoutr": "Actual registry/block source with captured database/chat/forum/access/language/Tempcode/post/asset services; static template/CSS contracts and isolated bundled Node VM with synthetic DOM/timer/AJAX only. Negative limits normalized to zero. Historical translated regex behavior passes unchanged. No actual messages/SQL/posts/presence/Tempcode compilation/install/FPM/browser/privacy/security or full polling/animation acceptance. Existing iframe counter defect reproduced, not accepted; frontend/chat integration work Core #204; retained.",
     "show_group_avatars": "Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. Database/forum/charset/language/hook-factory/member-box services are captured fixtures; SQL not executed and tooltip Tempcode is synthetic. Conversr dependency/unsupported-context guard added; parameter comment corrected. No actual users/groups/member privacy/access/profile hooks/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing null-label/URL policy/raw limits preserved; review Core #206; retained.",
     "simplified_emails": "Unchanged registry/HTML/plain templates. Actual Core Tempcode/compiler/symbol functions and selected Core string helpers execute with named language/charset/config/locale/loader/PCRE services; no full CMS bootstrap. Synthetic trusted content and CSS/caller substitution only. No actual mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/install/FPM/browser/mail-client/security/full email integration acceptance. Remaining CSS/font/branding documentation and client/accessibility verification Core #208; retained.",
-    "static_export": "Actual registry/menu/helper/minimodule source in fixture namespace; entry exit replaced with fixture exception and regex callback names routed by fixture dispatcher. Native regex/string/date and owned source-file metadata only; configuration/session/HTTP/SQL/sitemap/TAR/headers/temp writes/deletes/extraction/UI captured. Generated PHP syntax checked, not mail executed. Missing records/files/download field/optional dates/null HTTP guarded; hard staff_messaging dependency declared. No real CMS/FPM/browser/export/extraction/site changes/guest privacy/path/mail/security/full deployment acceptance. Existing settings/auto-open and exceptional session gap remain Core #210; retained."
+    "static_export": "Actual registry/menu/helper/minimodule source in fixture namespace; entry exit replaced with fixture exception and regex callback names routed by fixture dispatcher. Native regex/string/date and owned source-file metadata only; configuration/session/HTTP/SQL/sitemap/TAR/headers/temp writes/deletes/extraction/UI captured. Generated PHP syntax checked, not mail executed. Missing records/files/download field/optional dates/null HTTP guarded; hard staff_messaging dependency declared. No real CMS/FPM/browser/export/extraction/site changes/guest privacy/path/mail/security/full deployment acceptance. Existing settings/auto-open and exceptional session gap remain Core #210; retained.",
+    "stealr": "Actual registry/config/cron and extracted Core cns_get_group_members_raw in fixture namespace. Clock/config/SQL/forum/points/language/topic/notification services are captured; conventional primary/secondary membership executes with fixture rows, implicit/probation/LDAP disabled. Context/selection/query guards and ID/legacy group support corrected. No real balances/SQL/cron/groups/messages/native CMS/install/FPM/browser/security/authorization/points economy/lifecycle acceptance. Existing watermark/zero fallback/timestamp collision/recipientless charges/raw negative amount policy preserved; Core #212; retained."
   }
 }
