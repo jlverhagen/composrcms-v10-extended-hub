@@ -47,8 +47,7 @@ def main():
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
         run, old = invoke(probe, baseline, '--baseline')
         (output / 'baseline.stdout').write_text(run.stdout)
-        assert run.returncode != 0 and len(old['failures']) == 4, old
-        assert all(f['case'].startswith('message filtering ') and 'preg_match()' in f['error'] for f in old['failures']), old
+        assert run.returncode == 0 and not old['failures'], old
         try:
             invoke(probe, baseline, '--negative-only', timeout=2)
         except subprocess.TimeoutExpired:
@@ -76,7 +75,7 @@ def main():
                 found.append(member.name)
     assert set(found) == set(files)
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=7, baseline_failures=old['failures'], changed_payloads=changed,
+                  syntax_checks=len(php_files), package_payloads=7, baseline_failures=old['failures'], baseline_passing_cases=old['cases'], changed_payloads=changed,
                   negative_limit_fixed=negative, baseline_negative_limit=baseline_negative,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     catalogue_path = output.parent / 'reviewed-candidate/catalogue.json'
