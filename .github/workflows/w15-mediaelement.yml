@@ -22,6 +22,7 @@ on:
       - 'hub/tests/run_remote_content_grabber_audit.py'
       - 'hub/tests/run_reported_content_audit.py'
       - 'hub/tests/run_shoutr_audit.py'
+      - 'hub/tests/run_group_avatars_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -196,6 +197,12 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_shoutr_audit.py --core core --output results/${{ matrix.php }}/shoutr
+      - name: Run group avatars compatibility and package checks
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_group_avatars_audit.py --core core --output results/${{ matrix.php }}/group-avatars
       - uses: actions/upload-artifact@v4
         if: always()
         with:
