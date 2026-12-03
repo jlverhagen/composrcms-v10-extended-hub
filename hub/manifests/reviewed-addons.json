@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "f560b0433f26c726f61b26c747720f8743d389b2",
+  "reviewed_core_commit": "ffddf816fd7f06cd17a98d491a1e5efedb3d8dbd",
   "php_tested": [
     "8.2",
     "8.3",
@@ -469,6 +469,7 @@
     "stress_test": "Owner excluded from maintained Extended/Hub publication under Core #214 (2026-12-03): explicitly unmaintained bulk loader, native invalid ranges/missing fields after partial work, nonpositive-target mutations and product field-ID/value assumptions. Historical source and existing data retained. Diagnostic fixtures are defect evidence only; no CMS/FPM/browser/schema/stress/performance/security acceptance. Future disposable-instance replacement is separate work.",
     "tester": "Actual source/registry/config/navigation/content and captured manual-test module services; native PHP regex/string/array/INI only, no real SQL/CMS/schema/Tempcode/FPM/browser/feedback/authorization/security or install/uninstall acceptance. Inverted report missing-row guard corrected; stats/inherited-row/assignment and lifecycle correctness deferred Core #215.",
     "thumbnail_editor": "Native GD on owned PNG/JPEG fixtures and actual endpoint/function code with isolated bootstrap/CMS request/auth/UI adapters. Correct request/dimension/decode guards and thumbnail destination. GET still rewrites original; workflow/security/resource/format/frontend modernization remains Core #217. No live CMS/FPM/browser/jQuery/attachment/path/CSRF/authorization/security acceptance.",
-    "transcoder": "Owner excluded from maintained Extended/Hub publication under Core #219 (2026-12-03). Entire legacy server directory, CMS callback and registry are blocked. Input-loss/request/callback and unauthenticated job-handling diagnostics are defect evidence only, no encoder/media/CMS/FPM/browser/security compatibility acceptance. Historical source and existing data retained; possible authenticated job-based replacement is separate work."
+    "transcoder": "Owner excluded from maintained Extended/Hub publication under Core #219 (2026-12-03). Entire legacy server directory, CMS callback and registry are blocked. Input-loss/request/callback and unauthenticated job-handling diagnostics are defect evidence only, no encoder/media/CMS/FPM/browser/security compatibility acceptance. Historical source and existing data retained; possible authenticated job-based replacement is separate work.",
+    "transifex": "Not selected. Legacy APIv2/username-password integration hardcoded to ocproducts; official Transifex docs describe APIv3 JSON:API/Bearer authentication and v2 phase-out. Isolated native PHP malformed response/zero totals diagnostics only; no actual project/provider/translation/CMS/FPM/browser/security or compatibility acceptance. Pending owner maintenance decision Core #220; source unchanged."
   }
 }
