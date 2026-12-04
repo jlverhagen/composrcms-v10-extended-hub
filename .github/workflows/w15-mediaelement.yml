@@ -44,6 +44,7 @@ on:
       - 'hub/tests/run_transcoder_diagnostic.py'
       - 'hub/tests/run_transifex_diagnostic.py'
       - 'hub/tests/run_translation_audit.py'
+      - 'hub/tests/run_transliteration_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -316,6 +317,13 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_translation_audit.py --core core --output results/${{ matrix.php }}/translation
+      - name: Run Transliteration compatibility and package checks
+        if: ${{ !inputs.publication_policy_only }}
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_transliteration_audit.py --core core --output results/${{ matrix.php }}/transliteration
       - uses: actions/upload-artifact@v4
         if: always()
         with:
