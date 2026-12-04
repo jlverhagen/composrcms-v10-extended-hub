@@ -1,4 +1,4 @@
-"""Actual report module with captured application services; no real CMS/SQL/posts/unvalidation effects."""
+"""Translation source/Core cache with captured provider and database services."""
 import argparse
 import hashlib
 import json
@@ -26,7 +26,7 @@ def main():
     repo = Path(__file__).resolve().parents[2]
     probe = core / 'docs/extended/probes/translation-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/translation.php'
-    files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1])
+    files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1].split(');', 1)[0])
     assert len(files) == len(set(files)) == 5
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
