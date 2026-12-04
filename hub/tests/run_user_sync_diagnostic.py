@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import tarfile
 
 
 def main():
@@ -38,24 +37,19 @@ def main():
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
         assert run.returncode == 0 and not run.stderr, (path, run.stdout, run.stderr)
     selected = json.loads((repo / 'hub/manifests/reviewed-addons.json').read_text())
-    assert 'user_sync' not in {e['id'] for e in selected['addons']} and 'user_sync' not in selected['excluded']
-    dest = output / 'diagnostic-package'
+    assert 'user_sync' not in {e['id'] for e in selected['addons']} and 'user_sync' in selected['excluded']
+    dest = output / 'rejected-package'
     dest.mkdir()
     run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(dest), 'user_sync'], text=True, capture_output=True)
-    assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
-    tar = dest / 'user_sync-10.x.tar'
-    found = []
-    with tarfile.open(tar) as archive:
-        for member in archive.getmembers():
-            if member.isfile() and member.name != 'addon.inf':
-                assert member.name in files and member.name not in found
-                assert archive.extractfile(member).read() == (core / member.name).read_bytes()
-                found.append(member.name)
-    assert set(found) == set(files)
+    assert run.returncode == 2 and 'excluded by Extended maintenance policy' in run.stderr, (run.stdout, run.stderr)
+    assert not list(dest.iterdir())
+    for mode in ['ALL', 'fixture', 'user_sync']:
+        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(core / '_tests/addon_export_exclusions_probe.php'), str(core / 'adminzone/pages/minimodules_custom/build_addons.php'), mode], text=True, capture_output=True)
+        assert run.returncode == 0 and not run.stderr and 'CORE_EXPORT_PASS ' + mode in run.stdout, (mode, run.stdout, run.stderr)
     result.update(core_commit=pin, source_unchanged_from=historical, syntax_checks=len(syntax),
-                  diagnostic_package_payloads=5, diagnostic_package_sha256=hashlib.sha256(tar.read_bytes()).hexdigest(),
                   source_sha256={path:hashlib.sha256((core / path).read_bytes()).hexdigest() for path in files},
-                  maintenance_decision='pending_owner_keep_or_exclude', reviewed_selection_unchanged=True, published=False)
+                  maintenance_decision='owner_excluded_pending_replacement', reviewed_selection_unchanged=True,
+                  core_export_fixture_processes=3, publication_rejected=True, package_built=False, published=False)
     (output / 'summary.json').write_text(json.dumps(result, indent=2)+'\n')
     print('USER_SYNC_DIAGNOSTIC_SUMMARY '+json.dumps(result))
 

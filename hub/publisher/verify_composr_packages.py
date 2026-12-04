@@ -15,7 +15,7 @@ import zipfile
 import zlib
 
 from catalogue_enforcement import GUARDED_FILES, render_checksums
-from addon_maintenance_policy import is_excluded_twitter_feed_payload, is_excluded_transifex_payload, is_excluded_transcoder_payload, is_excluded_stress_test_payload, is_excluded_performance_compile_payload, is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_legacy_release_payload, is_excluded_git_status_payload
+from addon_maintenance_policy import is_excluded_user_sync_payload, is_excluded_twitter_feed_payload, is_excluded_transifex_payload, is_excluded_transcoder_payload, is_excluded_stress_test_payload, is_excluded_performance_compile_payload, is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_legacy_release_payload, is_excluded_git_status_payload
 
 
 def validate_names(names):
@@ -32,6 +32,7 @@ def validate_names(names):
                 or is_excluded_nested_csv_payload(name)
                 or is_excluded_legacy_release_payload(name)
                 or is_excluded_git_status_payload(name)
+                or is_excluded_user_sync_payload(name)
                 or is_excluded_twitter_feed_payload(name)
                 or is_excluded_transifex_payload(name)
                 or is_excluded_transcoder_payload(name)
