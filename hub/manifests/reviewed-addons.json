@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "78b4ab287601f4fb61a72166c1b440a985099a30",
+  "reviewed_core_commit": "ecfbeb65ae0eb7dd4fa4b78e71e09c9e7b4c4741",
   "php_tested": [
     "8.2",
     "8.3",
@@ -481,6 +481,7 @@
     "transcoder": "Owner excluded from maintained Extended/Hub publication under Core #219 (2026-12-03). Entire legacy server directory, CMS callback and registry are blocked. Input-loss/request/callback and unauthenticated job-handling diagnostics are defect evidence only, no encoder/media/CMS/FPM/browser/security compatibility acceptance. Historical source and existing data retained; possible authenticated job-based replacement is separate work.",
     "transifex": "Owner excluded from maintained Extended/Hub publication under Core #220 (2026-12-03), pending supported APIv3/tx CLI replacement. Six legacy integration payloads are blocked. Historical source, existing translations, language addons and installations/data preserved. Diagnostic fixtures reproduce defects only; no actual provider/projects/credentials/CMS/FPM/browser/security compatibility acceptance.",
     "translation": "Bounded actual source and extracted Core cache contract with native PHP JSON/serialize/string/owned cache files. HTTP/key/DB/UI captured, no paid/provider/live CMS/Tempcode/FPM/browser/privacy/HTML/security acceptance. Invalid cached metadata/provider text guards; broader content/privacy/cache/provider lifecycle work Core #221. Separate password_censor RSA revalidation remains #188.",
-    "transliteration": "Actual registry/startup/wrapper/vendor, all175 stored banks and extracted Core caller with native PHP/PCRE; loader/charset adapters and synthetic pre-existing function. Incomplete UTF-8 rejected before conversion; valid mappings preserved. No real intl equivalence/CMS/FPM/browser/URL lifecycle/security or linguistic accuracy acceptance. Rule/provenance/URL work Core #223."
+    "transliteration": "Actual registry/startup/wrapper/vendor, all175 stored banks and extracted Core caller with native PHP/PCRE; loader/charset adapters and synthetic pre-existing function. Incomplete UTF-8 rejected before conversion; valid mappings preserved. No real intl equivalence/CMS/FPM/browser/URL lifecycle/security or linguistic accuracy acceptance. Rule/provenance/URL work Core #223.",
+    "twitter_feed_integration_block": "Diagnostic only; unchanged source, provider deprecation and PHP/cache/date defects under Core #225/#226. Owner keep/exclude decision pending. Not added to reviewed selection; no provider/CMS/FPM/browser/security acceptance."
   }
 }
