@@ -47,6 +47,8 @@ on:
       - 'hub/tests/run_transliteration_audit.py'
       - 'hub/tests/run_twitter_feed_diagnostic.py'
       - 'hub/tests/run_under18s_audit.py'
+      - 'hub/tests/run_unslider_audit.py'
+      - 'hub/tests/unslider-component.js'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -95,6 +97,8 @@ jobs:
           mkdir -p results/${{ matrix.php }}
           node --version > results/${{ matrix.php }}/node-version.txt
           node --check core/themes/default/javascript_custom/mediaelement-and-player.js
+          node --check core/themes/default/javascript_custom/unslider.js
+          node --check hub/tests/unslider-component.js
       - name: Build existing PHP component image
         run: docker build --pull --build-arg PHP_MINOR=${{ matrix.php }} --tag w15-php --file hub/tests/php-components.Dockerfile hub/tests
       - name: Verify owner-excluded addon publication guards
@@ -342,6 +346,16 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_under18s_audit.py --core core --output results/${{ matrix.php }}/under18s
+      - name: Run Unslider compatibility, native Tempcode and package checks
+        if: ${{ !inputs.publication_policy_only }}
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_unslider_audit.py --core core --output results/${{ matrix.php }}/unslider
+          node hub/tests/unslider-component.js core | tee results/${{ matrix.php }}/unslider/plugin.json
+          node hub/tests/unslider-component.js core results/${{ matrix.php }}/unslider/rendered-initializers.json | tee results/${{ matrix.php }}/unslider/initializers.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

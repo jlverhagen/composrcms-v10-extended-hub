@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "6abbb8807d0a16485b866e539a4f5e253a3124dd",
+  "reviewed_core_commit": "c7f0dadc39e4029aa9c57a026808b22084204ba0",
   "php_tested": [
     "8.2",
     "8.3",
@@ -395,6 +395,10 @@
       "name": "Under18s (developer example)"
     },
     {
+      "id": "unslider",
+      "name": "Unslider"
+    },
+    {
       "id": "user_simple_csv_sync",
       "name": "User Simple CSV Sync"
     },
@@ -488,6 +492,7 @@
     "translation": "Bounded actual source and extracted Core cache contract with native PHP JSON/serialize/string/owned cache files. HTTP/key/DB/UI captured, no paid/provider/live CMS/Tempcode/FPM/browser/privacy/HTML/security acceptance. Invalid cached metadata/provider text guards; broader content/privacy/cache/provider lifecycle work Core #221. Separate password_censor RSA revalidation remains #188.",
     "transliteration": "Actual registry/startup/wrapper/vendor, all175 stored banks and extracted Core caller with native PHP/PCRE; loader/charset adapters and synthetic pre-existing function. Incomplete UTF-8 rejected before conversion; valid mappings preserved. No real intl equivalence/CMS/FPM/browser/URL lifecycle/security or linguistic accuracy acceptance. Rule/provenance/URL work Core #223.",
     "twitter_feed_integration_block": "Owner excluded from maintained Extended/Hub publication pending supported replacement under Core #225/#226 (2026-12-04). All26 addon payloads and asset directory blocked; historical source and existing installations/config/data retained. Diagnostic cases reproduce PHP/cache/date defects only; no provider/CMS/FPM/browser/security acceptance. Shared twitter_support remains separately reviewed.",
-    "under18s": "Developer example, not ready-made age assurance. Actual hook/registry and extracted Core group helper bodies with captured DB/forum/loader/date services; native PHP comparisons and separate synthetic SQLite predicates. Missing current-member/DOB guard only; hardcoded standard probation offset, inclusive eighteenth birthday, server date and invalid-DOB/cache lifecycle preserved #227. No actual users/groups/SQL/MySQL/CMS/bootstrap/install/FPM/browser/authorization/security or age-policy correctness acceptance."
+    "under18s": "Developer example, not ready-made age assurance. Actual hook/registry and extracted Core group helper bodies with captured DB/forum/loader/date services; native PHP comparisons and separate synthetic SQLite predicates. Missing current-member/DOB guard only; hardcoded standard probation offset, inclusive eighteenth birthday, server date and invalid-DOB/cache lifecycle preserved #227. No actual users/groups/SQL/MySQL/CMS/bootstrap/install/FPM/browser/authorization/security or age-policy correctness acceptance.",
+    "unslider": "Unchanged block/registry/template/CSS/bundled plugin/examples/images. Native PHP parameters and actual Core Tempcode compiler/evaluator/path filter with captured resource/environment services and synthetic page cache; separate Node synthetic initializer/plugin checks and Pillow JPEG decodes. No actual page loader/permissions/Comcode/CSS pipeline/CMS/install/FPM/browser/gesture/media/security/visual acceptance. Ignored keyboard option, redundant swipe wiring, duplicate/blank page/ID/options/sample lifecycle preserved Core #229; retained."
   }
 }
