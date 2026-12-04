@@ -75,3 +75,15 @@ def is_excluded_twitter_feed_payload(name):
     return (name == 'themes/default/images_custom/twitter_feed'
             or name.startswith('themes/default/images_custom/twitter_feed/')
             or name in {'sources_custom/blocks/twitter_feed.php', 'themes/default/templates_custom/BLOCK_TWITTER_FEED.tpl', 'sources_custom/hooks/systems/addon_registry/twitter_feed_integration_block.php', 'lang_custom/EN/twitter_feed.ini', 'sources_custom/hooks/systems/config/twitterfeed_update_time.php', 'themes/default/templates_custom/BLOCK_TWITTER_FEED_TWEET.tpl', 'sources_custom/hooks/systems/config/twitterfeed_use_twitter_support_config.php'})
+
+
+def is_excluded_user_sync_payload(name):
+    """Owner-retired account sync, including active customization; keep local data."""
+    return name in {
+        'sources_custom/hooks/systems/addon_registry/user_sync.php',
+        'sources_custom/hooks/systems/cron/user_sync.php',
+        'sources_custom/hooks/systems/upon_query/user_sync.php',
+        'sources_custom/user_sync.php',
+        'sources_custom/user_sync__customise.php',
+        'sources_custom/user_sync__customise.php.example',
+    }

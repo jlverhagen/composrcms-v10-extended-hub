@@ -20,7 +20,7 @@ class ReviewedSelectionTests(unittest.TestCase):
         self.assertEqual([e['id'] for e in select_addons(self.selection, ['webdav', 'less'])], ['webdav', 'less'])
 
     def test_unreviewed_and_excluded_addons_rejected(self):
-        for value in ['excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block', 'unknown']:
+        for value in ['excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block', 'user_sync', 'unknown']:
             with self.subTest(value=value), self.assertRaises(ValueError):
                 select_addons(self.selection, [value])
 
@@ -29,7 +29,7 @@ class ReviewedSelectionTests(unittest.TestCase):
             select_addons(self.selection, ['less', 'less'])
 
     def test_excluded_entry_cannot_be_added_to_config(self):
-        for addon_id in ('excel_support', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block'):
+        for addon_id in ('excel_support', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block', 'user_sync'):
             with self.subTest(addon_id=addon_id):
                 selection = dict(self.selection, addons=self.selection['addons'] + [{'id': addon_id, 'name': 'Excluded'}])
                 with self.assertRaises(ValueError):
