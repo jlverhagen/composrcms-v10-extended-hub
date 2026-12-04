@@ -349,6 +349,7 @@ jobs:
       - name: Run Unslider compatibility, native Tempcode and package checks
         if: ${{ !inputs.publication_policy_only }}
         run: |
+          set -euo pipefail
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \

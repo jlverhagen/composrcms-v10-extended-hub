@@ -15,7 +15,7 @@ if (renderedPath) {
     vm.runInNewContext(row.javascript, {window: {}, add_event_listener_abstract(w, name, fn) { assert.strictEqual(name, 'load'); fn(); }, $(s) { selector = s; return sliders; }});
     const p = row.parameters;
     ck(selector === '#' + p.SLIDER_ID, 'initializer selector');
-    ck(options.fluid === p.FLUID && options.dots === p.BUTTONS, 'initializer booleans');
+    ck(options.fluid === (p.FLUID === true || p.FLUID === '1') && options.dots === (p.BUTTONS === true || p.BUTTONS === '1'), 'initializer booleans');
     ck(options.delay === (p.DELAY === '' ? false : Number(p.DELAY)), 'delay contract');
     ck(options.speed === Number(p.SPEED), 'speed contract');
     ck(!('keys' in options), 'existing missing keypress wiring reproduced, #229');
