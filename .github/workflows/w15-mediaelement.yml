@@ -67,6 +67,7 @@ on:
       - 'hub/tests/test_twitter_feed_scope.py'
       - 'hub/tests/test_user_sync_scope.py'
       - 'hub/tests/test_weather_scope.py'
+      - 'hub/tests/test_workflows_scope.py'
       - 'hub/tests/test_addon_maintenance_policy.py'
       - 'hub/publisher/**'
 
@@ -122,6 +123,7 @@ jobs:
             python3 -m unittest discover -s hub/tests -p test_twitter_feed_scope.py
             python3 -m unittest discover -s hub/tests -p test_user_sync_scope.py
             python3 -m unittest discover -s hub/tests -p test_weather_scope.py
+            python3 -m unittest discover -s hub/tests -p test_workflows_scope.py
             python3 -m unittest discover -s hub/tests -p test_addon_maintenance_policy.py
             python3 -m unittest discover -s hub/tests -p test_composr_packages.py
             python3 -m unittest discover -s hub/tests -p test_reviewed_addons.py

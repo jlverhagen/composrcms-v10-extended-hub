@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "f49fff1da252037f5e3b0b07b0c161b60c319255",
+  "reviewed_core_commit": "65793136b68759efc897646cac82a97a2a38cd6f",
   "php_tested": [
     "8.2",
     "8.3",
@@ -21,7 +21,8 @@
     "transifex",
     "twitter_feed_integration_block",
     "user_sync",
-    "weather"
+    "weather",
+    "workflows"
   ],
   "addons": [
     {
