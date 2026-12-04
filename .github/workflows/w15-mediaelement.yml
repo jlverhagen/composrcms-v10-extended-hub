@@ -49,6 +49,8 @@ on:
       - 'hub/tests/run_under18s_audit.py'
       - 'hub/tests/run_unslider_audit.py'
       - 'hub/tests/unslider-component.js'
+      - 'hub/tests/run_user_mappr_audit.py'
+      - 'hub/tests/user-mappr-component.js'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -356,6 +358,16 @@ jobs:
             python3 hub/tests/run_unslider_audit.py --core core --output results/${{ matrix.php }}/unslider
           node hub/tests/unslider-component.js core | tee results/${{ matrix.php }}/unslider/plugin.json
           node hub/tests/unslider-component.js core results/${{ matrix.php }}/unslider/rendered-initializers.json | tee results/${{ matrix.php }}/unslider/initializers.json
+      - name: Run User Mappr compatibility, shared helpers and package checks
+        if: ${{ !inputs.publication_policy_only }}
+        run: |
+          set -euo pipefail
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_user_mappr_audit.py --core core --output results/${{ matrix.php }}/user-mappr
+          node --check hub/tests/user-mappr-component.js
+          node hub/tests/user-mappr-component.js results/${{ matrix.php }}/user-mappr | tee results/${{ matrix.php }}/user-mappr/component.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
