@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "ffddf816fd7f06cd17a98d491a1e5efedb3d8dbd",
+  "reviewed_core_commit": "51210db3f7917fb9510ac58e6455dc2fdd9cee19",
   "php_tested": [
     "8.2",
     "8.3",
@@ -17,7 +17,8 @@
     "git_status",
     "performance_compile",
     "stress_test",
-    "transcoder"
+    "transcoder",
+    "transifex"
   ],
   "addons": [
     {
@@ -470,6 +471,6 @@
     "tester": "Actual source/registry/config/navigation/content and captured manual-test module services; native PHP regex/string/array/INI only, no real SQL/CMS/schema/Tempcode/FPM/browser/feedback/authorization/security or install/uninstall acceptance. Inverted report missing-row guard corrected; stats/inherited-row/assignment and lifecycle correctness deferred Core #215.",
     "thumbnail_editor": "Native GD on owned PNG/JPEG fixtures and actual endpoint/function code with isolated bootstrap/CMS request/auth/UI adapters. Correct request/dimension/decode guards and thumbnail destination. GET still rewrites original; workflow/security/resource/format/frontend modernization remains Core #217. No live CMS/FPM/browser/jQuery/attachment/path/CSRF/authorization/security acceptance.",
     "transcoder": "Owner excluded from maintained Extended/Hub publication under Core #219 (2026-12-03). Entire legacy server directory, CMS callback and registry are blocked. Input-loss/request/callback and unauthenticated job-handling diagnostics are defect evidence only, no encoder/media/CMS/FPM/browser/security compatibility acceptance. Historical source and existing data retained; possible authenticated job-based replacement is separate work.",
-    "transifex": "Not selected. Legacy APIv2/username-password integration hardcoded to ocproducts; official Transifex docs describe APIv3 JSON:API/Bearer authentication and v2 phase-out. Isolated native PHP malformed response/zero totals diagnostics only; no actual project/provider/translation/CMS/FPM/browser/security or compatibility acceptance. Pending owner maintenance decision Core #220; source unchanged."
+    "transifex": "Owner excluded from maintained Extended/Hub publication under Core #220 (2026-12-03), pending supported APIv3/tx CLI replacement. Six legacy integration payloads are blocked. Historical source, existing translations, language addons and installations/data preserved. Diagnostic fixtures reproduce defects only; no actual provider/projects/credentials/CMS/FPM/browser/security compatibility acceptance."
   }
 }

@@ -63,3 +63,8 @@ def is_excluded_transcoder_payload(name):
     return (name == 'transcoder' or name.startswith('transcoder/')
             or name in {'sources_custom/hooks/systems/addon_registry/transcoder.php',
                         'data_custom/receive_transcoded_file.php'})
+
+
+def is_excluded_transifex_payload(name):
+    """Owner-retired APIv2 integration; preserve translations and reference source."""
+    return name in {'data_custom/transifex_pull.php', 'site/pages/minimodules_custom/transifex.php', 'data_custom/transifex_push.php', 'themes/default/templates_custom/TRANSIFEX_SCREEN.tpl', 'sources_custom/hooks/systems/addon_registry/transifex.php', 'sources_custom/transifex.php'}
