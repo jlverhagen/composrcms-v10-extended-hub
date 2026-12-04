@@ -92,3 +92,27 @@ def is_excluded_user_sync_payload(name):
 def is_excluded_weather_payload(name):
     """Owner-retired Yahoo weather addon; preserve installed cache/configuration."""
     return name in {'themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl', 'sources_custom/hooks/systems/addon_registry/weather.php', 'lang_custom/EN/weather.ini', 'sources_custom/hooks/systems/notifications/error_occurred_weather.php', 'sources_custom/blocks/side_weather.php'}
+
+
+def is_excluded_workflows_payload(name):
+    """Owner-excluded legacy overrides; retain definitions, approval data and source."""
+    return name in {
+        'adminzone/pages/modules_custom/admin_unvalidated.php',
+        'adminzone/pages/modules_custom/admin_workflow.php',
+        'cms/pages/modules_custom/cms_galleries.php',
+        'lang_custom/EN/workflows.ini',
+        'site/pages/modules_custom/galleries.php',
+        'sources_custom/form_templates.php',
+        'sources_custom/galleries2.php',
+        'sources_custom/hooks/modules/admin_unvalidated/images.php',
+        'sources_custom/hooks/modules/admin_unvalidated/videos.php',
+        'sources_custom/hooks/systems/addon_registry/workflows.php',
+        'sources_custom/hooks/systems/notifications/workflow_step.php',
+        'sources_custom/hooks/systems/page_groupings/workflows.php',
+        'sources_custom/workflows.php',
+        'sources_custom/workflows2.php',
+        'themes/default/images_custom/icons/24x24/menu/workflows.png',
+        'themes/default/images_custom/icons/48x48/menu/workflows.png',
+        'themes/default/templates_custom/FORM_SCREEN_INPUT_VARIOUS_TICKS.tpl',
+        'themes/default/templates_custom/WORKFLOW_BOX.tpl',
+    }
