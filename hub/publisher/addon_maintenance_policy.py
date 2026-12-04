@@ -68,3 +68,10 @@ def is_excluded_transcoder_payload(name):
 def is_excluded_transifex_payload(name):
     """Owner-retired APIv2 integration; preserve translations and reference source."""
     return name in {'data_custom/transifex_pull.php', 'site/pages/minimodules_custom/transifex.php', 'data_custom/transifex_push.php', 'themes/default/templates_custom/TRANSIFEX_SCREEN.tpl', 'sources_custom/hooks/systems/addon_registry/transifex.php', 'sources_custom/transifex.php'}
+
+
+def is_excluded_twitter_feed_payload(name):
+    """Owner-retired legacy feed; shared twitter_support remains available."""
+    return (name == 'themes/default/images_custom/twitter_feed'
+            or name.startswith('themes/default/images_custom/twitter_feed/')
+            or name in {'sources_custom/blocks/twitter_feed.php', 'themes/default/templates_custom/BLOCK_TWITTER_FEED.tpl', 'sources_custom/hooks/systems/addon_registry/twitter_feed_integration_block.php', 'lang_custom/EN/twitter_feed.ini', 'sources_custom/hooks/systems/config/twitterfeed_update_time.php', 'themes/default/templates_custom/BLOCK_TWITTER_FEED_TWEET.tpl', 'sources_custom/hooks/systems/config/twitterfeed_use_twitter_support_config.php'})

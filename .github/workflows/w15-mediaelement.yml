@@ -53,6 +53,7 @@ on:
       - 'hub/tests/test_stress_test_scope.py'
       - 'hub/tests/test_transcoder_scope.py'
       - 'hub/tests/test_transifex_scope.py'
+      - 'hub/tests/test_twitter_feed_scope.py'
       - 'hub/tests/test_addon_maintenance_policy.py'
       - 'hub/publisher/**'
 
@@ -103,6 +104,7 @@ jobs:
             python3 -m unittest discover -s hub/tests -p test_stress_test_scope.py
             python3 -m unittest discover -s hub/tests -p test_transcoder_scope.py
             python3 -m unittest discover -s hub/tests -p test_transifex_scope.py
+            python3 -m unittest discover -s hub/tests -p test_twitter_feed_scope.py
             python3 -m unittest discover -s hub/tests -p test_addon_maintenance_policy.py
             python3 -m unittest discover -s hub/tests -p test_composr_packages.py
             python3 -m unittest discover -s hub/tests -p test_reviewed_addons.py
