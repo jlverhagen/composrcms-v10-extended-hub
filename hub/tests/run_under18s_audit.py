@@ -59,7 +59,7 @@ def main():
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
         run, old = run_probe(probe, baseline, Path(temp) / 'scratch')
         (output / 'baseline.stdout').write_text(run.stdout)
-        assert run.returncode != 0 and len(old['failures']) == 6, old
+        assert run.returncode != 0 and {f['case'] for f in old['failures']} == {'missing DOB row ' + str(i) for i in range(5)}, old
         assert all('ErrorException:' in f['error'] for f in old['failures']), old
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
     assert set(changed) == {'sources_custom/hooks/systems/cns_implicit_usergroups/under18s.php'}, changed
