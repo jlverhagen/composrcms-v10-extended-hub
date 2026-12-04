@@ -39,7 +39,7 @@ def main():
         run, result = run_probe(probe, core, scratch)
         (output / 'native.stdout').write_text(run.stdout)
         assert run.returncode == 0 and not result['harness_failures'], result
-        assert result['compatibility_accepted'] is False and len(result['observed_unsupported_behaviors']) == 7, result
+        assert result['compatibility_accepted'] is False and len(result['observed_unsupported_behaviors']) == 6, result
         transforms = []
         for path in sorted(scratch.glob('*.php')):
             run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
