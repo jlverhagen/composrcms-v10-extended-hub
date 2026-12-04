@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "51210db3f7917fb9510ac58e6455dc2fdd9cee19",
+  "reviewed_core_commit": "da438e859dcd4a68b3b5be72a93d963e781c623c",
   "php_tested": [
     "8.2",
     "8.3",
@@ -374,6 +374,10 @@
       "name": "Top Posters"
     },
     {
+      "id": "translation",
+      "name": "Translation"
+    },
+    {
       "id": "trickstr",
       "name": "Trickstr"
     },
@@ -471,6 +475,7 @@
     "tester": "Actual source/registry/config/navigation/content and captured manual-test module services; native PHP regex/string/array/INI only, no real SQL/CMS/schema/Tempcode/FPM/browser/feedback/authorization/security or install/uninstall acceptance. Inverted report missing-row guard corrected; stats/inherited-row/assignment and lifecycle correctness deferred Core #215.",
     "thumbnail_editor": "Native GD on owned PNG/JPEG fixtures and actual endpoint/function code with isolated bootstrap/CMS request/auth/UI adapters. Correct request/dimension/decode guards and thumbnail destination. GET still rewrites original; workflow/security/resource/format/frontend modernization remains Core #217. No live CMS/FPM/browser/jQuery/attachment/path/CSRF/authorization/security acceptance.",
     "transcoder": "Owner excluded from maintained Extended/Hub publication under Core #219 (2026-12-03). Entire legacy server directory, CMS callback and registry are blocked. Input-loss/request/callback and unauthenticated job-handling diagnostics are defect evidence only, no encoder/media/CMS/FPM/browser/security compatibility acceptance. Historical source and existing data retained; possible authenticated job-based replacement is separate work.",
-    "transifex": "Owner excluded from maintained Extended/Hub publication under Core #220 (2026-12-03), pending supported APIv3/tx CLI replacement. Six legacy integration payloads are blocked. Historical source, existing translations, language addons and installations/data preserved. Diagnostic fixtures reproduce defects only; no actual provider/projects/credentials/CMS/FPM/browser/security compatibility acceptance."
+    "transifex": "Owner excluded from maintained Extended/Hub publication under Core #220 (2026-12-03), pending supported APIv3/tx CLI replacement. Six legacy integration payloads are blocked. Historical source, existing translations, language addons and installations/data preserved. Diagnostic fixtures reproduce defects only; no actual provider/projects/credentials/CMS/FPM/browser/security compatibility acceptance.",
+    "translation": "Bounded actual source and extracted Core cache contract with native PHP JSON/serialize/string/owned cache files. HTTP/key/DB/UI captured, no paid/provider/live CMS/Tempcode/FPM/browser/privacy/HTML/security acceptance. Invalid cached metadata/provider text guards; broader content/privacy/cache/provider lifecycle work Core #221. Separate password_censor RSA revalidation remains #188."
   }
 }
