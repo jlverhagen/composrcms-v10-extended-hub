@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "f46d5ebf1ecfea4bd6e29ec9db0db26d1c3eb8c7",
+  "reviewed_core_commit": "b66f1aad580f4be2d0890f8b5d9547b1753387ff",
   "php_tested": [
     "8.2",
     "8.3",
@@ -408,6 +408,10 @@
       "name": "User Simple CSV Sync"
     },
     {
+      "id": "usergroup_field_match",
+      "name": "Usergroup Field Match"
+    },
+    {
       "id": "webdav",
       "name": "WebDAV"
     }
@@ -500,6 +504,7 @@
     "under18s": "Developer example, not ready-made age assurance. Actual hook/registry and extracted Core group helper bodies with captured DB/forum/loader/date services; native PHP comparisons and separate synthetic SQLite predicates. Missing current-member/DOB guard only; hardcoded standard probation offset, inclusive eighteenth birthday, server date and invalid-DOB/cache lifecycle preserved #227. No actual users/groups/SQL/MySQL/CMS/bootstrap/install/FPM/browser/authorization/security or age-policy correctness acceptance.",
     "unslider": "Unchanged block/registry/template/CSS/bundled plugin/examples/images. Native PHP parameters and actual Core Tempcode compiler/evaluator/path filter with captured resource/environment services and synthetic page cache; separate Node synthetic initializer/plugin checks and Pillow JPEG decodes. No actual page loader/permissions/Comcode/CSS pipeline/CMS/install/FPM/browser/gesture/media/security/visual acceptance. Ignored keyboard option, redundant swipe wiring, duplicate/blank page/ID/options/sample lifecycle preserved Core #229; retained.",
     "user_mappr": "Actual block/registry/CPF/config, extracted setter/tooltip post-bootstrap body and Core formatter/CDATA/CPF installer with named DB/forum/request/header/UI services; native Core Tempcode and parsed inline JS with provider services captured, simple SQLite statements, separate shared data_mappr/float recheck. Missing-CPF, empty-group and malformed/orphaned result guards. No real member/coordinate writes/SQL/MySQL/install/CMS/bootstrap/FPM/browser/Google Maps/key/billing/geolocation/access/consent/CSRF/security/visual acceptance. Privacy/write/serialization/zero-coordinate/frontend/shared ownership lifecycle #231; retained.",
-    "user_sync": "Owner excluded from maintained Extended/Hub publication pending supported replacement under Core #233/#234 (2026-12-04). All5 registered payloads plus active customization path blocked; historical source and existing config/local/remote accounts/data retained. Native SQLite/captured CMS diagnostics are defect evidence only, no replication/MySQL/CMS/FPM/browser/security/lifecycle acceptance. Separate user_simple_csv_sync remains reviewed."
+    "user_sync": "Owner excluded from maintained Extended/Hub publication pending supported replacement under Core #233/#234 (2026-12-04). All5 registered payloads plus active customization path blocked; historical source and existing config/local/remote accounts/data retained. Native SQLite/captured CMS diagnostics are defect evidence only, no replication/MySQL/CMS/FPM/browser/security/lifecycle acceptance. Separate user_simple_csv_sync remains reviewed.",
+    "usergroup_field_match": "Actual hook/registry and extracted Core group helpers with named translation/cache/forum/loader services and native PDO SQLite on synthetic owned schema. Missing group/null-default/orphan list guards only. Per-CPF paging, orphan-inclusive count, duplicate names, cache and authorization lifecycle #235. No real CMS/bootstrap/install/FPM/browser/MySQL/member/group/profile writes/security or lifecycle acceptance."
   }
 }
