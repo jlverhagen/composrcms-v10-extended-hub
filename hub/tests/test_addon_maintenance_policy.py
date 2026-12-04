@@ -18,6 +18,7 @@ EXCLUDED_TRANSCODER = 'transcoder'
 EXCLUDED_TRANSIFEX = 'transifex'
 EXCLUDED_TWITTER_FEED = 'twitter_feed_integration_block'
 EXCLUDED_USER_SYNC = 'user_sync'
+EXCLUDED_WEATHER = 'weather'
 
 
 @unittest.skipUnless(PHP, 'PHP CLI required')
@@ -51,7 +52,7 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
     file_put_contents(get_custom_file_base().'/'.$stage.'/'.$filename, 'fixture');
 }
 ''')
-        for name in ('fixture', EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC):
+        for name in ('fixture', EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC, EXCLUDED_WEATHER):
             (registry / (name + '.php')).write_text('<?php\n')
         (self.source / 'payload.txt').write_text('fixture')
 
@@ -60,7 +61,7 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
             str(self.source), str(self.output), *ids], capture_output=True, text=True, timeout=20)
 
     def test_explicit_excluded_request_stops_before_source_execution(self):
-        for addon in (EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC):
+        for addon in (EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC, EXCLUDED_WEATHER):
             with self.subTest(addon=addon):
                 result = self.run_builder(addon)
                 self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
@@ -68,7 +69,7 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
                 self.assertEqual(list(self.output.iterdir()), [])
 
     def test_mixed_request_is_rejected_without_partial_build(self):
-        for addon in (EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC):
+        for addon in (EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC, EXCLUDED_WEATHER):
             with self.subTest(addon=addon):
                 result = self.run_builder('fixture', addon)
                 self.assertEqual(result.returncode, 2)

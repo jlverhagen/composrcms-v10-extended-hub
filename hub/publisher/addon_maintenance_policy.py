@@ -87,3 +87,8 @@ def is_excluded_user_sync_payload(name):
         'sources_custom/user_sync__customise.php',
         'sources_custom/user_sync__customise.php.example',
     }
+
+
+def is_excluded_weather_payload(name):
+    """Owner-retired Yahoo weather addon; preserve installed cache/configuration."""
+    return name in {'themes/default/templates_custom/BLOCK_SIDE_WEATHER.tpl', 'sources_custom/hooks/systems/addon_registry/weather.php', 'lang_custom/EN/weather.ini', 'sources_custom/hooks/systems/notifications/error_occurred_weather.php', 'sources_custom/blocks/side_weather.php'}

@@ -46,27 +46,20 @@ def main():
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
         assert run.returncode == 0 and not run.stderr, (path, run.stdout, run.stderr)
-    tars = output / 'package'
-    tars.mkdir()
-    run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(tars), 'weather'], text=True, capture_output=True)
-    (output / 'package.stdout').write_text(run.stdout)
-    assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
-    tar_path = tars / 'weather-10.x.tar'
-    found = []
-    with tarfile.open(tar_path) as archive:
-        for member in archive.getmembers():
-            if member.isfile() and member.name != 'addon.inf':
-                assert member.name in files and member.name not in found
-                assert archive.extractfile(member).read() == (core / member.name).read_bytes()
-                found.append(member.name)
-    assert set(found) == set(files)
-    result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=5, changed_payloads=changed,
-                  package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     selected = json.loads((repo / 'hub/manifests/reviewed-addons.json').read_text())
-    assert 'weather' not in {e['id'] for e in selected['addons']} and 'weather' not in selected['excluded']
-    result.update(maintenance_decision='owner_decision_pending', diagnostic_only=True,
-                  reviewed_selection_unchanged=True, source_unchanged_from=historical,
+    assert 'weather' not in {e['id'] for e in selected['addons']} and 'weather' in selected['excluded']
+    dest = output / 'rejected-package'
+    dest.mkdir()
+    run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(dest), 'weather'], text=True, capture_output=True)
+    assert run.returncode == 2 and 'excluded by Extended maintenance policy' in run.stderr, (run.stdout, run.stderr)
+    assert not list(dest.iterdir())
+    for mode in ['ALL', 'fixture', 'weather']:
+        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(core / '_tests/addon_export_exclusions_probe.php'), str(core / 'adminzone/pages/minimodules_custom/build_addons.php'), mode], text=True, capture_output=True)
+        assert run.returncode == 0 and not run.stderr and 'CORE_EXPORT_PASS ' + mode in run.stdout, (mode, run.stdout, run.stderr)
+    result.update(core_commit=source_pin, syntax_checks=len(php_files), package_built=False, published=False,
+                  maintenance_decision='owner_excluded_pending_replacement', publication_rejected=True,
+                  core_export_fixture_processes=3, diagnostic_only=True, reviewed_selection_unchanged=True,
+                  source_unchanged_from=historical,
                   source_sha256={p: hashlib.sha256((core / p).read_bytes()).hexdigest() for p in files})
     (output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print('WEATHER_DIAGNOSTIC_SUMMARY ' + json.dumps(result))
