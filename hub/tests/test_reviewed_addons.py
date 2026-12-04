@@ -13,8 +13,8 @@ class ReviewedSelectionTests(unittest.TestCase):
 
     def test_default_is_complete_reviewed_set(self):
         selected = select_addons(self.selection)
-        self.assertEqual(len(selected), 92)
-        self.assertEqual(len({entry['id'] for entry in selected}), 92)
+        self.assertEqual(len(selected), 93)
+        self.assertEqual(len({entry['id'] for entry in selected}), 93)
 
     def test_subset_keeps_requested_order(self):
         self.assertEqual([e['id'] for e in select_addons(self.selection, ['webdav', 'less'])], ['webdav', 'less'])

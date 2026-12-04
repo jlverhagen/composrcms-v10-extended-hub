@@ -7,6 +7,13 @@ on:
         description: Run publication guards and the current exclusion diagnostic only
         type: boolean
         default: false
+      audit_target:
+        description: Audit scope (full remains the default)
+        type: choice
+        default: full
+        options:
+          - full
+          - translation
   pull_request:
     paths:
       - '.github/workflows/w15-mediaelement.yml'
@@ -36,6 +43,7 @@ on:
       - 'hub/tests/run_thumbnail_editor_audit.py'
       - 'hub/tests/run_transcoder_diagnostic.py'
       - 'hub/tests/run_transifex_diagnostic.py'
+      - 'hub/tests/run_translation_audit.py'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
@@ -98,70 +106,70 @@ jobs:
             python3 -m unittest discover -s hub/tests -p test_reviewed_addons.py
           '
       - name: Run offline compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_mediaelement_audit.py --core core --output results/${{ matrix.php }}
       - name: Run member comments compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_member_comments_audit.py --core core --output results/${{ matrix.php }}/member-comments
       - name: Run member filedumps compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_member_filedumps_audit.py --core core --output results/${{ matrix.php }}/member-filedumps
       - name: Run Mentorr compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_mentorr_audit.py --core core --output results/${{ matrix.php }}/mentorr
       - name: Run Meta Toolkit compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_meta_toolkit_audit.py --core core --output results/${{ matrix.php }}/meta-toolkit
       - name: Run newsletter no members compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_newsletter_no_members_audit.py --core core --output results/${{ matrix.php }}/newsletter-no-members
       - name: Run nusearch compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_nusearch_audit.py --core core --output results/${{ matrix.php }}/nusearch
       - name: Run pagination protection compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_pagination_protection_audit.py --core core --output results/${{ matrix.php }}/pagination-protection
       - name: Run password censor compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_password_censor_audit.py --core core --output results/${{ matrix.php }}/password-censor
       - name: Check PDF viewer bundled options and benign glyph path
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           node core/docs/extended/probes/pdf-viewer-options.cjs core > results/${{ matrix.php }}/pdf-viewer-node.json
           node --check core/data_custom/pdf_viewer/build/pdf.js
@@ -174,112 +182,112 @@ jobs:
           cp core/data_custom/pdf_viewer/build/pdf.js /tmp/pdf-baseline/data_custom/pdf_viewer/build/
           node core/docs/extended/probes/pdf-viewer-options.cjs /tmp/pdf-baseline --baseline > results/${{ matrix.php }}/pdf-viewer-node-baseline.json
       - name: Run PDF viewer compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_pdf_viewer_audit.py --core core --output results/${{ matrix.php }}/pdf-viewer
       - name: Run Point Store eCommerce compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_pointstore_to_main_audit.py --core core --output results/${{ matrix.php }}/pointstore-to-main
       - name: Run PSD graphics registry, decoding and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_psds_audit.py --core core --output results/${{ matrix.php }}/psds
       - name: Run Purrrr installer, JPEG and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_purrrr_audit.py --core core --output results/${{ matrix.php }}/purrrr
       - name: Run referrals configuration, hook and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_referrals_audit.py --core core --output results/${{ matrix.php }}/referrals
       - name: Run remote content grabber compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_remote_content_grabber_audit.py --core core --output results/${{ matrix.php }}/remote-content-grabber
       - name: Run reported content compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_reported_content_audit.py --core core --output results/${{ matrix.php }}/reported-content
       - name: Check Shoutr bundled JavaScript syntax and isolated client fixtures
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           node --check core/themes/default/javascript_custom/shake.js
           node --check core/themes/default/javascript_custom/shoutbox.js
           node --check core/themes/default/javascript_custom/text_ghosts.js
           node core/docs/extended/probes/shoutr-client.cjs core | tee results/${{ matrix.php }}/shoutr-node.log
       - name: Run Shoutr compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_shoutr_audit.py --core core --output results/${{ matrix.php }}/shoutr
       - name: Run group avatars compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_group_avatars_audit.py --core core --output results/${{ matrix.php }}/group-avatars
       - name: Run simplified email native Tempcode and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_simplified_emails_audit.py --core core --output results/${{ matrix.php }}/simplified-emails
       - name: Run isolated static export compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_static_export_audit.py --core core --output results/${{ matrix.php }}/static-export
       - name: Run Stealr compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_stealr_audit.py --core core --output results/${{ matrix.php }}/stealr
       - name: Diagnose unsupported stress loader without running CMS or load tests
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_stress_test_diagnostic.py --core core --output results/${{ matrix.php }}/stress-test-diagnostic
       - name: Run Tester compatibility and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_tester_audit.py --core core --output results/${{ matrix.php }}/tester
       - name: Run thumbnail editor native GD and package checks
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           node --check core/data_custom/upload-crop/js/jquery-pack.js
           node --check core/data_custom/upload-crop/js/jquery.imgareaselect.min.js
@@ -288,18 +296,26 @@ jobs:
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_thumbnail_editor_audit.py --core core --output results/${{ matrix.php }}/thumbnail-editor
       - name: Diagnose transcoder with all queue and network effects captured
-        if: ${{ !inputs.publication_policy_only }}
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_transcoder_diagnostic.py --core core --output results/${{ matrix.php }}/transcoder-diagnostic
       - name: Diagnose legacy Transifex with synthetic transport only
+        if: ${{ inputs.audit_target != 'translation' }}
         run: |
           docker run --rm --network none --user "$(id -u):$(id -g)" \
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_transifex_diagnostic.py --core core --output results/${{ matrix.php }}/transifex-diagnostic
+      - name: Run Translation compatibility and package checks
+        if: ${{ !inputs.publication_policy_only }}
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_translation_audit.py --core core --output results/${{ matrix.php }}/translation
       - uses: actions/upload-artifact@v4
         if: always()
         with:
