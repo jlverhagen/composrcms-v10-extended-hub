@@ -52,6 +52,7 @@ on:
       - 'hub/tests/run_user_mappr_audit.py'
       - 'hub/tests/run_user_sync_diagnostic.py'
       - 'hub/tests/run_usergroup_field_match_audit.py'
+      - 'hub/tests/run_usergroup_intersection_audit.py'
       - 'hub/tests/user-mappr-component.js'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
@@ -386,6 +387,13 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_usergroup_field_match_audit.py --core core --output results/${{ matrix.php }}/usergroup-field-match
+      - name: Run Usergroup Intersection native SQLite, Core group and package checks
+        if: ${{ !inputs.publication_policy_only }}
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_usergroup_intersection_audit.py --core core --output results/${{ matrix.php }}/usergroup-intersection
       - uses: actions/upload-artifact@v4
         if: always()
         with:
