@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "65793136b68759efc897646cac82a97a2a38cd6f",
+  "reviewed_core_commit": "cfe19e4a9cbb43119e38785759c32bb6bc33726f",
   "php_tested": [
     "8.2",
     "8.3",
@@ -424,6 +424,10 @@
     {
       "id": "wordpress_style_page_children",
       "name": "WordPress-style Page Children"
+    },
+    {
+      "id": "world_regions",
+      "name": "World Regions"
     }
   ],
   "known_limitations": {
@@ -517,6 +521,7 @@
     "user_sync": "Owner excluded from maintained Extended/Hub publication pending supported replacement under Core #233/#234 (2026-12-04). All5 registered payloads plus active customization path blocked; historical source and existing config/local/remote accounts/data retained. Native SQLite/captured CMS diagnostics are defect evidence only, no replication/MySQL/CMS/FPM/browser/security/lifecycle acceptance. Separate user_simple_csv_sync remains reviewed.",
     "usergroup_field_match": "Actual hook/registry and extracted Core group helpers with named translation/cache/forum/loader services and native PDO SQLite on synthetic owned schema. Missing group/null-default/orphan list guards only. Per-CPF paging, orphan-inclusive count, duplicate names, cache and authorization lifecycle #235. No real CMS/bootstrap/install/FPM/browser/MySQL/member/group/profile writes/security or lifecycle acceptance.",
     "usergroup_intersection": "Unchanged developer example with hardcoded target/input group IDs requiring site-specific customization. Actual hook/registry and extracted Core helpers; owned native SQLite primary/validated/unvalidated and duplicate secondary fixtures plus named forum/member/loader services. LDAP/probation disabled; current/other/probation mismatch, empty-input configuration, cache and authorization policy #237. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/users/groups/security/lifecycle acceptance.",
-    "wordpress_style_page_children": "Unchanged registry/template through actual Core Tempcode/compiler/symbols and native string helpers with named environment/URL services and synthetic page cache and named request_page/execution-context adapters. Short/long plain excerpts, benign images and request-global repeated-block guard only. No real page loader/Comcode/CMS/bootstrap/cache/permissions/install/FPM/browser/long HTML/xhtml/security/visual acceptance. Regex/image/excerpt/global context lifecycle #241."
+    "wordpress_style_page_children": "Unchanged registry/template through actual Core Tempcode/compiler/symbols and native string helpers with named environment/URL services and synthetic page cache and named request_page/execution-context adapters. Short/long plain excerpts, benign images and request-global repeated-block guard only. No real page loader/Comcode/CMS/bootstrap/cache/permissions/install/FPM/browser/long HTML/xhtml/security/visual acceptance. Regex/image/excerpt/global context lifecycle #241.",
+    "world_regions": "Actual registry/US/UK dataset/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list helpers. Named request/country/member/state CPF/form/field-creation/loader services; all fields captured. Unknown symbol null-to-empty guards only. No real profiles/schema/DB/GeoIP/targeting permissions/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic or ISO accuracy/migration acceptance. Existing data, US missing-state null behavior, UK integration gap and state/request/CPF lifecycle #245."
   }
 }
