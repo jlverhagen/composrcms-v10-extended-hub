@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "a608ced59bca8b45886c6e39b64d7836125a9dce",
+  "reviewed_core_commit": "cfe19e4a9cbb43119e38785759c32bb6bc33726f",
   "php_tested": [
     "8.2",
     "8.3",
