@@ -1,19 +1,371 @@
 {
   "addons": [
     {
+      "author": "Chris Warburton / Chris Graham / Paul / Naveen",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/activity_feed-10.x.tar",
+      "id": "activity_feed",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Activity Feed",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "8d591362d0822aa5e6ba4fb81f9fb34ec81267831383412405162e61893255ef",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/ad_success-10.x.tar",
+      "id": "ad_success",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Ad Success",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "956103c59c783660234c46091fc6f88fd14ad05cde8a742a12a2ed8f1db168a0",
+      "version": "10"
+    },
+    {
       "author": "Chris Graham",
       "cms_compatibility": {
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/better_mail-10.x.tar",
+      "dependencies": [
+        "downloads",
+        "galleries"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/addon_publish-10.x.tar",
+      "id": "addon_publish",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Addon Publishing Tools",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "f14b7ca9681207c8eb6a5649c0a5bbc606a17f3769dd973c614c84e88574d391",
+      "version": "10"
+    },
+    {
+      "author": "Philip Withnall",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/alternate_emoticons-10.x.tar",
+      "id": "alternate_emoticons",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Alternate Emoticons",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "da1cd61fe7885bce520e5b6fcc6c85fe4375c6d21f91acfa9bc9c6fc4e58269d",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/amazon_affiliate_sales-10.x.tar",
+      "id": "amazon_affiliate_sales",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Amazon Affiliate Sales",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "acafbdb5c546c461b30b02429b5d8bdca1e59b6c8fa087dfff1b0527d9024d44",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "stats_block"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/analysr-10.x.tar",
+      "id": "analysr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Analysr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "0be294ac9540d1be818944d8bef3ade5c65314deb672205fd67bef2f8914d7dd",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/antispam_question-10.x.tar",
+      "id": "antispam_question",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Antispam Question",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "87a719d38b057ae7a8bf1639a358b2d5074e94d4031b9cf06211915ae5548961",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Cron",
+        "pointstore",
+        "points"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/bankr-10.x.tar",
+      "id": "bankr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Bankr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "9eb303707d06705341a24d84b0016d0e02b855b917ab533fa332f44d4eb54c10",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "banners",
+        "points"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/banner_click_points-10.x.tar",
+      "id": "banner_click_points",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Banner Click Points",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "1d1f4ddcc0ed286cc55cbd3a17d38a7894171eca19036e748e0814b079f0160c",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Cron",
+        "Conversr",
+        "points"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/bantr-10.x.tar",
+      "id": "bantr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Bantr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "5dc14df89f7748424594a7297577649017122f411e77061c8e5c575d30aa56f1",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/better_mail-10.x.tar",
       "id": "better_mail",
       "license": "Licensed on the same terms as Composr",
       "name": "Better Mail",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "fe1400eaacd860f2b0517e50a66c58a95d4c49a19da91249d602373ee75a6864",
+      "sha256": "012aeef59d97267fde6ee1c08c763cc596c8c277e39d8d118af411540a9705ca",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "calendar",
+        "ecommerce"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/booking-10.x.tar",
+      "id": "booking",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Booking (incomplete demo)",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "396ee9de8ab67deaa2b52fbc4ca104d24bbf494c5db1606dd17bff84f2512911",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/browser_bookmarks-10.x.tar",
+      "id": "browser_bookmarks",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Browser Bookmarks",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "7da495244d783dcb62d035c40ab306eef0b83b2a8ae92b92522401db25c32536",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/browser_detect-10.x.tar",
+      "id": "browser_detect",
+      "license": "GPL",
+      "name": "Browser Detect",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "01e84b7171d560934d33a1e920625f1066a5a4045bb550e3605e7b47379e356e",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "points",
+        "pointstore",
+        "chat"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/buildr-10.x.tar",
+      "id": "buildr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Buildr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "49e23ccb9153f9261d06d3fceb683bcd6586b1c98482c540920713f4ce748430",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/calculatr-10.x.tar",
+      "id": "calculatr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Calculatr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "92390f5a8a74f0773171ece4eebe762a4e752e807e19bb137323e2746c118aa6",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "calendar"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/calendar_from_6am-10.x.tar",
+      "id": "calendar_from_6am",
+      "license": "Common Public Attribution License",
+      "name": "Calendar from 6am",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "898bf4ea689dc9bdcc48381650a5498bb1cde8347074c94010a8c5f756a1abda",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "quizzes"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/challengr-10.x.tar",
+      "id": "challengr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Challengr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "9ca8154b113e38694b94bc7279c23f346e0bb142922664567d3d8bb3e85bf974",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr",
+        "banners"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/charity_banners-10.x.tar",
+      "id": "charity_banners",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Charity Banners",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "6b63e08d367a1328aa97d9d5ddbbe320cf2ba438735752e927e780cbd79d3592",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr",
+        "catalogues",
+        "ecommerce"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/classified_ads-10.x.tar",
+      "id": "classified_ads",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Classified Ads (incomplete demo)",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "108cb66ec2a3cdace30ba3892673c9193e49325875746f4135b4111689b119c1",
       "version": "10"
     },
     {
@@ -25,14 +377,65 @@
       "dependencies": [
         "PHP5.3"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/cloudinary-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/cloudinary-10.x.tar",
       "id": "cloudinary",
       "license": "Licensed on the same terms as Composr",
       "name": "Cloudinary",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "60047801cf5f0af9e0a9ab23b38b85316bcc1d6696b81056971547774126d67c",
+      "sha256": "20a56ef96e8fd07bd89b9158ed18b2c65df93ae410eec173b62af4c5c6bf1fd3",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/columns-10.x.tar",
+      "id": "columns",
+      "license": "Creative Commons Attribution 3.0",
+      "name": "Columns",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "12cf1158a160ca7634d10c727de0f9f1267c201f342038acfabd324d36e4b33e",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "JavaScript enabled"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/comcode_flip_tag-10.x.tar",
+      "id": "comcode_flip_tag",
+      "license": "Based on open code posted without a license",
+      "name": "Comcode Flip Tag",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "31082656ceeca6663f048874f56f21acdb5aba0ebfe4fee8e723eaab4b79c8bb",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/comcode_html_whitelist-10.x.tar",
+      "id": "comcode_html_whitelist",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Comcode HTML Whitelist",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "352ac1d6ce930e4f89866f788259d0425a58af626a9ccfd2431459f2bf4f3006",
       "version": "10"
     },
     {
@@ -47,14 +450,14 @@
         "news",
         "mysql"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/composr_homesite-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/composr_homesite-10.x.tar",
       "id": "composr_homesite",
       "license": "Licensed on the same terms as Composr",
       "name": "Composr homesite tools",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "51d4e8107e351b1dfd6c054c2a03741b1c314d0baef35f69615a310f05079683",
+      "sha256": "70ffe9f90fd988d82c3ea7c6cbe6a68e6029bf66e905b57e9276e2741e505453",
       "version": "10"
     },
     {
@@ -63,14 +466,226 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/content_read_tracking-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/composr_tutorials-10.x.tar",
+      "id": "composr_tutorials",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Composr Tutorials (offline documentation)",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "0f66343c74ee99851d05ef6508091db431539d11c04105b701d3c9f450d22be5",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/content_oop_api-10.x.tar",
+      "id": "content_oop_api",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Content OOP API",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "daae1d95c06123bab64bbd362eb18fb39a14c78cbccc9ec3256ef21072a340d0",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/content_read_tracking-10.x.tar",
       "id": "content_read_tracking",
       "license": "Licensed on the same terms as Composr",
       "name": "Content Read Tracking",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "fafe0e9fc0192d456fbff09581188d843cd56ec44d7e8c7c486bed1b1b06e7bc",
+      "sha256": "81bfe2f5e13ab714919f46e68b776926145c65765c9b72a52f6f589bd5a1d785",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/crosswordr-10.x.tar",
+      "id": "crosswordr",
+      "license": "GPL",
+      "name": "Crosswordr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "f8ce88cf8dfe95c766498baab1dcf1099b9a6a17a9109eedb1575edb011800d1",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/custom_ratings-10.x.tar",
+      "id": "custom_ratings",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Custom Ratings (configuration example)",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "831c7cfe5ea13110931d0ce4e516fb6cac314c275b293b2dd0a815c8a03ad437",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov / Chris Graham / temp1024",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "catalogues"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/data_mappr-10.x.tar",
+      "id": "data_mappr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Data Mappr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "70316249f4900eff7afeb0b62dc767ef6772d0b34ed0a612865257577ddb89e8",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/directory_protect-10.x.tar",
+      "id": "directory_protect",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Directory Protect",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "9dd56c0c08db8bae1563ccd3e497614ea755cd7f59609f0719354a6593131305",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Cron",
+        "Conversr",
+        "points"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/disastr-10.x.tar",
+      "id": "disastr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Disastr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "8eb16365d85c0f1fc1a1cb96470b381c3e744770dcb95fa09b75d269593ea676",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/downloads_carousel-10.x.tar",
+      "id": "downloads_carousel",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Downloads Carousel",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "395f280778fd433f097ff1e8da89871e91b45c407cc25531a6870ba2be3fbc88",
+      "version": "10"
+    },
+    {
+      "author": "Jason Verhagen",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "downloads"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/downloads_followup_email-10.x.tar",
+      "id": "downloads_followup_email",
+      "license": "No License/No copyright asserted",
+      "name": "Downloads Follow-up Email",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "4197efa175c1991fc8322e2c20da522bd6bca142310364a328742d0ec7ab6f19",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "recommend"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/ebay_store-10.x.tar",
+      "id": "ebay_store",
+      "license": "Licensed on the same terms as Composr",
+      "name": "eBay Store",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "8de345803efadb1156351e4418790a1cb666d39d29d222f915a2095c4f9d042b",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/extended_media_rendering-10.x.tar",
+      "id": "extended_media_rendering",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Extended Media Rendering",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "fac325432c41950a9fb15caabc0b131c1f38bf9ebdf544d1732a2182fe807800",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/external_db_login-10.x.tar",
+      "id": "external_db_login",
+      "license": "Licensed on the same terms as Composr",
+      "name": "External Database Login",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "b4a9cacf05a7819fb46d8473030acf30bffcd387e58931be2a4d3b9cf91a2802",
       "version": "10"
     },
     {
@@ -83,14 +698,14 @@
         "PHP sessions",
         "PHP CuRL extension"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/facebook_support-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/facebook_support-10.x.tar",
       "id": "facebook_support",
       "license": "Licensed on the same terms as Composr",
       "name": "Facebook Support",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "c923d4e7a40e2f6a28475edf8d9d32f12a1533f23601624c7f7eb53281242dd6",
+      "sha256": "3bbb102ed941112bf6cc375ff8911a54c1bc8c9d087763a79212c6e8a7bcf103",
       "version": "10"
     },
     {
@@ -102,14 +717,14 @@
       "dependencies": [
         "news"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/free_article_import-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/free_article_import-10.x.tar",
       "id": "free_article_import",
       "license": "Licensed on the same terms as Composr",
       "name": "Free Article Import",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "193c4c92f4d47853d831da90a65410f27fea2069c7abe580ea120cad45586741",
+      "sha256": "2ad24c104ba42be54dc358947f267f19ffa17e23d3d0d1580cd50472fdea3a31",
       "version": "10"
     },
     {
@@ -124,14 +739,14 @@
         "PHP cURL extension",
         "galleries"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/gallery_syndication-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/gallery_syndication-10.x.tar",
       "id": "gallery_syndication",
       "license": "Common Public Attribution License",
       "name": "Gallery Syndication",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "4b5c877312ce53228deafc54deb682d1f983f928e7510b3abc6ba425ecbe8429",
+      "sha256": "f68f2c40a0d639dee621f98541b131884b90bc4e3ad1e4704690fe878fa7212e",
       "version": "10"
     },
     {
@@ -140,14 +755,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/geshi-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/geshi-10.x.tar",
       "id": "geshi",
       "license": "GPL",
       "name": "GeSHi",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "84633c561708bcae6f20a13d4639ba9c12843996426fd4f082319fc2f0f5c1b4",
+      "sha256": "ad5a93b7d78f1ffc6645e645efa41b47364c7484787620e584ca2e746f361b42",
       "version": "10"
     },
     {
@@ -159,14 +774,105 @@
       "dependencies": [
         "galleries"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/getid3-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/getid3-10.x.tar",
       "id": "getid3",
       "license": "GPL",
       "name": "getID3",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "d52ce5e64ad5613e4255eccacb3ac6d2b117f1b401709be414c7abe16b36476a",
+      "sha256": "2da739fb7c77199fe7c569fb2d2a5261b0e5dc45dc3bd467b6c89f2b5d566924",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr",
+        "pointstore"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/giftr-10.x.tar",
+      "id": "giftr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Giftr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "9ea34d41f4c4cf45480f5176e015772cd971a372ee57df4077684c34e7065fe1",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/google_search-10.x.tar",
+      "id": "google_search",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Google Search",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "9a6c8cac00ea3e07cf5a21ecd2ef1e206cee245c6abf8b66dac31b0fdf9cc78a",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "points"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/group_points-10.x.tar",
+      "id": "group_points",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Group Points",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "bcf0a81948115cc721251f8a807129441224faa1b68ac1145a4266bf0a56b6e3",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/health_check-10.x.tar",
+      "id": "health_check",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Health Check",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "296dcd57b0a464a098ca8038c21b1b9340584f5c025ee9bff069241ce95d5f79",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "JavaScript enabled",
+        "points"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/idolisr-10.x.tar",
+      "id": "idolisr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Idolisr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "5981fed997429ae37eaeb5c3fa0653c46d83635661c39feb7429befba4ac3056",
       "version": "10"
     },
     {
@@ -178,14 +884,14 @@
       "dependencies": [
         "galleries"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/image_slider-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/image_slider-10.x.tar",
       "id": "image_slider",
       "license": "MIT licence / BSD licence",
       "name": "Image Slider",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "03502b0a48f0113907dada6c9d367303e93a261da35344f1dec88460ec5eca3e",
+      "sha256": "01b53ca3f8e74657f307bd2434459bf1386e9663549502658a7cb14d94ee3ef5",
       "version": "10"
     },
     {
@@ -198,14 +904,14 @@
         "PHP cURL extension",
         "PHP5.2"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/image_syndication-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/image_syndication-10.x.tar",
       "id": "image_syndication",
       "license": "BSD",
       "name": "Image Syndication",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "253b0cf4a95ec3ff63eedc9f5f5510d11c80fb769bd17d2b4fc93440c9182871",
+      "sha256": "77fa3de625045c918cc483748dde858f50fd581a4042e2596f4af8061befa7e6",
       "version": "10"
     },
     {
@@ -214,151 +920,30 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/less-10.x.tar",
-      "id": "less",
-      "license": "MIT",
-      "name": "LESS",
-      "php_compatibility": {
-        "minimum": "8.2"
-      },
-      "sha256": "aac1fb74da00ebaa5342d840079dab31d521fe0108d58cea0d902ecaeda9d6ee",
-      "version": "10"
-    },
-    {
-      "author": "Chris Graham",
-      "cms_compatibility": {
-        "major": 10,
-        "minimum": "10.0.52"
-      },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/locations_catalogues-10.x.tar",
-      "id": "locations_catalogues",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/installprofile_generator-10.x.tar",
+      "id": "installprofile_generator",
       "license": "Licensed on the same terms as Composr",
-      "name": "Location Catalogues",
+      "name": "Install Profile Generator",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "205de337eb0f60e812c6e2ee8d8aefc9d5e746a09cab93953fc702bf64d8c6aa",
+      "sha256": "966b39c56a5f1d0e1b37d6af662ed172703452a89bbd5967692c5020222af07e",
       "version": "10"
     },
     {
-      "author": "ocProducts",
+      "author": "Chris Graham",
       "cms_compatibility": {
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/multi_domain_login-10.x.tar",
-      "id": "multi_domain_login",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/iotds-10.x.tar",
+      "id": "iotds",
       "license": "Licensed on the same terms as Composr",
-      "name": "Multi-domain Login",
+      "name": "Images of the Day",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "0ceef8aeb44629833ffb7cbfdc3ccd1b3c1d10b41213f5b8bcc8f05d0c98b61a",
-      "version": "10"
-    },
-    {
-      "author": "Chris Graham",
-      "cms_compatibility": {
-        "major": 10,
-        "minimum": "10.0.52"
-      },
-      "dependencies": [
-        "PHP OpenSSL extension"
-      ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/openid-10.x.tar",
-      "id": "openid",
-      "license": "MIT",
-      "name": "OpenID",
-      "php_compatibility": {
-        "minimum": "8.2"
-      },
-      "sha256": "bb1c5678fee9ed4b547a44feac894b3d83ad06b80b6cc849f229e4bbf8bbd9c2",
-      "version": "10"
-    },
-    {
-      "author": "Chris Graham",
-      "cms_compatibility": {
-        "major": 10,
-        "minimum": "10.0.52"
-      },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/related_members-10.x.tar",
-      "id": "related_members",
-      "license": "Licensed on the same terms as Composr",
-      "name": "Related Members",
-      "php_compatibility": {
-        "minimum": "8.2"
-      },
-      "sha256": "9461fa3cc896d81f805f8970e527ee178ba15389947b8dbde178423e76a5f20b",
-      "version": "10"
-    },
-    {
-      "author": "ocProducts",
-      "cms_compatibility": {
-        "major": 10,
-        "minimum": "10.0.52"
-      },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/sortable_tables-10.x.tar",
-      "id": "sortable_tables",
-      "license": "Licensed on the same terms as Composr",
-      "name": "Sortable Tables",
-      "php_compatibility": {
-        "minimum": "8.2"
-      },
-      "sha256": "5847cf1556aef715c7ea0814badd6eaa756bab17b6a9e5894312013daece16c9",
-      "version": "10"
-    },
-    {
-      "author": "Chris Graham",
-      "cms_compatibility": {
-        "major": 10,
-        "minimum": "10.0.52"
-      },
-      "dependencies": [
-        "search"
-      ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/tag_cloud-10.x.tar",
-      "id": "tag_cloud",
-      "license": "Based on open code posted without a license",
-      "name": "Tag Cloud",
-      "php_compatibility": {
-        "minimum": "8.2"
-      },
-      "sha256": "65d4b951f9a27ed12edad684caabbcc88b0b6db305ac14af2df0003ed1bd85af",
-      "version": "10"
-    },
-    {
-      "author": "Chris Graham",
-      "cms_compatibility": {
-        "major": 10,
-        "minimum": "10.0.52"
-      },
-      "dependencies": [
-        "meta_toolkit"
-      ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/testing_platform-10.x.tar",
-      "id": "testing_platform",
-      "license": "LGPL (SimpleTest), tests licensed on the same terms as Composr",
-      "name": "Testing Platform",
-      "php_compatibility": {
-        "minimum": "8.2"
-      },
-      "sha256": "7087baa44ab0de7f4de867ab51f29353b0a2dec16d76e8a6d6c81fbe7f70cf5c",
-      "version": "10"
-    },
-    {
-      "author": "Chris Graham",
-      "cms_compatibility": {
-        "major": 10,
-        "minimum": "10.0.52"
-      },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/theme_debug-10.x.tar",
-      "id": "theme_debug",
-      "license": "Licensed on the same terms as Composr",
-      "name": "Theme Debug",
-      "php_compatibility": {
-        "minimum": "8.2"
-      },
-      "sha256": "850c5fbf15497de6c83daceb965d000ac40f53ea86d0ba0ffb2153786a77e1d4",
+      "sha256": "6ae751f812601c0074af7ebf393e8fadef437506811e09cccb230a23d65b0625",
       "version": "10"
     },
     {
@@ -370,14 +955,664 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/top_posters-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/jestr-10.x.tar",
+      "id": "jestr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Jestr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "b345b8d3df95407a3a38d25431b3a87c1f42db10ef7369aafc9311891f2ce620",
+      "version": "10"
+    },
+    {
+      "author": "brandziel, jhmorenof, blasfe, Killyhop, ruben.alfonsin",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/language_ES-10.x.tar",
+      "id": "language_ES",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Spanish language pack",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "de2601df5a5b98dec7689a46c14042747a8b6fb2f0e4b08f00a14e9ff608889a",
+      "version": "10"
+    },
+    {
+      "author": "unknown",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/language_TA-10.x.tar",
+      "id": "language_TA",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Tamil language pack",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "10e9b57dc91a340efc9fbc566c01a2ad760d067b2026e1756c13fc9fcfcc08fe",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/less-10.x.tar",
+      "id": "less",
+      "license": "MIT",
+      "name": "LESS",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "43470868ce57d04b0d8c69887bd230fdda10b4502fefdc64d73ceedd81b047b0",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/locations_catalogues-10.x.tar",
+      "id": "locations_catalogues",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Location Catalogues",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "810e57448e60b7440d460c8f24c7445a992c075e10428277420853a1d25a47b5",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/mediaelement-10.x.tar",
+      "id": "mediaelement",
+      "license": "MIT License",
+      "name": "MediaElement player",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "92a002676f676127a55c4291c8eebe2f07fbde37cbf9259dae94a314f60bfe34",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/member_comments-10.x.tar",
+      "id": "member_comments",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Member profile comments",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "1b7349191088ba159b6ecf40090070dce213118145d5d2df5b16021d41adb30c",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/member_filedumps-10.x.tar",
+      "id": "member_filedumps",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Member file libraries",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "30b758a79336a7e57b164b96236441db841174ffed681255a1836927773a8030",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr",
+        "chat"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/mentorr-10.x.tar",
+      "id": "mentorr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Mentorr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "93b5cd86e59f9f70cf0ce133935662521bcacaba21e9aa9c6653da4a6acb7b46",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/meta_toolkit-10.x.tar",
+      "id": "meta_toolkit",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Meta Toolkit",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "91a80933bf8f41f6cb9a94bc00028c205430390370919b3d55b89b6f839182ca",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/multi_domain_login-10.x.tar",
+      "id": "multi_domain_login",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Multi-domain Login",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "f95621f4adcdd76ceffc32dbdfc7a77cdadaeb45ff33fef07a90baf36c118f94",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr",
+        "newsletter"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/newsletter_no_members-10.x.tar",
+      "id": "newsletter_no_members",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Newsletter no members",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "7de653bc7413e9f89d9b364fb33e68d3ae261e93a1eed6a627ca7318e5137d91",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "search"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/nusearch-10.x.tar",
+      "id": "nusearch",
+      "license": "Licensed on the same terms as Composr",
+      "name": "NuSearch",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "433b4751d7eac8e75565dbb58a26b781934fdc97cbd295122be1c6893729978e",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "PHP OpenSSL extension"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/openid-10.x.tar",
+      "id": "openid",
+      "license": "MIT",
+      "name": "OpenID",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "c2f60679b62e0e89e8b541be51f72826ef8afeb93e934b759e82cdb0199990f6",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/pagination_protection-10.x.tar",
+      "id": "pagination_protection",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Pagination Protection",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "c373f50e845b1baeb5b1b932e05e5540f6fa1fc8c7f7c162d1f5060be8ef3262",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/password_censor-10.x.tar",
+      "id": "password_censor",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Password Censor",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "8e6de87925e89547dfe8997c7c859a6646bc74c39284eec05daf717e71462eab",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/pdf_viewer-10.x.tar",
+      "id": "pdf_viewer",
+      "license": "Apache Licence",
+      "name": "PDF Viewer",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "dcf35cfb1d3f4a3c21b3d92884c1fc73a79327cf45118c1ccd08f647f428994c",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "pointstore",
+        "ecommerce"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/pointstore_to_main-10.x.tar",
+      "id": "pointstore_to_main",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Point Store to eCommerce",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "53c65750f29f2f30d3497a5edec0bba8851f0e137e3624683910f2ba8c98b233",
+      "version": "10"
+    },
+    {
+      "author": "Allen Ellis",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/psds-10.x.tar",
+      "id": "psds",
+      "license": "Licensed on the same terms as Composr",
+      "name": "PSD graphic sources and dark emoticons",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "e998db8bf647c1652ed53e78cc7c49a1866e61d6cba190d11e5fd8a835f77a5b",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "iotds"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/purrrr-10.x.tar",
+      "id": "purrrr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Purrrr LOLCAT image seeds",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "2154ea9aa2881c3f1f381f06ec23239943cab2ee5b4320a7de67b8f6139e985c",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "cns_forum"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/referrals-10.x.tar",
+      "id": "referrals",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Referrals",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "88e5db7df6688cfe0fcf59a39d4d957c581f8023f7deb827e5e0c230c90191a4",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/related_members-10.x.tar",
+      "id": "related_members",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Related Members",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "676c7fb529a386278447f2e9a96004a8852bacba846b51d054cae583b4c882db",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/remote_content_grabber-10.x.tar",
+      "id": "remote_content_grabber",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Remote Content Grabber",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "96416393997a42458ed15fe703442f442e5ccb49d407414df4defe1a50fadc27",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "cns_reported_posts"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/reported_content-10.x.tar",
+      "id": "reported_content",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Reported Content",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "006bbd7badc24d408b3243dc19d938b1fd29e2e8a84882bcf0f9c7f7dd32dcb9",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "JavaScript enabled",
+        "chat"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/shoutr-10.x.tar",
+      "id": "shoutr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Shoutr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "f301ce3b0e454816967c900a0730238ffbe19f688735f7625654a049b62f5a95",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "cns_forum"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/show_group_avatars-10.x.tar",
+      "id": "show_group_avatars",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Show Group Avatars",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "798a0bb7601220a3cff5dd0ab5143a1c9907583152ae81f42c2d409d4d1844ff",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/simplified_emails-10.x.tar",
+      "id": "simplified_emails",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Simplified Emails",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "ab2983fbb52ab4ede3e3808de9d7324e104d11f95cbe5ac2af6fe9b4534bd555",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/sortable_tables-10.x.tar",
+      "id": "sortable_tables",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Sortable Tables",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "289d7f0dcf584488cf1b10052fdc1af3038a917e1d150d4310eea463df682efc",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "staff_messaging"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/static_export-10.x.tar",
+      "id": "static_export",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Static Export",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "493006b9e7d328181e80d90130f68acf042144618241c9ba4557044ab003559f",
+      "version": "10"
+    },
+    {
+      "author": "Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Cron",
+        "cns_forum",
+        "points",
+        "pointstore"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/stealr-10.x.tar",
+      "id": "stealr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Stealr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "2f3f91d86d52eb18a2def998929cedb221afca0ab0a63cd1b7d5d2f5a119fd2e",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "search"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/tag_cloud-10.x.tar",
+      "id": "tag_cloud",
+      "license": "Based on open code posted without a license",
+      "name": "Tag Cloud",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "904d4a4f941f890639bc9c3e33ce39cda7b11b0c1bfe0923c044ba2b0e6a1da5",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/tester-10.x.tar",
+      "id": "tester",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Tester",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "77343509165b6d6a7ae5db9926098f032a643ad8526968d133210538dbed0c60",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "meta_toolkit"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/testing_platform-10.x.tar",
+      "id": "testing_platform",
+      "license": "LGPL (SimpleTest), tests licensed on the same terms as Composr",
+      "name": "Testing Platform",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "e24ced9ec8a49eb8caa079eba40439990eab271db52fe5ddcfe3d0743addaad8",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/theme_debug-10.x.tar",
+      "id": "theme_debug",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Theme Debug",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "02ac016e6d188732ade850259988bb7dc9acfa9fcf6690c4b277dc959a477184",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "GD"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/thumbnail_editor-10.x.tar",
+      "id": "thumbnail_editor",
+      "license": "BSD",
+      "name": "Thumbnail Editor",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "f5a7bfe70d6b944afe8661f32ee7d856d168613a106175246e86f03edbb1e8ac",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/top_posters-10.x.tar",
       "id": "top_posters",
       "license": "Licensed on the same terms as Composr",
       "name": "Top Posters",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "420ac6d3aaa0161537006280fc4a0b8c615ceab3019241bd87656f083385b375",
+      "sha256": "4eb4549b3338d1c9e14e55614b8d87c34e9aef3527c4540e1aa6424088999e95",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/translation-10.x.tar",
+      "id": "translation",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Translation",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "f8a93d058894d0187e3cf931544c0b0e0c18488a9ec0c63f85e3b10d9ea6614d",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/transliteration-10.x.tar",
+      "id": "transliteration",
+      "license": "Artistic License (https://github.com/Behat/Transliterator/blob/master/LICENSE)",
+      "name": "Transliteration",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "39643b2694e9f5b44d6388e9ef07ef6fa71d91f1ddb8c952fd859e81f218c0c9",
       "version": "10"
     },
     {
@@ -390,14 +1625,14 @@
         "chat",
         "mysql"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/trickstr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/trickstr-10.x.tar",
       "id": "trickstr",
       "license": "Licensed on the same terms as Composr",
       "name": "Trickstr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ec00288efc94004751a21068a36d2de59c56a2623eaa04a5122319a0033fe3b2",
+      "sha256": "e8998b775baf81b6c08117f448187b6e382527645791efdc479549960ef138f5",
       "version": "10"
     },
     {
@@ -409,14 +1644,68 @@
       "dependencies": [
         "PHP CuRL extension"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/twitter_support-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/twitter_support-10.x.tar",
       "id": "twitter_support",
       "license": "Licensed on the same terms as Composr",
       "name": "Twitter Support",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "4f5943d3759b90809b18b721e6a12d601d230effb22f3724a1043ea2dcf119eb",
+      "sha256": "311ca549fbacc3105e7d4784af7f4f0c765b0d94c5f3919404c04bea903ff4b1",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/under18s-10.x.tar",
+      "id": "under18s",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Under18s (developer example)",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "68c17bdbdf3ad18be850bbf9757ba699c6a59a75b0dd961f0d025d284be06ea1",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/unslider-10.x.tar",
+      "id": "unslider",
+      "license": "WTFPL License",
+      "name": "Unslider",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "5309bc0c70f93fc6b10fcec8e0ed46394f18c458094d786d7a42382494111275",
+      "version": "10"
+    },
+    {
+      "author": "temp1024 / Chris Graham / Kamen Blaginov",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/user_mappr-10.x.tar",
+      "id": "user_mappr",
+      "license": "Licensed on the same terms as Composr",
+      "name": "User Mappr",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "05b62769b3d324be3596fbd137e5fb6f715ff4ecf0ee530d15a8783ed9c22abd",
       "version": "10"
     },
     {
@@ -425,14 +1714,49 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/user_simple_csv_sync-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/user_simple_csv_sync-10.x.tar",
       "id": "user_simple_csv_sync",
       "license": "Licensed on the same terms as Composr",
       "name": "User Simple CSV Sync",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "6ebdc50719e288502e6b0a1c464a0a031768b50ac1bc99d6eeea7c6ccd282185",
+      "sha256": "b40b6732af1872bb60612ab0e6017a3141bb97a0f98b30dc1286472e51e29624",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/usergroup_field_match-10.x.tar",
+      "id": "usergroup_field_match",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Usergroup Field Match",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "d67c94f4aff526ae59e93e025550b13cb74d16cef01021a465c9ea94a575d4d0",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "Conversr"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/usergroup_intersection-10.x.tar",
+      "id": "usergroup_intersection",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Usergroup Intersection (developer example)",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "cbec0394cdaf7654ff974f0f53237c9e3d81246dfeced2584fa4ac18e2714f42",
       "version": "10"
     },
     {
@@ -445,19 +1769,70 @@
         "PHP5.3",
         "commandr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.11.1-alpha.26/webdav-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/webdav-10.x.tar",
       "id": "webdav",
       "license": "BSD-like licence",
       "name": "WebDAV",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "f62a7c254a5682e385ea2f412f2ca832318e915af96835f4a9c5dd7d5972ae5e",
+      "sha256": "2fa1541bee645260a587e7be98dc34276c010ca8a550b81db0aeebebd4f49799",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/wordpress_style_page_children-10.x.tar",
+      "id": "wordpress_style_page_children",
+      "license": "Licensed on the same terms as Composr",
+      "name": "WordPress-style Page Children",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "56a1f3b2f9a031bea233547600cb34a771b88dc851338ff41271e1f0c5d9765e",
+      "version": "10"
+    },
+    {
+      "author": "Chris Graham",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/world_regions-10.x.tar",
+      "id": "world_regions",
+      "license": "Licensed on the same terms as Composr",
+      "name": "World Regions",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "a70a8dd1aa4eb2e66963e2b75ece2f6073fb77e3e6b30c499bcba5e334500c73",
+      "version": "10"
+    },
+    {
+      "author": "Jason Verhagen",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "dependencies": [
+        "PHP JSON Extension"
+      ],
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.90/youtube_channel_integration_block-10.x.tar",
+      "id": "youtube_channel_integration_block",
+      "license": "Creative Commons Attribution 3.0 Unported License (CC BY 3.0)",
+      "name": "YouTube Channel Integration",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "198610807469d0de11e7ac2843f0c2785719ce03bc8d66e9686ed5466a8d1ae5",
       "version": "10"
     }
   ],
-  "expires_at": 1796527212,
-  "issued_at": 1795922412,
+  "expires_at": 1797119541,
+  "issued_at": 1796514741,
   "schema_version": 1,
   "source_id": "extended-hub"
 }
