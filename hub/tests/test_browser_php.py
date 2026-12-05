@@ -1,6 +1,6 @@
-import pathlib, subprocess, unittest, tempfile, json, base64, time
+import pathlib, subprocess, unittest, tempfile, json, base64, time, os
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-PHP = ROOT / 'cms' / 'sources_custom' / 'extended_addon_browser.php'
+PHP = pathlib.Path(os.environ.get('COMPOSR_CORE', str(ROOT / 'cms'))) / 'sources_custom' / 'extended_addon_browser.php'
 
 class BrowserPhpTests(unittest.TestCase):
     def call_php(self, script):
@@ -17,9 +17,26 @@ class BrowserPhpTests(unittest.TestCase):
         self.assertEqual(output,'OK')
 
     def test_html_escape(self):
-        output = self.call_php(f"require '{PHP}'; echo extended_browser_render_html(['sources'=>[],'addons'=>[['id'=>'x','name'=>'<script>alert(1)</script>','source_id'=>'s','version'=>'1','license'=>'MIT','cms_minimum'=>'10.0.52','php_minimum'=>'8.2']]]);")
+        output = self.call_php(f"require '{PHP}'; echo extended_browser_render_html(['sources'=>[['id'=>'s','status'=>'verified','count'=>1]],'addons'=>[['id'=>'x','name'=>'<script>alert(1)</script>','source_id'=>'s','version'=>'1','license'=>'MIT','cms_minimum'=>'10.0.52','php_minimum'=>'8.2']]]);")
         self.assertNotIn('<script>',output)
         self.assertIn('&lt;script&gt;',output)
+
+    def test_repository_selection(self):
+        sources = [dict(id=i, status='verified', count=1) for i in ['extended-mirror-pilot', 'extended-github-pilot']]
+        addons = {i + ':shared': dict(id='shared', name=i, source_id=i, version='1', license='MIT', cms_minimum='10', php_minimum='8.2') for i in [s['id'] for s in sources]}
+        data = json.dumps(dict(sources=sources, addons=addons))
+        for requested, expected in [(None, 'extended-github-pilot'), ('extended-mirror-pilot', 'extended-mirror-pilot'), ('unknown', None), ('', None)]:
+            script = f"require '{PHP}'; $r=json_decode({json.dumps(data)},true); echo json_encode(extended_browser_select_source($r,json_decode({json.dumps(json.dumps(requested))},true)));"
+            result = json.loads(self.call_php(script))
+            self.assertEqual(result['selected_source'], expected)
+            self.assertEqual(set(result['addons']) if result['addons'] else set(), {expected + ':shared'} if expected else set())
+            html = self.call_php(f"require '{PHP}'; $r=json_decode({json.dumps(json.dumps(result))},true); echo extended_browser_render_html($r,true);")
+            if expected:
+                other = 'extended-mirror-pilot' if expected.endswith('github-pilot') else 'extended-github-pilot'
+                self.assertIn(expected, html)
+                self.assertNotIn(other, html)
+            else:
+                self.assertIn('No verified addons', html)
 
     def test_missing_enabled_source_fails_closed(self):
         output = self.call_php(f"require '{PHP}'; echo json_encode(extended_browser_load(['schema_version'=>1,'sources'=>[['id'=>'source','enabled'=>true]] ]));")

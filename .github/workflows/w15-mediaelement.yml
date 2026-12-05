@@ -62,6 +62,7 @@ on:
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
+      - 'hub/tests/test_browser_php.py'
       - 'hub/tests/test_performance_compile_scope.py'
       - 'hub/tests/test_stress_test_scope.py'
       - 'hub/tests/test_transcoder_scope.py'
@@ -118,6 +119,9 @@ jobs:
         run: |
           docker run --rm --network none --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint w15-php sh -e -c '
             php -l hub/publisher/build_addon_tars.php
+            php -l core/adminzone/pages/modules_custom/admin_extended_addons.php
+            php -l core/sources_custom/extended_addon_browser.php
+            COMPOSR_CORE=/checkpoint/core python3 -m unittest discover -s hub/tests -p test_browser_php.py
             python3 -m unittest discover -s hub/tests -p test_performance_compile_scope.py
             python3 -m unittest discover -s hub/tests -p test_stress_test_scope.py
             python3 -m unittest discover -s hub/tests -p test_transcoder_scope.py
