@@ -14,6 +14,12 @@ on:
         options:
           - full
           - translation
+  push:
+    branches: [main]
+    paths:
+      - 'hub/manifests/reviewed-addons.json'
+      - '.github/workflows/w15-mediaelement.yml'
+      - 'hub/publisher/sync_pilot_catalogues.py'
   pull_request:
     paths:
       - '.github/workflows/w15-mediaelement.yml'
@@ -63,6 +69,7 @@ on:
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
       - 'hub/tests/test_browser_php.py'
+      - 'hub/tests/test_pilot_catalogue_sync.py'
       - 'hub/tests/test_performance_compile_scope.py'
       - 'hub/tests/test_stress_test_scope.py'
       - 'hub/tests/test_transcoder_scope.py'
@@ -121,6 +128,7 @@ jobs:
             php -l hub/publisher/build_addon_tars.php
             php -l core/adminzone/pages/modules_custom/admin_extended_addons.php
             php -l core/sources_custom/extended_addon_browser.php
+            python3 -m unittest discover -s hub/tests -p test_pilot_catalogue_sync.py
             COMPOSR_CORE=/checkpoint/core python3 -m unittest discover -s hub/tests -p test_browser_php.py
             python3 -m unittest discover -s hub/tests -p test_performance_compile_scope.py
             python3 -m unittest discover -s hub/tests -p test_stress_test_scope.py
@@ -449,3 +457,64 @@ jobs:
           path: results/${{ matrix.php }}/
           if-no-files-found: error
           retention-days: 5
+
+  publish-reviewed:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: audit
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read reviewed source pin
+        id: source
+        run: |
+          python3 - <<'PYTHON' >> "$GITHUB_OUTPUT"
+          import json, re
+          from pathlib import Path
+          pin = json.loads(Path('hub/manifests/reviewed-addons.json').read_text())['reviewed_core_commit']
+          assert re.fullmatch(r'[0-9a-f]{40}', pin)
+          print('sha=' + pin)
+          PYTHON
+      - uses: actions/checkout@v4
+        with:
+          repository: jlverhagen/composrcms-v10-extended
+          ref: ${{ steps.source.outputs.sha }}
+          fetch-depth: 0
+          path: core
+          persist-credentials: false
+      - name: Build verified reviewed publication
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          tag="addons-$(date -u +%Y.%m).1-alpha.$RUN_NUMBER"
+          echo "ADDON_TAG=$tag" >> "$GITHUB_ENV"
+          python3 - <<'PYTHON'
+          import os, subprocess
+          from pathlib import Path
+          stamp = int(subprocess.check_output(['git', '-C', 'core', 'show', '-s', '--format=%ct', 'HEAD'], text=True))
+          for name in subprocess.check_output(['git', '-C', 'core', 'ls-files', '-z']).split(b'\0'):
+              if name:
+                  path = Path('core') / os.fsdecode(name)
+                  if path.is_file() and not path.is_symlink():
+                      os.utime(path, (stamp, stamp))
+          PYTHON
+          docker build --pull --build-arg PHP_MINOR=8.2 --tag addon-publisher --file hub/tests/php-components.Dockerfile hub/tests
+          docker run --rm --network none --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint addon-publisher \
+            python3 hub/publisher/build_reviewed_addons.py --core core --output packages --tag "$tag" --source-id extended-hub
+          (cd packages && sha256sum -- *.tar *.json > SHA256SUMS)
+      - name: Publish immutable reviewed addon prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "$ADDON_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite immutable assets.'
+            exit 1
+          fi
+          gh release create "$ADDON_TAG" packages/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --prerelease --title "Reviewed addons $ADDON_TAG" \
+            --notes 'Reviewed addon packages passed the PHP 8.2-8.5 fixture and package matrix. This does not establish live CMS/FPM/browser/provider acceptance. catalogue.json is an unsigned candidate; the trusted pilot publisher verifies package identities and existing key pins before signing and approving it. Existing release assets are unchanged.'
