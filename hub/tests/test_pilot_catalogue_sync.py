@@ -1,4 +1,7 @@
 """Publication identity gates; no network, credentials, signing or approval writes."""
+import os
+import stat
+import tempfile
 import copy
 import json
 from pathlib import Path
@@ -6,7 +9,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'publisher'))
-from sync_pilot_catalogues import BASE, assets_for, validate_candidate
+from sync_pilot_catalogues import BASE, assets_for, validate_candidate, public_directory
 
 
 class PilotSyncTests(unittest.TestCase):
@@ -23,6 +26,22 @@ class PilotSyncTests(unittest.TestCase):
 
     def check(self):
         return validate_candidate(self.selection, self.info, self.catalogue, self.tag)
+
+    def test_public_directory_under_restricted_service_mask(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / 'public'
+            previous = os.umask(0o077)
+            try:
+                public_directory(directory)
+                self.assertEqual(stat.S_IMODE(directory.stat().st_mode), 0o755)
+                directory.chmod(0o700)
+                public_directory(directory)
+                self.assertEqual(stat.S_IMODE(directory.stat().st_mode), 0o755)
+                linked = Path(tmp) / 'linked'
+                linked.symlink_to(directory, target_is_directory=True)
+                with self.assertRaises(ValueError): public_directory(linked)
+            finally:
+                os.umask(previous)
 
     def test_current_exact_selection(self):
         self.assertEqual(self.check(), {'better_mail'})

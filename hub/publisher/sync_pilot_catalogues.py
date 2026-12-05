@@ -28,6 +28,14 @@ PILOTS = {'extended-github-pilot', 'extended-mirror-pilot'}
 TAG = re.compile(r'addons-[1-9][0-9]{3}\.(?:0[1-9]|1[0-2])\.[1-9][0-9]*-alpha\.[1-9][0-9]*')
 
 
+def public_directory(path):
+    if path.is_symlink() or path.resolve() != path:
+        raise ValueError('public directory must not contain symlinks')
+    path.mkdir(mode=0o755, exist_ok=True)
+    # The operator service deliberately has UMask=0077; public assets need explicit traversal.
+    path.chmod(0o755)
+
+
 def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
@@ -133,7 +141,7 @@ def reconcile(settings):
     if set(settings['sources']) != PILOTS or not PILOTS <= configured.keys():
         raise ValueError('only the two existing enabled pilot identities may be reconciled')
     published = Path(settings['publish_directory']) / release['tag_name']
-    published.mkdir(mode=0o755, exist_ok=True)
+    public_directory(published)
     mirror_base = settings['publish_base'].rstrip('/') + '/' + release['tag_name']
     for entry in catalogue['addons']:
         name = entry['id'] + '-10.x.tar'; target = published / name
@@ -169,7 +177,7 @@ def reconcile(settings):
                 download({**assets[entry['id'] + '-10.x.tar'], 'browser_download_url': entry['download_url']}, remote)
                 remote.unlink()  # isolated temporary download only
             public = published / (source_id + '-' + digest(signed / 'catalogue.json'))
-            public.mkdir(mode=0o755, exist_ok=True)
+            public_directory(public)
             for name in ('catalogue.json', 'catalogue.sig.json'):
                 target = public / name
                 if target.exists() and target.read_bytes() != (signed / name).read_bytes():
