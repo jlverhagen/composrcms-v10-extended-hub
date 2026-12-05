@@ -503,7 +503,7 @@ jobs:
                       os.utime(path, (stamp, stamp))
           PYTHON
           docker build --pull --build-arg PHP_MINOR=8.2 --tag addon-publisher --file hub/tests/php-components.Dockerfile hub/tests
-          docker run --rm --network none --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint addon-publisher \
+          docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint addon-publisher \
             python3 hub/publisher/build_reviewed_addons.py --core core --output packages --tag "$tag" --source-id extended-hub
           (cd packages && sha256sum -- *.tar *.json > SHA256SUMS)
       - name: Publish immutable reviewed addon prerelease
