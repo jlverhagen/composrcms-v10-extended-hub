@@ -190,6 +190,58 @@ def reconcile(settings):
             subprocess.run([settings['php'], '-r', APPROVE, str(state), str(signed), source_id,
                             settings['browser_config']], cwd=settings['site'], check=True)
             print(f'{source_id}: approved {len(reviewed)} reviewed addons from {release["tag_name"]}', flush=True)
+        publish_canonical_snapshot(settings, catalogue, info, folder, assets, stage)
+
+
+def publish_canonical_snapshot(settings, catalogue, info, folder, assets, stage):
+    """Expose one atomically replaced public envelope; GitHub verifies it independently."""
+    import base64
+    from update_canonical_catalogue import verify_pair, accept_snapshot
+    config = settings.get('canonical_snapshot')
+    if config is None:
+        return
+    target = Path(config['path'])
+    if target.resolve() != target or target.is_symlink() or not target.parent.is_dir():
+        raise ValueError('canonical snapshot path must be unlinked with an existing parent')
+    manifests = Path(__file__).resolve().parents[1] / 'manifests'
+    pin = json.loads((manifests / 'catalogue-public-key.json').read_bytes())
+    if target.exists():
+        prior_snapshot = json.loads(target.read_bytes())
+        previous = base64.b64decode(prior_snapshot['manifest_base64'], validate=True)
+        previous_signature = prior_snapshot['signature']
+    else:
+        previous = (manifests / 'addons.json').read_bytes()
+        previous_signature = json.loads((manifests / 'addons.sig.json').read_bytes())
+    old = verify_pair(previous, previous_signature, pin, json.loads(previous)['issued_at'])
+    if target.exists() and old['addons'] == catalogue['addons'] and old['expires_at'] - time.time() > 3 * 86400:
+        if get_url(config['url'], 4 * 1024 * 1024) != target.read_bytes():
+            raise ValueError('public canonical envelope differs')
+        print('extended-hub: current canonical snapshot unchanged', flush=True)
+        return
+    for entry in catalogue['addons']:
+        remote = stage / 'canonical-remote.tar'
+        download(assets[entry['id'] + '-10.x.tar'], remote)
+        remote.unlink()
+    source = settings['sources']['extended-github-pilot']
+    seed = stage / 'canonical-seed.json'
+    seed.write_text(json.dumps({**catalogue, 'issued_at': int(time.time()) - 1,
+                              'expires_at': int(time.time()) + 7 * 86400 - 1}))
+    signed = stage / 'canonical-signed'
+    renew(seed, digest(seed), folder, Path(source['private_key']), source['key_id'], signed, 7)
+    snapshot = {'schema_version': 1,
+                'manifest_base64': base64.b64encode((signed / 'catalogue.json').read_bytes()).decode('ascii'),
+                'signature': json.loads((signed / 'catalogue.sig.json').read_bytes())}
+    selection = json.loads(get_url(SELECTION, 262144))
+    accept_snapshot(snapshot, selection, info, pin, previous, previous_signature)
+    encoded = (json.dumps(snapshot, sort_keys=True) + '\n').encode()
+    fd, name = tempfile.mkstemp(prefix='.canonical-', dir=target.parent)
+    with os.fdopen(fd, 'wb') as stream:
+        stream.write(encoded); stream.flush(); os.fsync(stream.fileno()); os.fchmod(stream.fileno(), 0o644)
+    os.replace(name, target)
+    subprocess.run(['/usr/sbin/restorecon', str(target)], check=True)
+    if get_url(config['url'], 4 * 1024 * 1024) != encoded:
+        raise ValueError('published canonical envelope bytes differ')
+    print(f'extended-hub: published signed canonical snapshot with {len(catalogue["addons"])} addons', flush=True)
 
 
 def main():

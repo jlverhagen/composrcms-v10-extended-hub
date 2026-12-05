@@ -1,0 +1,80 @@
+name: Renew signed canonical addon catalogue
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/canonical-catalogue.yml'
+      - 'hub/publisher/update_canonical_catalogue.py'
+  pull_request:
+    paths:
+      - '.github/workflows/canonical-catalogue.yml'
+      - 'hub/publisher/update_canonical_catalogue.py'
+      - 'hub/publisher/sync_pilot_catalogues.py'
+      - 'hub/tests/test_canonical_catalogue.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: canonical-catalogue-publication
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install verifier dependencies
+        run: python3 -m pip install 'cryptography>=42' 'jsonschema>=4,<5'
+      - name: Verify signature, source, expiry, membership and rollback gates
+        run: |
+          python3 -m unittest discover -s hub/tests -p test_canonical_catalogue.py
+          python3 -m unittest discover -s hub/tests -p test_pilot_catalogue_sync.py
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install verifier dependencies
+        run: python3 -m pip install 'cryptography>=42' 'jsonschema>=4,<5'
+      - name: Verify public signed snapshot against existing key and current reviewed selection
+        run: |
+          python3 hub/publisher/update_canonical_catalogue.py \
+            --snapshot-url https://composr.duckdns.org/extended-mirror/addons/reviewed/canonical-snapshot.json
+      - name: Publish only verified canonical metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- hub/manifests/addons.json hub/manifests/addons.sig.json; then
+            echo 'Canonical catalogue is current.'
+            exit 0
+          fi
+          git add -- hub/manifests/addons.json hub/manifests/addons.sig.json
+          git -c user.name='Composr Catalogue Publisher' -c user.email='composr-catalogue@users.noreply.github.com' \
+            commit -m 'Renew verified signed canonical addon catalogue'
+          gh auth setup-git
+          git fetch origin main audit/installer-package-verification
+          base=$(git rev-parse HEAD^)
+          main=$(git rev-parse origin/main)
+          test "$main" = "$base"
+          audit=$(git ls-remote origin refs/heads/audit/installer-package-verification | cut -f1)
+          if test "$audit" = "$base"; then
+            git push --atomic origin HEAD:refs/heads/main HEAD:refs/heads/audit/installer-package-verification
+          else
+            git push origin HEAD:refs/heads/main
+          fi
