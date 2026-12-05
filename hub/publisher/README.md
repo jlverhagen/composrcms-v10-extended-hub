@@ -65,18 +65,24 @@ python3 hub/publisher/build_reviewed_addons.py --core /path/to/core \
 python3 hub/tests/test_reviewed_addons.py
 ```
 
+## Current maintained catalogue
+
+The canonical `extended-hub` catalogue and both test-site pilots contain102 reviewed addons /4,749 source-matching payloads from [addons-2026.12.1-alpha.90](https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/tag/addons-2026.12.1-alpha.90). The canonical pair uses the existing publisher key and renews automatically through the VPS signed snapshot and independently verified GitHub workflow. See [renewal and verification](canonical-catalogue-renewal.md). All13 owner exclusions remain absent; installed addon/provider acceptance is separate.
+
+The following alpha.26 and selection-queue notes are historical checkpoints, superseded by the102-entry publication. Immutable alpha.26 release assets remain unchanged.
+
 ## Published alpha.26 catalogue
 
 The 25 reviewed TARs are available in [addons-2026.11.1-alpha.26](https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/tag/addons-2026.11.1-alpha.26). The exact release catalogue bytes are now signed offline:
 
-- [Canonical catalogue](https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.json)
-- [Detached signature](https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.sig.json)
+- [Historical25-entry catalogue](https://github.com/jlverhagen/composrcms-v10-extended-hub/blob/c1831d5e6f5c8bbd7a3815c6707855294bd0abaa/hub/manifests/addons.json)
+- [Historical detached signature](https://github.com/jlverhagen/composrcms-v10-extended-hub/blob/c1831d5e6f5c8bbd7a3815c6707855294bd0abaa/hub/manifests/addons.sig.json)
 - [Public key metadata](../manifests/catalogue-public-key.json)
 - [Download and PHP verification evidence](../manifests/alpha26-publication-verification.json)
 
 The existing publisher key was reused without publishing private material. A public key served beside its signature does not establish trust; review the key through an independent trusted channel before approving a new source. This publication does not change the live site's sources, trust store or approval/high-water state. The registry remains a prototype.
 
-This signed catalogue expires at 2026-12-06T03:20:12.000Z. The canonical repository copy is not yet connected to the pilot renewal timer. Renew and resign canonical metadata before expiry; preserve immutable release assets. Provider, security and tooling limitations remain in reviewed-addons.json. PHP compatibility coverage does not establish full provider interoperability or a full security audit.
+This historical signed catalogue had expiry2026-12-06T03:20:12Z; it was superseded before expiry by the renewed102-entry canonical feed. The historical release assets remain immutable. Provider, security and tooling limitations remain in reviewed-addons.json. PHP compatibility coverage does not establish full provider interoperability or a full security audit.
 
 
 Activity Feed was added to the next-build selection after PHP 8.2–8.5 testing
