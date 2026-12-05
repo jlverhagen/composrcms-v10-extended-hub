@@ -56,6 +56,7 @@ on:
       - 'hub/tests/run_weather_diagnostic.py'
       - 'hub/tests/run_wordpress_children_audit.py'
       - 'hub/tests/run_workflows_diagnostic.py'
+      - 'hub/tests/run_world_regions_audit.py'
       - 'hub/tests/user-mappr-component.js'
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
@@ -422,6 +423,13 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_workflows_diagnostic.py --core core --output results/${{ matrix.php }}/workflows-diagnostic
+      - name: Run World Regions native symbols, captured CPFs and package checks
+        if: ${{ !inputs.publication_policy_only }}
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_world_regions_audit.py --core core --output results/${{ matrix.php }}/world-regions
       - uses: actions/upload-artifact@v4
         if: always()
         with:
