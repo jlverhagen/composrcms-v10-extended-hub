@@ -67,9 +67,9 @@ python3 hub/tests/test_reviewed_addons.py
 
 ## Current maintained catalogue
 
-The canonical `extended-hub` catalogue and both test-site pilots contain102 reviewed addons /4,749 source-matching payloads from [addons-2026.12.1-alpha.90](https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/tag/addons-2026.12.1-alpha.90). The canonical pair uses the existing publisher key and renews automatically through the VPS signed snapshot and independently verified GitHub workflow. See [renewal and verification](canonical-catalogue-renewal.md). All13 owner exclusions remain absent; installed addon/provider acceptance is separate.
+The canonical `extended-hub` catalogue and both test-site pilots contain103 reviewed addons /4,769 source-matching payloads from [addons-2026.12.1-alpha.98](https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/tag/addons-2026.12.1-alpha.98). The canonical pair uses the existing publisher key and renews automatically through the VPS signed snapshot and independently verified GitHub workflow. See [renewal and verification](canonical-catalogue-renewal.md). All13 owner exclusions remain absent; installed addon/provider acceptance is separate.
 
-The following alpha.26 and selection-queue notes are historical checkpoints, superseded by the102-entry publication. Immutable alpha.26 release assets remain unchanged.
+The following alpha.26 and selection-queue notes are historical checkpoints, superseded by the103-entry publication. Immutable alpha.26 release assets remain unchanged.
 
 ## Published alpha.26 catalogue
 
