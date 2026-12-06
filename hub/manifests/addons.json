@@ -6,14 +6,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/activity_feed-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/activity_feed-10.x.tar",
       "id": "activity_feed",
       "license": "Licensed on the same terms as Composr",
       "name": "Activity Feed",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "97a94dfc0ba4f528ed97d660f141953b30868ab06d6ea7b8bc9dd928c73c4898",
+      "sha256": "f8aeae8488ce85a2d9c3b85ac273237848ce0453931c2d4ab1953f236b6a62d7",
       "version": "10"
     },
     {
@@ -22,14 +22,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/ad_success-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/ad_success-10.x.tar",
       "id": "ad_success",
       "license": "Licensed on the same terms as Composr",
       "name": "Ad Success",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "7f7cfe8465bc1252e8dc3a1f18f49516958b03813d3ef224c3eee3e3eac0df78",
+      "sha256": "5ba1e74e9140a5c465455617eedf12cff67cc8ec6b55a1977f4c6d84269ebe51",
       "version": "10"
     },
     {
@@ -42,14 +42,14 @@
         "downloads",
         "galleries"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/addon_publish-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/addon_publish-10.x.tar",
       "id": "addon_publish",
       "license": "Licensed on the same terms as Composr",
       "name": "Addon Publishing Tools",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ff5990ac5f785d2057c9478a679649190754caef4759cfa6a2470ca10f5bf648",
+      "sha256": "bb9b594009f7e63a680d3c933eaadf13449eac315b366e318eacff2571bced3c",
       "version": "10"
     },
     {
@@ -58,14 +58,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/alternate_emoticons-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/alternate_emoticons-10.x.tar",
       "id": "alternate_emoticons",
       "license": "Licensed on the same terms as Composr",
       "name": "Alternate Emoticons",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "842df0c75cc7c46b9aef4d632b5d9aa60c5c06ae760c38448d22491825953d06",
+      "sha256": "a83fbc2b7584a96c3266c687350a7b6ce9771f0f2912c4720b1fe91016edeb1b",
       "version": "10"
     },
     {
@@ -74,14 +74,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/amazon_affiliate_sales-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/amazon_affiliate_sales-10.x.tar",
       "id": "amazon_affiliate_sales",
       "license": "Licensed on the same terms as Composr",
       "name": "Amazon Affiliate Sales",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "164754f725bc307a1f201d5365cb64151e3d480998efa05654fb4c1982da7c6e",
+      "sha256": "d933f19fd1af589b6d8e9100d9f34a63ae27167f5faab99cdfdb92823b6392ae",
       "version": "10"
     },
     {
@@ -93,14 +93,14 @@
       "dependencies": [
         "stats_block"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/analysr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/analysr-10.x.tar",
       "id": "analysr",
       "license": "Licensed on the same terms as Composr",
       "name": "Analysr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "2cf447c2d50c39b5f9c74f96583bd11d7d9029d2878193a40e05030440a98278",
+      "sha256": "949249b20adaaf43bbed808bb78b8d08eb3fbdcc4246d7d3e023b68d4107010a",
       "version": "10"
     },
     {
@@ -112,14 +112,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/antispam_question-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/antispam_question-10.x.tar",
       "id": "antispam_question",
       "license": "Licensed on the same terms as Composr",
       "name": "Antispam Question",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "6cdeddb1923cab51b10eadace556461aab4b3abbf4f81f2a2a68d72ffc38b173",
+      "sha256": "880d7d4292d46dd1b32ecd4bb12c607899ca2353a4d820eb5042d33eccfecb0a",
       "version": "10"
     },
     {
@@ -133,14 +133,14 @@
         "pointstore",
         "points"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/bankr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/bankr-10.x.tar",
       "id": "bankr",
       "license": "Licensed on the same terms as Composr",
       "name": "Bankr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "e999a174692707a6656fd18c1fb219a2a450425ed76aaddcd7bdcb6266cdc4bd",
+      "sha256": "d0cb626573c8c73ea2ccd481d730b0635738df239e04a42fd8621a2685060919",
       "version": "10"
     },
     {
@@ -153,14 +153,14 @@
         "banners",
         "points"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/banner_click_points-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/banner_click_points-10.x.tar",
       "id": "banner_click_points",
       "license": "Licensed on the same terms as Composr",
       "name": "Banner Click Points",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ca88e5db4d9471a6138060d6d91c46bc4413303b797be1ff7f19646af5ad0efb",
+      "sha256": "48ea9702ca8245e8f714f6bdd1b2d94bfefb0b3f4fc5c9ca8f863aeb48fbdf43",
       "version": "10"
     },
     {
@@ -174,14 +174,14 @@
         "Conversr",
         "points"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/bantr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/bantr-10.x.tar",
       "id": "bantr",
       "license": "Licensed on the same terms as Composr",
       "name": "Bantr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "546e3c21126b73a58217b9b8aabc2c7d712eb0fe1e95ed7baab415476d415149",
+      "sha256": "be1d03e5d14b405e71bea99fde6d3f3f95b6a82127e3d7b73c47f52a60bd7e63",
       "version": "10"
     },
     {
@@ -190,14 +190,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/better_mail-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/better_mail-10.x.tar",
       "id": "better_mail",
       "license": "Licensed on the same terms as Composr",
       "name": "Better Mail",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "14ef04b478d6272b40c4169f0a2b1ba6b09439012e3f4df41c6437874cf2edbe",
+      "sha256": "813945a21fb3d9a9ec636d6d05dce2542a08dba733164a887a32c2de487547d1",
       "version": "10"
     },
     {
@@ -210,14 +210,14 @@
         "calendar",
         "ecommerce"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/booking-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/booking-10.x.tar",
       "id": "booking",
       "license": "Licensed on the same terms as Composr",
       "name": "Booking (incomplete demo)",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "0d5b9ff34ce07cab56a4bb563a9b0e3e6663e429faf3148fbc5c21a0f189bcd3",
+      "sha256": "792a8ae56108970bc91470ef420ba42e14199684b1bd60a0128f9c93b9eddd3a",
       "version": "10"
     },
     {
@@ -226,14 +226,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/browser_bookmarks-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/browser_bookmarks-10.x.tar",
       "id": "browser_bookmarks",
       "license": "Licensed on the same terms as Composr",
       "name": "Browser Bookmarks",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "e23c535649748de315991b01eefcc650b9968bc2cc26cc9077eeff12f6795ed2",
+      "sha256": "22eb2a7cdbd7e84d1781f5481ee029cb26161eb6dc60702b8cbf74455463efee",
       "version": "10"
     },
     {
@@ -242,14 +242,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/browser_detect-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/browser_detect-10.x.tar",
       "id": "browser_detect",
       "license": "GPL",
       "name": "Browser Detect",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "4f61088ae93bd1f53342b1e8adeb5695ad041da23ef796f61460dc18451f482a",
+      "sha256": "51c316c6d5dcaed473aca04c16721ebbcaf15c3ed6dabc5d99f5b4b57c61f0ab",
       "version": "10"
     },
     {
@@ -263,14 +263,14 @@
         "pointstore",
         "chat"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/buildr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/buildr-10.x.tar",
       "id": "buildr",
       "license": "Licensed on the same terms as Composr",
       "name": "Buildr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "da4b1fcfccf49198374eabd04997fd823e4c4cb25eb3ad4c5c9befadb0c22590",
+      "sha256": "02b48b04425575273831e75bb19edc3051fd95d4bd4bce02c14c324dd206bd86",
       "version": "10"
     },
     {
@@ -279,14 +279,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/calculatr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/calculatr-10.x.tar",
       "id": "calculatr",
       "license": "Licensed on the same terms as Composr",
       "name": "Calculatr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "9d5587954a33d4dc32ea2967adf5295f6c63d203185ee9610d7787c21ad7fef0",
+      "sha256": "82fe628be82c9e75ad0baf674739727e59b3a431cfa0c8433923c762ac8b9468",
       "version": "10"
     },
     {
@@ -298,14 +298,14 @@
       "dependencies": [
         "calendar"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/calendar_from_6am-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/calendar_from_6am-10.x.tar",
       "id": "calendar_from_6am",
       "license": "Common Public Attribution License",
       "name": "Calendar from 6am",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "1910be6aff33605f355b3d47f5a39898de8cd6d1daab581dc006e0588ea17421",
+      "sha256": "bb679121f91bea11b665b4a750540c11349a50d2cb835da0ceb0ad0ca8f054b0",
       "version": "10"
     },
     {
@@ -317,14 +317,14 @@
       "dependencies": [
         "quizzes"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/challengr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/challengr-10.x.tar",
       "id": "challengr",
       "license": "Licensed on the same terms as Composr",
       "name": "Challengr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "b3d2cfac11153c0e75afa13625e884cd50ac22aa71c994bed5140e743b1b2b7f",
+      "sha256": "6c88724b3ea3e445f6061312f96bfe9e74d98a04a570a75cf3c6d28eeb8809e4",
       "version": "10"
     },
     {
@@ -337,14 +337,14 @@
         "Conversr",
         "banners"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/charity_banners-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/charity_banners-10.x.tar",
       "id": "charity_banners",
       "license": "Licensed on the same terms as Composr",
       "name": "Charity Banners",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "623fb6a77488bafd3d0c3ddd027dc812fb13b8a5bb6f4b55391e7fa694de5505",
+      "sha256": "6914850de72c1f0f89005242f346e2e1f2d5aebe7ad28b23d5978adfe454e46b",
       "version": "10"
     },
     {
@@ -358,14 +358,14 @@
         "catalogues",
         "ecommerce"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/classified_ads-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/classified_ads-10.x.tar",
       "id": "classified_ads",
       "license": "Licensed on the same terms as Composr",
       "name": "Classified Ads (incomplete demo)",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "c9a5d372fbe360c481d38b07c634869f97bf140a88cd09a56361ce7fb0994e97",
+      "sha256": "837ad0236da82df746d5cfb6a07a26153e0a6151a9c07fe73a0695eceb6c7e55",
       "version": "10"
     },
     {
@@ -377,14 +377,14 @@
       "dependencies": [
         "PHP5.3"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/cloudinary-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/cloudinary-10.x.tar",
       "id": "cloudinary",
       "license": "Licensed on the same terms as Composr",
       "name": "Cloudinary",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ca1756b43b2343690409b91db3ea09b0d6716768b436318d296056353b9d381d",
+      "sha256": "d3e4bddb4025ff7497de23b35e71ddaa0793505bd54ccba4933273c0845115b8",
       "version": "10"
     },
     {
@@ -393,14 +393,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/columns-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/columns-10.x.tar",
       "id": "columns",
       "license": "Creative Commons Attribution 3.0",
       "name": "Columns",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ec8f41913e142f20f22d578736cadd18850552d305915af1cbbbf158d1ce28f2",
+      "sha256": "8ad9dadd6253001854e85cf186ef18666a4211175160b9cfefd5a462744b7a04",
       "version": "10"
     },
     {
@@ -412,14 +412,14 @@
       "dependencies": [
         "JavaScript enabled"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/comcode_flip_tag-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/comcode_flip_tag-10.x.tar",
       "id": "comcode_flip_tag",
       "license": "Based on open code posted without a license",
       "name": "Comcode Flip Tag",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "5ad060ea4f18c46f931066cc487327552e856a8ef71cde1799f797f9d4da85c3",
+      "sha256": "5b200655c82f4e083b71abbff4df5c559ad8a02e27406cd93ad7551574e7c2c7",
       "version": "10"
     },
     {
@@ -428,14 +428,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/comcode_html_whitelist-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/comcode_html_whitelist-10.x.tar",
       "id": "comcode_html_whitelist",
       "license": "Licensed on the same terms as Composr",
       "name": "Comcode HTML Whitelist",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "3071c6b0476b4c29d6159d50a3541ef0f99b428c369af805b919921654ecae8a",
+      "sha256": "d5d1ab627b9341738f4e9fee8fe49df233ec3abf7490d1ebc7ee6e5731680810",
       "version": "10"
     },
     {
@@ -447,14 +447,30 @@
       "dependencies": [
         "pointstore"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/community_billboard-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/community_billboard-10.x.tar",
       "id": "community_billboard",
       "license": "Licensed on the same terms as Composr",
       "name": "Community Billboard",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "15206948bb31890938fc46dfd5b6bece0a11605c53227d33625284db8898e41f",
+      "sha256": "ad2bc87f75d15c623a0ad2cfc3511fe1ae207ea27e788411c7e6125c81f66c8f",
+      "version": "10"
+    },
+    {
+      "author": "ocProducts",
+      "cms_compatibility": {
+        "major": 10,
+        "minimum": "10.0.52"
+      },
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/composer-10.x.tar",
+      "id": "composer",
+      "license": "Licensed on the same terms as Composr",
+      "name": "Composer",
+      "php_compatibility": {
+        "minimum": "8.2"
+      },
+      "sha256": "7311d7391f8789be05f74a5c68ca37645518a756b68d38d750505423e9ce6a4a",
       "version": "10"
     },
     {
@@ -469,14 +485,14 @@
         "news",
         "mysql"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/composr_homesite-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/composr_homesite-10.x.tar",
       "id": "composr_homesite",
       "license": "Licensed on the same terms as Composr",
       "name": "Composr homesite tools",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "3419a8f9854e7a565580ab12e82635128df480f2944b4a388b6d91208a231675",
+      "sha256": "4782dbaf55342d836eae43027978faaa9716593d475527e2136a306dee0f6c33",
       "version": "10"
     },
     {
@@ -485,14 +501,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/composr_tutorials-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/composr_tutorials-10.x.tar",
       "id": "composr_tutorials",
       "license": "Licensed on the same terms as Composr",
       "name": "Composr Tutorials (offline documentation)",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "7c5fab67e06deb68270f3ec8e708be376cd8991b17fea724387ab6c9b39346c4",
+      "sha256": "f6116fda954cc68308134e66d8662b82ad92f26bd380862954574a1b3be3ecbc",
       "version": "10"
     },
     {
@@ -501,14 +517,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/content_oop_api-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/content_oop_api-10.x.tar",
       "id": "content_oop_api",
       "license": "Licensed on the same terms as Composr",
       "name": "Content OOP API",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "181a49813b42ed3de9458f685d0d4b26aac71ca07617375166bc9def166366ef",
+      "sha256": "7655a43034fd6d8b81e375e66a7fd2ab2deb013e158c977f47c81857fe6f8c1c",
       "version": "10"
     },
     {
@@ -517,14 +533,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/content_read_tracking-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/content_read_tracking-10.x.tar",
       "id": "content_read_tracking",
       "license": "Licensed on the same terms as Composr",
       "name": "Content Read Tracking",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "c70b1f70d51f2d36487860e64af8c71e69ca09dd3dcc1c22212bff4bd412a1e7",
+      "sha256": "e8708be21108c384a69d063426339a101e99a4788a4b50efc272687e2a137aa1",
       "version": "10"
     },
     {
@@ -536,14 +552,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/crosswordr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/crosswordr-10.x.tar",
       "id": "crosswordr",
       "license": "GPL",
       "name": "Crosswordr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "1cc4ae686309afafa2e93d0a44a07ac69d374a6dd789750d3102f4bd43add964",
+      "sha256": "00354d6bc5ad30739be3630359ff0fcee1e94522e35ad9b0e1930c5bf4aba08b",
       "version": "10"
     },
     {
@@ -552,14 +568,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/custom_ratings-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/custom_ratings-10.x.tar",
       "id": "custom_ratings",
       "license": "Licensed on the same terms as Composr",
       "name": "Custom Ratings (configuration example)",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "b518f81331622b0e6422ae1f7812fdfcc7aa8e20af598cca4e0e17cebd35fb86",
+      "sha256": "478c8d9997d56f9c24af91f9fdd7400491823f6542c29eeaa3e464a63eee2282",
       "version": "10"
     },
     {
@@ -571,14 +587,14 @@
       "dependencies": [
         "catalogues"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/data_mappr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/data_mappr-10.x.tar",
       "id": "data_mappr",
       "license": "Licensed on the same terms as Composr",
       "name": "Data Mappr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "d01f9bd8f9eb76f857bcbda585bb2ff307b0d1255979818e517be186a4a2e9d9",
+      "sha256": "0b26fcf643df4c2a61e69f13c7d3d5f4debec5268a78f8d48b58fb58cc8a2592",
       "version": "10"
     },
     {
@@ -587,14 +603,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/directory_protect-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/directory_protect-10.x.tar",
       "id": "directory_protect",
       "license": "Licensed on the same terms as Composr",
       "name": "Directory Protect",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "fbb7b220141710c449abd4c6d01c039d98927a984045d77b3f25e829e0ed9c33",
+      "sha256": "69991980bcdb85026bc14e548ed6b197450dc0d1c393e5ae23dafc934e121166",
       "version": "10"
     },
     {
@@ -608,14 +624,14 @@
         "Conversr",
         "points"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/disastr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/disastr-10.x.tar",
       "id": "disastr",
       "license": "Licensed on the same terms as Composr",
       "name": "Disastr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "72fbd22e8ae61d3db81c0e151b2fdbfd539fb725bd8c7aa4733c65af4b0984b6",
+      "sha256": "18bcdbfa6595671fc8f7cb60463c5ca4c85105bec65f45c4ff6da4d41ef2f65b",
       "version": "10"
     },
     {
@@ -624,14 +640,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/downloads_carousel-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/downloads_carousel-10.x.tar",
       "id": "downloads_carousel",
       "license": "Licensed on the same terms as Composr",
       "name": "Downloads Carousel",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ca2f3c3d07ef01ad25f4c06edf142ee7abdf589fed8f6a8ade2ea95482459ea4",
+      "sha256": "f560e28e7dec21ce38be8c534bf27b2714dd7c6d4e96478e1c676e6cff0914d0",
       "version": "10"
     },
     {
@@ -643,14 +659,14 @@
       "dependencies": [
         "downloads"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/downloads_followup_email-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/downloads_followup_email-10.x.tar",
       "id": "downloads_followup_email",
       "license": "No License/No copyright asserted",
       "name": "Downloads Follow-up Email",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "0177d8cda3d5d2a31238eba347c29b87765c0deee25ef7a0fde610286b6f4d18",
+      "sha256": "fa95e00b0a16bc70bfca466e1289c916df0cad027e8a42af4d0efdbb86eabbd6",
       "version": "10"
     },
     {
@@ -662,14 +678,14 @@
       "dependencies": [
         "recommend"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/ebay_store-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/ebay_store-10.x.tar",
       "id": "ebay_store",
       "license": "Licensed on the same terms as Composr",
       "name": "eBay Store",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "eda30f1216da42abfb9624cc227c91a70689015feb5a547b9e095a3a897a09d7",
+      "sha256": "5bc9bf8a45e5cda641507d9d6898bef863005536b7d6956c5039f0df2d939f9f",
       "version": "10"
     },
     {
@@ -678,14 +694,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/extended_media_rendering-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/extended_media_rendering-10.x.tar",
       "id": "extended_media_rendering",
       "license": "Licensed on the same terms as Composr",
       "name": "Extended Media Rendering",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "104b18c6abe78bf7a75a6452dbc3db50b2c2a7176ad861df10e9f7e94310aeac",
+      "sha256": "78b06495e036864ab5d28d1ad5b59201112eaa727c6e84116273e96e6cb736f9",
       "version": "10"
     },
     {
@@ -697,14 +713,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/external_db_login-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/external_db_login-10.x.tar",
       "id": "external_db_login",
       "license": "Licensed on the same terms as Composr",
       "name": "External Database Login",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "3ff80fa82b6ec152918a7ce8a8f928e22b2fac70744f9b51c3819c8b7367ad24",
+      "sha256": "210256e64ffd004752118616fbb6707326eed7ecf20548b3e2f015b77a2704b0",
       "version": "10"
     },
     {
@@ -717,14 +733,14 @@
         "PHP sessions",
         "PHP CuRL extension"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/facebook_support-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/facebook_support-10.x.tar",
       "id": "facebook_support",
       "license": "Licensed on the same terms as Composr",
       "name": "Facebook Support",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "d6b18fea7facd4af7cff62525afd24f28fec4007c3193fe15f87e9fe813b347a",
+      "sha256": "543b4ce851ffe7237a3873f7fc2f4b936ed8ff189b37e7e1c53cd0f3d06e750a",
       "version": "10"
     },
     {
@@ -736,14 +752,14 @@
       "dependencies": [
         "news"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/free_article_import-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/free_article_import-10.x.tar",
       "id": "free_article_import",
       "license": "Licensed on the same terms as Composr",
       "name": "Free Article Import",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "56a6126af8709aa1d4f1ef0625881741b8a815dbe279548ecf41493f9b1ef131",
+      "sha256": "c4a29a8633fa0611526788070cdb4d0ab319c101a77ca45086f751c411409988",
       "version": "10"
     },
     {
@@ -758,14 +774,14 @@
         "PHP cURL extension",
         "galleries"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/gallery_syndication-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/gallery_syndication-10.x.tar",
       "id": "gallery_syndication",
       "license": "Common Public Attribution License",
       "name": "Gallery Syndication",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "7068afb4a2123250147e92bb7a456f49ead1753ce9b7144ea4af4b0940ffbb00",
+      "sha256": "d7154107fae41ef7f7f7605b7158d2207c6d212d57e218550655369d202d55ad",
       "version": "10"
     },
     {
@@ -774,14 +790,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/geshi-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/geshi-10.x.tar",
       "id": "geshi",
       "license": "GPL",
       "name": "GeSHi",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "eaf85ffb1f79ba02f8c7ff885f1faed0e61258a301e5484e042bb217760597b0",
+      "sha256": "4f9acfa23f35b552d729db3fb6baa4d7b6fbcf2c1d15f393903e1fbc15ce5071",
       "version": "10"
     },
     {
@@ -793,14 +809,14 @@
       "dependencies": [
         "galleries"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/getid3-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/getid3-10.x.tar",
       "id": "getid3",
       "license": "GPL",
       "name": "getID3",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "193b1df3da1d4643934ec378c57efcf3a6783d495314a6043acbd082920ee207",
+      "sha256": "7837ac1a5839d64eabc24177bd4712a504b85006cadefea0a22518e289f9f0cf",
       "version": "10"
     },
     {
@@ -813,14 +829,14 @@
         "Conversr",
         "pointstore"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/giftr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/giftr-10.x.tar",
       "id": "giftr",
       "license": "Licensed on the same terms as Composr",
       "name": "Giftr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "989269662fc0554bb02104d5c7491569b4d7c3f8301a1fa7bbfda153b33a3243",
+      "sha256": "57159881a2e94f0b4555c90a41e4502baaf8602b0aedbc36f63c74f16eef776d",
       "version": "10"
     },
     {
@@ -829,14 +845,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/google_search-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/google_search-10.x.tar",
       "id": "google_search",
       "license": "Licensed on the same terms as Composr",
       "name": "Google Search",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "3798e7fe93a932bdbf46f1a171b935004715527cd3958b4cef9f74951c590024",
+      "sha256": "569d3502a9084170bd29a4ad120cca3d37d7b2f88624ea71f2e544938a001f57",
       "version": "10"
     },
     {
@@ -848,14 +864,14 @@
       "dependencies": [
         "points"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/group_points-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/group_points-10.x.tar",
       "id": "group_points",
       "license": "Licensed on the same terms as Composr",
       "name": "Group Points",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "009c1a4e340ecfa00f946db2d0a088848b5e36cc0865b7752ade13283700e664",
+      "sha256": "f0d6b9790dc06da00377402f876e70f9ca566d42222b08738cfc6fa964d4737f",
       "version": "10"
     },
     {
@@ -864,14 +880,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/health_check-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/health_check-10.x.tar",
       "id": "health_check",
       "license": "Licensed on the same terms as Composr",
       "name": "Health Check",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "97d2a9f34e7cd60a5f952183a330bbbf3d55e608ae35f3a5fd8a162aedbed351",
+      "sha256": "cfe31b894199ee3e8c96474a367793cf781449cbdc156b972d4ac6e59fbaf5ec",
       "version": "10"
     },
     {
@@ -884,14 +900,14 @@
         "JavaScript enabled",
         "points"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/idolisr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/idolisr-10.x.tar",
       "id": "idolisr",
       "license": "Licensed on the same terms as Composr",
       "name": "Idolisr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "c6eb196a3ea7cefa85bf21e58b418f2f831b17d01dabd88996b2e0a28109c2f1",
+      "sha256": "f8c223d98850aef1a9f909b418289658b3879461c60217386a0af78b1b8475b2",
       "version": "10"
     },
     {
@@ -903,14 +919,14 @@
       "dependencies": [
         "galleries"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/image_slider-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/image_slider-10.x.tar",
       "id": "image_slider",
       "license": "MIT licence / BSD licence",
       "name": "Image Slider",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "6813c290628904a7faf5c2e5978a6bf57c5c39c34cc6958ffbfb2633bfcd6480",
+      "sha256": "314b7b8fc6a0c67aa36863a1176544047afc9d322c7b2c0327e82d0d610d8595",
       "version": "10"
     },
     {
@@ -923,14 +939,14 @@
         "PHP cURL extension",
         "PHP5.2"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/image_syndication-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/image_syndication-10.x.tar",
       "id": "image_syndication",
       "license": "BSD",
       "name": "Image Syndication",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "627e301ead49c424c9e27afbc269ee02fe2d135386f1ee252991fb8d4b926dde",
+      "sha256": "a1427fb8885e2273e0b5868a939d14bb1ab824a26b7ccaf640841ecd8ea0b03f",
       "version": "10"
     },
     {
@@ -939,14 +955,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/installprofile_generator-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/installprofile_generator-10.x.tar",
       "id": "installprofile_generator",
       "license": "Licensed on the same terms as Composr",
       "name": "Install Profile Generator",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "48fad5abc892127c2e0bfead701fd731b34d6491960d7c44ee601faef0178e90",
+      "sha256": "23ebec2dfff418e46a728484771305afe4c000dbe35d1b0fbc519101861e8bdc",
       "version": "10"
     },
     {
@@ -955,14 +971,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/iotds-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/iotds-10.x.tar",
       "id": "iotds",
       "license": "Licensed on the same terms as Composr",
       "name": "Images of the Day",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "965d33e18f020a4dc121f5510cf0ee35fd5a14fd237a5392eb433bff625c341a",
+      "sha256": "2d6b8c6f85a22e41855501de2e06d702ab4715d73b5b3cf30284959420369cee",
       "version": "10"
     },
     {
@@ -974,14 +990,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/jestr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/jestr-10.x.tar",
       "id": "jestr",
       "license": "Licensed on the same terms as Composr",
       "name": "Jestr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "df83c0c85f3d175b28bd92fbfedc5e98dea781e491fcd74ccc864be536749c7a",
+      "sha256": "bb94a0bb408b291b4ac00b8e30e932d7e14a954e866e75d76aa3c75dec110f0b",
       "version": "10"
     },
     {
@@ -990,14 +1006,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/language_ES-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/language_ES-10.x.tar",
       "id": "language_ES",
       "license": "Licensed on the same terms as Composr",
       "name": "Spanish language pack",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "2576c23167595d9cfdd361a7f85c7f6963ece52b683627275df5f0a0270862a3",
+      "sha256": "fd88d93869100a01a549477783f30089baecbab364bedcf9bbf097efa8ca1207",
       "version": "10"
     },
     {
@@ -1006,14 +1022,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/language_TA-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/language_TA-10.x.tar",
       "id": "language_TA",
       "license": "Licensed on the same terms as Composr",
       "name": "Tamil language pack",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "3cd49612421898119a262ac518953f19d2fc99ef0ae76981a47c375b83024d8f",
+      "sha256": "d561b885998b9ead9344bfd1b54aada8ce830991937df8d805bf7385ec4838f7",
       "version": "10"
     },
     {
@@ -1022,14 +1038,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/less-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/less-10.x.tar",
       "id": "less",
       "license": "MIT",
       "name": "LESS",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "4a8e1038caf52b4f674888bf88aa150e9d57d6adab25e42804692bfb870a418c",
+      "sha256": "4fac1df23bbfb6f08184c8610216a3e77543aef8ab7bf0ec22c912818ab05126",
       "version": "10"
     },
     {
@@ -1038,14 +1054,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/locations_catalogues-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/locations_catalogues-10.x.tar",
       "id": "locations_catalogues",
       "license": "Licensed on the same terms as Composr",
       "name": "Location Catalogues",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "3cb72645e7485810ebcbdc6bfc5427d07011638b91bcf24bcb4cb9c19975140f",
+      "sha256": "04b4a6b5e7179073a1af62963043981698e59f29a8019b6d521df14f1dbe6c20",
       "version": "10"
     },
     {
@@ -1054,14 +1070,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/mediaelement-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/mediaelement-10.x.tar",
       "id": "mediaelement",
       "license": "MIT License",
       "name": "MediaElement player",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "2dba51bbe535da8f4a8029c6c8033c65efdf405d3d78ff29fbee6470f4a89481",
+      "sha256": "1c13a8e6cb7df10f53f04382e412598b74c2773bdce257579df7e27d30612eae",
       "version": "10"
     },
     {
@@ -1073,14 +1089,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/member_comments-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/member_comments-10.x.tar",
       "id": "member_comments",
       "license": "Licensed on the same terms as Composr",
       "name": "Member profile comments",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "6a8555ea97f0409c23cf1c9abca96a1b92600428617379c471010b5495886a77",
+      "sha256": "8a7fe780932aebbeb248194d834e15d4ce266ecb7046b8da39256f3d4a1e54dc",
       "version": "10"
     },
     {
@@ -1089,14 +1105,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/member_filedumps-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/member_filedumps-10.x.tar",
       "id": "member_filedumps",
       "license": "Licensed on the same terms as Composr",
       "name": "Member file libraries",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "d4fa5f73d5ea2b1d9d22641eb1ba919e7e43e36d8087135f91544f2e68ed4cf8",
+      "sha256": "7771700f7c5712171e6105b4822b6ca9fa26ebe83ced51660fb22ce761181dd8",
       "version": "10"
     },
     {
@@ -1109,14 +1125,14 @@
         "Conversr",
         "chat"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/mentorr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/mentorr-10.x.tar",
       "id": "mentorr",
       "license": "Licensed on the same terms as Composr",
       "name": "Mentorr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "1bd55a7ca3fe8fc83c6c5f80565577498314160f7aadc337b47f7a9ddb1f2f9b",
+      "sha256": "d9fe0a79c112079573171c5a09a8a512b88c4341334e5fe7114f11d090511fe6",
       "version": "10"
     },
     {
@@ -1125,14 +1141,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/meta_toolkit-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/meta_toolkit-10.x.tar",
       "id": "meta_toolkit",
       "license": "Licensed on the same terms as Composr",
       "name": "Meta Toolkit",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "fda807a87a93314b832c9d338c97caad2e5e7a6ed6bbf7f93b9bddd9ba7c7bb7",
+      "sha256": "29143869b2f8e9652ff46537573fca1e0dff529ef5b45bdcfccb070deab82718",
       "version": "10"
     },
     {
@@ -1141,14 +1157,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/multi_domain_login-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/multi_domain_login-10.x.tar",
       "id": "multi_domain_login",
       "license": "Licensed on the same terms as Composr",
       "name": "Multi-domain Login",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "cc945e786f8dd7d578c63a4b0c837e44c8204fba3c36aed473f3246286c8aba2",
+      "sha256": "0a1f21d016c1963f4df7c7e43f76af434c9af7ac310dde3cc03698c592a0c350",
       "version": "10"
     },
     {
@@ -1161,14 +1177,14 @@
         "Conversr",
         "newsletter"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/newsletter_no_members-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/newsletter_no_members-10.x.tar",
       "id": "newsletter_no_members",
       "license": "Licensed on the same terms as Composr",
       "name": "Newsletter no members",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "52e426ad6827cacf1ffbfff36be07960c027e2e2497c9c358b94fa6a6f48c939",
+      "sha256": "bdf96cbb5820aef8c35344b2dd967583455d9577ae5ec01b9d74a138d80d5f02",
       "version": "10"
     },
     {
@@ -1180,14 +1196,14 @@
       "dependencies": [
         "search"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/nusearch-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/nusearch-10.x.tar",
       "id": "nusearch",
       "license": "Licensed on the same terms as Composr",
       "name": "NuSearch",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "9e357eb64afffa225cf154c54d4eb169bf821caf804ce83b8c091b1deae6d098",
+      "sha256": "5a6e5822593c1a864e3f65a7dafd5afd06f84fef5d2a4b21ecf7f462de1ceb38",
       "version": "10"
     },
     {
@@ -1199,14 +1215,14 @@
       "dependencies": [
         "PHP OpenSSL extension"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/openid-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/openid-10.x.tar",
       "id": "openid",
       "license": "MIT",
       "name": "OpenID",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "5c410dbf1ffb17af7701316f500ab9306731c920ab229cda01ea21dd299c39cc",
+      "sha256": "3556f602cdb01cabb3b518299905d46e88f7af0b11d1683dd98c2f546b5ba992",
       "version": "10"
     },
     {
@@ -1215,14 +1231,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/pagination_protection-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/pagination_protection-10.x.tar",
       "id": "pagination_protection",
       "license": "Licensed on the same terms as Composr",
       "name": "Pagination Protection",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "502fa3f580c6218c68936cccc68fa9521ad76d01463662adf3abda26dad721f0",
+      "sha256": "dd1142d355b1d092d29c0015b28e8599eec9c9ebc349cd5ce5a951eaad2c7007",
       "version": "10"
     },
     {
@@ -1231,14 +1247,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/password_censor-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/password_censor-10.x.tar",
       "id": "password_censor",
       "license": "Licensed on the same terms as Composr",
       "name": "Password Censor",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "46248f8633501307bd131d6bd7f7092891d47c5b3b4d3c2ead0fc00fc6f64ff2",
+      "sha256": "b1a521be0b035681cdbc5c23c3c0dd70ae1f68e8e63defde474f103f39add154",
       "version": "10"
     },
     {
@@ -1247,14 +1263,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/pdf_viewer-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/pdf_viewer-10.x.tar",
       "id": "pdf_viewer",
       "license": "Apache Licence",
       "name": "PDF Viewer",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "8348aaabd9816c4967ae15e0ad99c6468a6e6320c0d0476f0cb343bce5b84534",
+      "sha256": "f8c6c49e6b9c94147db5030ffdf51dd723ec80eeeb008f05bc35483b32f890e0",
       "version": "10"
     },
     {
@@ -1267,14 +1283,14 @@
         "pointstore",
         "ecommerce"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/pointstore_to_main-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/pointstore_to_main-10.x.tar",
       "id": "pointstore_to_main",
       "license": "Licensed on the same terms as Composr",
       "name": "Point Store to eCommerce",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ef84f6877fc2bbcbedcebb557168a1fb590c16cc93c04b1a6792a8b03c42ca7e",
+      "sha256": "d2167055212498fe97ef8b58caa5b9133c13a8fc79b27f685accfd5a16d29408",
       "version": "10"
     },
     {
@@ -1283,14 +1299,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/psds-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/psds-10.x.tar",
       "id": "psds",
       "license": "Licensed on the same terms as Composr",
       "name": "PSD graphic sources and dark emoticons",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "b07b7d6ccb31b026d9cc7a62839676e91418c69a35d28aaebdfea77964f365df",
+      "sha256": "87f0c1f2f8bd20e138ad22b1c7047454384531bbe69b947f18574757a72f2a0b",
       "version": "10"
     },
     {
@@ -1302,14 +1318,14 @@
       "dependencies": [
         "iotds"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/purrrr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/purrrr-10.x.tar",
       "id": "purrrr",
       "license": "Licensed on the same terms as Composr",
       "name": "Purrrr LOLCAT image seeds",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "fae2c581a40dacf6f897ab8e3fc38c76f3c744674a1722de245f307748aef820",
+      "sha256": "2d1e0695bb40e77ea4588ace546ba88595f236814ce39ca9b5d78430c6647d18",
       "version": "10"
     },
     {
@@ -1321,14 +1337,14 @@
       "dependencies": [
         "cns_forum"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/referrals-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/referrals-10.x.tar",
       "id": "referrals",
       "license": "Licensed on the same terms as Composr",
       "name": "Referrals",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "f5c24f0576d18001a2d6ab1f9fca2f343395667f0aa93bf7b314238478de0288",
+      "sha256": "fb138abd37d97e06dbd2698f7c4b3769fbe8650885514071b0d52bf8795d2d6d",
       "version": "10"
     },
     {
@@ -1337,14 +1353,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/related_members-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/related_members-10.x.tar",
       "id": "related_members",
       "license": "Licensed on the same terms as Composr",
       "name": "Related Members",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "9374241428ffe0a61c26f92103a17e1a71302d7f2e270bd3669e22d913d7359e",
+      "sha256": "e51e4397b93069300eb82dd9d0660e9a2024571876461e44a0a09a5bd5d9151a",
       "version": "10"
     },
     {
@@ -1353,14 +1369,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/remote_content_grabber-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/remote_content_grabber-10.x.tar",
       "id": "remote_content_grabber",
       "license": "Licensed on the same terms as Composr",
       "name": "Remote Content Grabber",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "9326ea1a14a4a10ee20d6f1e3d46011c7d5f2a4b58ad5c6aed0a4500a7b6e790",
+      "sha256": "c3f88c71949ce6ccd9898208f66f47e0308c294b2e165509fbbf92944cb140af",
       "version": "10"
     },
     {
@@ -1372,14 +1388,14 @@
       "dependencies": [
         "cns_reported_posts"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/reported_content-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/reported_content-10.x.tar",
       "id": "reported_content",
       "license": "Licensed on the same terms as Composr",
       "name": "Reported Content",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "de76c8c5287b3f806bd681ad466411e3e7d1f5ab456652de6b1f4e9025fc779e",
+      "sha256": "a29a7fbfc7563c100233c5daa5cfbbef21e21750be6710b7b7477cd54938a401",
       "version": "10"
     },
     {
@@ -1392,14 +1408,14 @@
         "JavaScript enabled",
         "chat"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/shoutr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/shoutr-10.x.tar",
       "id": "shoutr",
       "license": "Licensed on the same terms as Composr",
       "name": "Shoutr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "4b1961a2295901cc3b7ef35d08dada1c46faccde78599507f723b9c19cd70947",
+      "sha256": "bf9db0a2e6d01754da3629427d0ff8c793c0bffd4aa135fbb5d22fa4b521d73e",
       "version": "10"
     },
     {
@@ -1411,14 +1427,14 @@
       "dependencies": [
         "cns_forum"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/show_group_avatars-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/show_group_avatars-10.x.tar",
       "id": "show_group_avatars",
       "license": "Licensed on the same terms as Composr",
       "name": "Show Group Avatars",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "269070b2abcb45eb7aa3f73594fa0f1d2a361b9d748b4044b6349c947152b2e9",
+      "sha256": "1822f519adbe14a325e1c66e93411af5a08532921ea07849694b000f2fdd87d8",
       "version": "10"
     },
     {
@@ -1427,14 +1443,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/simplified_emails-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/simplified_emails-10.x.tar",
       "id": "simplified_emails",
       "license": "Licensed on the same terms as Composr",
       "name": "Simplified Emails",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "7f8229edb19f9b9d914da1bb3d8ff6299023e5a1e7be1d7743e106da3ccac0d2",
+      "sha256": "41d92515f64986b229321134a6b220687b580e9a1c3b959b9cbd386a578fbb7f",
       "version": "10"
     },
     {
@@ -1443,14 +1459,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/sortable_tables-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/sortable_tables-10.x.tar",
       "id": "sortable_tables",
       "license": "Licensed on the same terms as Composr",
       "name": "Sortable Tables",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "e5f73da9ee2b68c775d0b4b07c544a29432072e103fb821bb312237abafb165a",
+      "sha256": "352e9d4dcdc5e0312ed5717d15f64776d3c07b4bbac8cd6c34c6023c51ffd974",
       "version": "10"
     },
     {
@@ -1462,14 +1478,14 @@
       "dependencies": [
         "staff_messaging"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/static_export-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/static_export-10.x.tar",
       "id": "static_export",
       "license": "Licensed on the same terms as Composr",
       "name": "Static Export",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "b72d48736bc85836738dfe76faf02926ea61632d6059851bef4447306bc3e4e7",
+      "sha256": "2bda95b4a3ff21b4399d75d15f011117b2c116fea24759fbd8f6e6b5f50d7c70",
       "version": "10"
     },
     {
@@ -1484,14 +1500,14 @@
         "points",
         "pointstore"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/stealr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/stealr-10.x.tar",
       "id": "stealr",
       "license": "Licensed on the same terms as Composr",
       "name": "Stealr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "c43f014cc4e8ff0fb0ff2256c5ca12f6af47bd91a65860282b1ee5fb7bf9eb6a",
+      "sha256": "fc809b2683320537ac8c4004f9e84bda92e9c27cf83181e31e9aa9b08c5a1987",
       "version": "10"
     },
     {
@@ -1503,14 +1519,14 @@
       "dependencies": [
         "search"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/tag_cloud-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/tag_cloud-10.x.tar",
       "id": "tag_cloud",
       "license": "Based on open code posted without a license",
       "name": "Tag Cloud",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ea8f019cf3165e2a7694755a271cdff607e1826e2a9445bbabc6772dbf5dd7b0",
+      "sha256": "6206ba709cdd116e37c58d0ab7edc1207351c3c37fe400c4f4159c34d643efd5",
       "version": "10"
     },
     {
@@ -1519,14 +1535,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/tester-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/tester-10.x.tar",
       "id": "tester",
       "license": "Licensed on the same terms as Composr",
       "name": "Tester",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "349c4ffc7c44d8719ec1cb12e3c792ea5fdfa6672107128b2794661d924baac1",
+      "sha256": "7b0e0f2f8fda49a47806c1999a295f081ac9484e213e1e307241a66e42d1c6fb",
       "version": "10"
     },
     {
@@ -1538,14 +1554,14 @@
       "dependencies": [
         "meta_toolkit"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/testing_platform-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/testing_platform-10.x.tar",
       "id": "testing_platform",
       "license": "LGPL (SimpleTest), tests licensed on the same terms as Composr",
       "name": "Testing Platform",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "4c2c1dbc91901a773b8fb10cf72a72786b37f55497863785491d672559a00527",
+      "sha256": "bb23b7572c25055290288684fac73b7174b75629a5fef7f9b6ec5d8f0c561994",
       "version": "10"
     },
     {
@@ -1554,14 +1570,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/theme_debug-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/theme_debug-10.x.tar",
       "id": "theme_debug",
       "license": "Licensed on the same terms as Composr",
       "name": "Theme Debug",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ec4a3be75ab5566140f887ebaa2ee4c2bfcfc8aa9485b46bac4fcc07b497c949",
+      "sha256": "285aff025119b5da15aec154ff359d6d26bd8b58c1876b635ec603053781e565",
       "version": "10"
     },
     {
@@ -1573,14 +1589,14 @@
       "dependencies": [
         "GD"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/thumbnail_editor-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/thumbnail_editor-10.x.tar",
       "id": "thumbnail_editor",
       "license": "BSD",
       "name": "Thumbnail Editor",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "5182416195147b4455c53942c1a333f0476a26a284a5404b8e8ce14d36746b1b",
+      "sha256": "a2a4cc3d7df42b8cfa40dc8d7c02f49b615f37614f3024f5e8013e035bb84c22",
       "version": "10"
     },
     {
@@ -1592,14 +1608,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/top_posters-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/top_posters-10.x.tar",
       "id": "top_posters",
       "license": "Licensed on the same terms as Composr",
       "name": "Top Posters",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ee073e265e05bdc07a8382d540fb8467ba976a5f447eaac8d7fe9184264adbf1",
+      "sha256": "7d874e97634e4ddbc667075ea25cd7fdd3d512b5d770b3dd0770937d018b81eb",
       "version": "10"
     },
     {
@@ -1608,14 +1624,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/translation-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/translation-10.x.tar",
       "id": "translation",
       "license": "Licensed on the same terms as Composr",
       "name": "Translation",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "6236508fca470500935c474c290106c546c8dd62dfe4dba3c74af65fd10561ea",
+      "sha256": "04e76674fae2cadd2d860c38e53598df1d34a3bb7217e3c50e3c8eb9d30b4fe5",
       "version": "10"
     },
     {
@@ -1624,14 +1640,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/transliteration-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/transliteration-10.x.tar",
       "id": "transliteration",
       "license": "Artistic License (https://github.com/Behat/Transliterator/blob/master/LICENSE)",
       "name": "Transliteration",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "4dc33dec4aa93abb3742039f6512ef6b7ded292727685974a7d68af5a5d5c9df",
+      "sha256": "31089a112472a6e0ddd969fca0cc838570029e68e5c087e8df9cc10930f028fd",
       "version": "10"
     },
     {
@@ -1644,14 +1660,14 @@
         "chat",
         "mysql"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/trickstr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/trickstr-10.x.tar",
       "id": "trickstr",
       "license": "Licensed on the same terms as Composr",
       "name": "Trickstr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "7f13c354f54064da75c8880fed799acba4b1a2f7ffba1d929eef6a0a5afb17b9",
+      "sha256": "923ca19943d37e6100aedc393320866f1b298f320a50eafdc76b56e463f7d91a",
       "version": "10"
     },
     {
@@ -1663,14 +1679,14 @@
       "dependencies": [
         "PHP CuRL extension"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/twitter_support-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/twitter_support-10.x.tar",
       "id": "twitter_support",
       "license": "Licensed on the same terms as Composr",
       "name": "Twitter Support",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "6e4098410ca6edc0508f32691e89fb728a455ba3c8b5d34e5975f3fd44b3cdd6",
+      "sha256": "ba8218a530b8427680503029e186fd2b9a2140f70062bfe83a49d3d8f3e79a71",
       "version": "10"
     },
     {
@@ -1682,14 +1698,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/under18s-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/under18s-10.x.tar",
       "id": "under18s",
       "license": "Licensed on the same terms as Composr",
       "name": "Under18s (developer example)",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "2cacba874937c5b1115a1a1085665326a3ddb447fb5c91121bf9ea39cbd6ef63",
+      "sha256": "a980cea651b0057dfa23b94f5af35434769ef85a5ecbc0a6c093cf0cceae4743",
       "version": "10"
     },
     {
@@ -1698,14 +1714,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/unslider-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/unslider-10.x.tar",
       "id": "unslider",
       "license": "WTFPL License",
       "name": "Unslider",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "009da72646fda5ed2b97843384dd2ec68414b127492a97b1dbfd5e8433a64d70",
+      "sha256": "ebdad840e55aadcce89223fdceffcc3abe436f78f3f3abaa02f6da3e205a7dd8",
       "version": "10"
     },
     {
@@ -1717,14 +1733,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/user_mappr-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/user_mappr-10.x.tar",
       "id": "user_mappr",
       "license": "Licensed on the same terms as Composr",
       "name": "User Mappr",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "684f9a75bb30e678d50b71f8b14081494474754ea7f27960f7e56ea27b8da2b6",
+      "sha256": "a2517800f50d297af945ac4431c9e5d50dca234d68a74ea192c68b8148442b51",
       "version": "10"
     },
     {
@@ -1733,14 +1749,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/user_simple_csv_sync-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/user_simple_csv_sync-10.x.tar",
       "id": "user_simple_csv_sync",
       "license": "Licensed on the same terms as Composr",
       "name": "User Simple CSV Sync",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "400566e652d4727a89c681c75a22e983d271cae4f9827749e5593a03af5f1ab5",
+      "sha256": "57619897ce4702d5084ede430cc460d97f288a8bfd15d9b352559533ed93c23c",
       "version": "10"
     },
     {
@@ -1749,14 +1765,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/usergroup_field_match-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/usergroup_field_match-10.x.tar",
       "id": "usergroup_field_match",
       "license": "Licensed on the same terms as Composr",
       "name": "Usergroup Field Match",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "6c01498ffd65189f71a4f17a80271adf9f9503ceac8278cac7491d86af35aff5",
+      "sha256": "d7b332cbec5704367cfb1a06c2df695f1994452a941791114577e12a6589c116",
       "version": "10"
     },
     {
@@ -1768,14 +1784,14 @@
       "dependencies": [
         "Conversr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/usergroup_intersection-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/usergroup_intersection-10.x.tar",
       "id": "usergroup_intersection",
       "license": "Licensed on the same terms as Composr",
       "name": "Usergroup Intersection (developer example)",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "bb135c257d5e7287ffdcc295270b88ae78699ded3778452a312ff51af4c4504c",
+      "sha256": "ac69a6f6ee87aae15a141615803a30332efa27a9bcf839dfb4a0306ac5015127",
       "version": "10"
     },
     {
@@ -1788,14 +1804,14 @@
         "PHP5.3",
         "commandr"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/webdav-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/webdav-10.x.tar",
       "id": "webdav",
       "license": "BSD-like licence",
       "name": "WebDAV",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "71d5de5804275c40cbccf691e826c9a1259b2c789ddb9e3e71fa1ff22b3d5634",
+      "sha256": "45d0c20160e033d34a78b8fb111f3e00b4a93d2c17c68f84d501e258ddc84779",
       "version": "10"
     },
     {
@@ -1804,14 +1820,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/wordpress_style_page_children-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/wordpress_style_page_children-10.x.tar",
       "id": "wordpress_style_page_children",
       "license": "Licensed on the same terms as Composr",
       "name": "WordPress-style Page Children",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "9e9e5518b9ad812d81cb9702197510e4b3c15bad2eacbedee01328a949b31b27",
+      "sha256": "822ca0de54617c5cc0216081859fe62765e22d90c76376c1499ba5c127a36374",
       "version": "10"
     },
     {
@@ -1820,14 +1836,14 @@
         "major": 10,
         "minimum": "10.0.52"
       },
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/world_regions-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/world_regions-10.x.tar",
       "id": "world_regions",
       "license": "Licensed on the same terms as Composr",
       "name": "World Regions",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "a7ebb029096f6b07f971065b9958bd517f7bd37bc70310161d14692db714a3f9",
+      "sha256": "5f825b359c4eb6faf34bdc613a78cecefec3b80859db28438634465df5a2faff",
       "version": "10"
     },
     {
@@ -1839,19 +1855,19 @@
       "dependencies": [
         "PHP JSON Extension"
       ],
-      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.98/youtube_channel_integration_block-10.x.tar",
+      "download_url": "https://github.com/jlverhagen/composrcms-v10-extended-hub/releases/download/addons-2026.12.1-alpha.101/youtube_channel_integration_block-10.x.tar",
       "id": "youtube_channel_integration_block",
       "license": "Creative Commons Attribution 3.0 Unported License (CC BY 3.0)",
       "name": "YouTube Channel Integration",
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "ed293035a1a43555555fa7a0521a61dafb0fae68cf8ebe6b8d660d42500bd953",
+      "sha256": "e87283c252a67dcf85459c30b72dacbd5c09df133ffaa0e4bdd9b816b4b2e050",
       "version": "10"
     }
   ],
-  "expires_at": 1797121946,
-  "issued_at": 1796517146,
+  "expires_at": 1797124623,
+  "issued_at": 1796519823,
   "schema_version": 1,
   "source_id": "extended-hub"
 }
