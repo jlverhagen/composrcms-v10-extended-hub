@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "1e9f9d3097ec788f4be514f8ac17d24449a1ea98",
+  "reviewed_core_commit": "dd51836f43ce761fd51a037e2067f5ab8a997538",
   "php_tested": [
     "8.2",
     "8.3",
@@ -120,6 +120,10 @@
     {
       "id": "comcode_html_whitelist",
       "name": "Comcode HTML Whitelist"
+    },
+    {
+      "id": "community_billboard",
+      "name": "Community Billboard"
     },
     {
       "id": "composr_homesite",
@@ -527,6 +531,7 @@
     "usergroup_intersection": "Unchanged developer example with hardcoded target/input group IDs requiring site-specific customization. Actual hook/registry and extracted Core helpers; owned native SQLite primary/validated/unvalidated and duplicate secondary fixtures plus named forum/member/loader services. LDAP/probation disabled; current/other/probation mismatch, empty-input configuration, cache and authorization policy #237. No production SQL/MySQL/CMS/bootstrap/install/FPM/browser/users/groups/security/lifecycle acceptance.",
     "wordpress_style_page_children": "Unchanged registry/template through actual Core Tempcode/compiler/symbols and native string helpers with named environment/URL services and synthetic page cache and named request_page/execution-context adapters. Short/long plain excerpts, benign images and request-global repeated-block guard only. No real page loader/Comcode/CMS/bootstrap/cache/permissions/install/FPM/browser/long HTML/xhtml/security/visual acceptance. Regex/image/excerpt/global context lifecycle #241.",
     "world_regions": "Actual registry/US/UK dataset/lookup helpers/location override/address installer/state hooks and native Core Tempcode/compiler/symbol dispatcher/escaping/country-list helpers. Named request/country/member/state CPF/form/field-creation/loader services; all fields captured. Unknown symbol null-to-empty guards only. No real profiles/schema/DB/GeoIP/targeting permissions/CMS/bootstrap/override-loader/install/FPM/browser/security/visual/geographic or ISO accuracy/migration acceptance. Existing data, US missing-state null behavior, UK integration gap and state/request/CPF lifecycle #245.",
-    "youtube_channel_integration_block": "Actual block/registry/config and Core float formatter with captured namespace HTTP/config/template services; native Core Tempcode/compiler/symbols with named Comcode/date/admin environment. Numeric/empty-name/malformed row/metadata/duration/thumbnail guards and embed condition correction only. No live API/key/quota/HTTP/CMS/bootstrap/cache/Comcode/install/FPM/browser/player/iframe/privacy/security/visual/full ISO duration acceptance. API v3 transport/query/credential/cache/pagination/current fields and unsafe rendering/legacy style/statistics/license lifecycle #247."
+    "youtube_channel_integration_block": "Actual block/registry/config and Core float formatter with captured namespace HTTP/config/template services; native Core Tempcode/compiler/symbols with named Comcode/date/admin environment. Numeric/empty-name/malformed row/metadata/duration/thumbnail guards and embed condition correction only. No live API/key/quota/HTTP/CMS/bootstrap/cache/Comcode/install/FPM/browser/player/iframe/privacy/security/visual/full ISO duration acceptance. API v3 transport/query/credential/cache/pagination/current fields and unsafe rendering/legacy style/statistics/license lifecycle #247.",
+    "community_billboard": "Native Core Tempcode and captured CMS services; owned SQLite rows. Suppressed-query null guard and positive final duration guard only. No installed CMS/MySQL/permissions/CSRF/FPM/browser/real points/notifications/cache lifecycle or transaction acceptance. Queue status, expiry, pricing and transaction hardening tracked in Core #252."
   }
 }
