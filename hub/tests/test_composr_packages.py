@@ -14,6 +14,7 @@ import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'publisher'))
 from build_composr_installers import build
+from bundled_newsletter import ARCHIVE_PATH, build_newsletter
 from catalogue_enforcement import GUARDED_FILES
 from verify_composr_packages import verify
 
@@ -38,11 +39,28 @@ class ComposrPackageTests(unittest.TestCase):
             'sources_custom/hooks/systems/page_groupings/extended_addons.php': b'<?php',
             'data/images/advertise_here.png': b'fixture image',
             'sources/version.php': b'<?php /* 1234567890 */',
+            'sources/newsletter.php': b'<?php /* current CSV implementation */',
+            'sources/hooks/systems/addon_registry/newsletter.php': b'''<?php
+                class Hook_addon_registry_newsletter {
+                    function get_file_list() { return [
+                        'sources/newsletter.php',
+                        'sources/hooks/systems/addon_registry/newsletter.php',
+                        'sources_custom/hooks/modules/admin_newsletter/.htaccess',
+                        'sources_custom/hooks/modules/admin_newsletter/index.html']; }
+                    function get_description() { return 'Newsletter'; }
+                    function get_version() { return 10.0; }
+                    function get_dependencies() { return ['requires'=>[], 'conflicts_with'=>[]]; }
+                }''',
+            ARCHIVE_PATH: b'stale installed archive must not be reused',
         })
         for name, data in files.items():
             target = source / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
+        custom = source / 'sources_custom/hooks/modules/admin_newsletter'
+        custom.mkdir(parents=True)
+        (custom / '.htaccess').write_bytes(b'order deny,allow\ndeny from all\n')
+        (custom / 'index.html').write_bytes(b'')
         for name in ('install.php', 'install.sql', '_config.php.template', 'data_custom/builds/readme.txt'):
             target = source / name
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -62,6 +80,34 @@ class ComposrPackageTests(unittest.TestCase):
         result = verify(self.output, VERSION, PHP)
         self.assertEqual(result['guarded_files'], len(GUARDED_FILES))
         self.assertEqual(result['core_payload_files'], result['integrity_entries'] + 1)
+
+    def test_bundled_newsletter_replaces_stale_archive_without_editing_source(self):
+        source = self.root / 'source'
+        original = (source / ARCHIVE_PATH).read_bytes()
+        with tarfile.open(self.output / f'composr_upgrader-{VERSION}.cms') as outer:
+            data = outer.extractfile(ARCHIVE_PATH).read()
+            registry = outer.extractfile('sources/hooks/systems/addon_registry/core.php').read()
+        self.assertNotEqual(data, original)
+        self.assertIn(ARCHIVE_PATH.encode(), registry)
+        self.assertEqual((source / ARCHIVE_PATH).read_bytes(), original)
+        self.assertEqual(data, build_newsletter(source))
+        with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+            self.assertEqual(len(archive.getmembers()), 5)
+            for member in archive:
+                self.assertTrue(member.isfile())
+                self.assertEqual(member.mtime, 0)
+                if member.name != 'addon.inf':
+                    self.assertEqual(archive.extractfile(member).read(), (source/member.name).read_bytes())
+
+    def test_bundled_newsletter_rejects_missing_or_linked_source(self):
+        source = self.root / 'source'
+        guard = source / 'sources_custom/hooks/modules/admin_newsletter/.htaccess'
+        guard.unlink()
+        with self.assertRaisesRegex(ValueError, 'Missing or linked Newsletter payload'):
+            build_newsletter(source)
+        guard.symlink_to(source/'sources/newsletter.php')
+        with self.assertRaisesRegex(ValueError, 'Missing or linked Newsletter payload'):
+            build_newsletter(source)
 
     def test_changed_archive_fails_digest(self):
         path = self.output / f'composr_upgrader-{VERSION}.cms'

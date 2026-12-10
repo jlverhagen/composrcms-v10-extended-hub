@@ -38,6 +38,20 @@ The verifier checks the four archive payloads against each other, quick installe
 
 ## Reviewed PHP 8.2–8.5 addon catalogue
 
+The Core installer builder also regenerates `imports/addons/newsletter.tar`
+from the reviewed Core Newsletter registry and source (#266). Its 57 payloads
+include the two declared custom-directory guard defaults. The generated archive
+is included in all four Core formats, the integrity inventory and the generated
+Core ownership list. A retained archive from an older installation is never used
+as build input. This refreshes an installable archive; it does not install the
+Newsletter addon or update its database. Before an installed addon refresh,
+back up existing files and preserve any customized guard files explicitly.
+Archive generation/consistency tests do not accept CSV import or mail workflows.
+
+The release workflow must pin a Hub commit containing this builder change.
+Updating the audit branch alone does not activate the previously pinned builder
+or publish a Core/Hub release.
+
 `hub/manifests/reviewed-addons.json` is the explicit selection for the addon
 GitHub workflow. Leaving `addon_ids` blank builds all 52 reviewed entries.
 An optional subset must come from that selection; excluded or unreviewed IDs

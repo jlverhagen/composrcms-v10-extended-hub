@@ -17,6 +17,7 @@ import zlib
 
 from build_release_manifest import CALENDAR_VERSION_PATTERN
 from catalogue_enforcement import GUARDED_FILES, render_checksums
+from bundled_newsletter import ARCHIVE_PATH as NEWSLETTER_ARCHIVE, REGISTRY_PATH as NEWSLETTER_REGISTRY, build_newsletter
 from addon_maintenance_policy import is_excluded_workflows_payload, is_excluded_weather_payload, is_excluded_user_sync_payload, is_excluded_twitter_feed_payload, is_excluded_transifex_payload, is_excluded_transcoder_payload, is_excluded_stress_test_payload, is_excluded_performance_compile_payload, is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_legacy_release_payload, is_excluded_git_status_payload
 
 
@@ -146,6 +147,13 @@ def build(source, output, version):
         if member.resolve() != member or not member.is_file():
             raise ValueError(f"Missing or linked release file: {name}")
         files[name] = member.read_bytes()
+
+    # A retained archive from an earlier installation otherwise reinstalls old
+    # CSV code even after the source files have been upgraded (#266).
+    # Build from this reviewed source; never copy an installed site's archive.
+    if NEWSLETTER_REGISTRY in files:
+        files[NEWSLETTER_ARCHIVE] = build_newsletter(source)
+        extended_files.append(NEWSLETTER_ARCHIVE)
 
     # The stock upgrader copies files listed by installed addon registry hooks.
     core_registry = "sources/hooks/systems/addon_registry/core.php"
