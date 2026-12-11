@@ -79,6 +79,11 @@ def verify(directory, version, php='php'):
             raise ValueError(f'SHA256 mismatch: {path.name}')
     with paths['upgrader'].open('rb') as stream:
         core = tar_payload(stream)
+    # Fresh installers provision the protected runtime log; upgrades must not
+    # replace it, including upgrades executed by older extraction code (#269).
+    if 'data_custom/errorlog.php' in core:
+        raise ValueError('Upgrader must not contain the runtime error log')
+    core['data_custom/errorlog.php'] = b'<?php return; ?>\n'
     manual = zip_payload(paths['manual'])
     if set(manual) != set(core) | {'install.php'}:
         raise ValueError('Manual installer inventory mismatch')
@@ -133,9 +138,9 @@ def verify(directory, version, php='php'):
         raise ValueError('Enforcement checksum mismatch')
     if f"return '{version}';".encode() not in core['sources_custom/extended_version.php']:
         raise ValueError('Extended version stamp mismatch')
-    return {'version': version, 'core_payload_files': len(core), 'integrity_entries': len(checksums),
+    return {'version': version, 'core_payload_files': len(core), 'upgrader_payload_files': len(core) - 1, 'integrity_entries': len(checksums),
             'guarded_files': len(GUARDED_FILES), 'archive_sha256': sums,
-            'checks': ['excluded paths', 'SHA256SUMS', 'matching four-format payloads',
+            'checks': ['excluded paths', 'SHA256SUMS', 'matching payloads with fresh-install-only runtime log',
                        'quick installer index offsets', 'integrity inventory and CRCs',
                        'enforcement checksums', 'Extended version stamp'],
             'limitation': 'Archive consistency only; installer execution and CMS workflows are not tested'}
