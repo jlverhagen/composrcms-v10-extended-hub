@@ -204,7 +204,10 @@ def build(source, output, version):
                                         "install.sql": (source / "install.sql").read_bytes(),
                                         "_config.php.template": (source / "_config.php.template").read_bytes()})
         with tarfile.open(result / f"composr_upgrader-{version}.cms", "w", format=tarfile.USTAR_FORMAT) as archive:
-            write_tar(archive, files)
+            # Older upgraders also consume this package: do not supply a payload
+            # that can truncate their existing runtime error log (#269).
+            write_tar(archive, {name: data for name, data in files.items()
+                                if name != "data_custom/errorlog.php"})
         (result / f"catalogue-enforcement-{version}.sha256").write_text(
             render_checksums({name: hashlib.sha256(files[name]).hexdigest() for name in GUARDED_FILES}),
             encoding="ascii",

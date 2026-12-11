@@ -99,6 +99,29 @@ class ComposrPackageTests(unittest.TestCase):
                 if member.name != 'addon.inf':
                     self.assertEqual(archive.extractfile(member).read(), (source/member.name).read_bytes())
 
+    def test_fresh_installers_provision_log_but_upgrader_never_replaces_it(self):
+        name = 'data_custom/errorlog.php'
+        with tarfile.open(self.output / f'composr_upgrader-{VERSION}.cms') as archive:
+            self.assertNotIn(name, archive.getnames())
+        with zipfile.ZipFile(self.output / f'composr_manualextraction_installer-{VERSION}.zip') as archive:
+            self.assertEqual(archive.read(name), b'<?php return; ?>\n')
+        with zipfile.ZipFile(self.output / f'composr_quick_installer-{VERSION}.zip') as archive:
+            with tarfile.open(fileobj=io.BytesIO(archive.read('data.cms'))) as inner:
+                self.assertEqual(inner.extractfile(name).read(), b'<?php return; ?>\n')
+        with tarfile.open(self.output / f'composr-{VERSION}.tar.gz') as archive:
+            self.assertEqual(archive.extractfile(name).read(), b'<?php return; ?>\n')
+
+    def test_rehashed_runtime_log_in_upgrader_is_rejected(self):
+        path = self.output / f'composr_upgrader-{VERSION}.cms'
+        with tarfile.open(path, 'a') as archive:
+            data = b'<?php return; ?>\n'
+            member = tarfile.TarInfo('data_custom/errorlog.php')
+            member.size = len(data)
+            archive.addfile(member, io.BytesIO(data))
+        self.rehash()
+        with self.assertRaisesRegex(ValueError, 'runtime error log'):
+            verify(self.output, VERSION, PHP)
+
     def test_bundled_newsletter_rejects_missing_or_linked_source(self):
         source = self.root / 'source'
         guard = source / 'sources_custom/hooks/modules/admin_newsletter/.htaccess'
