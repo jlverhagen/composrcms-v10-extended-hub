@@ -32,3 +32,11 @@ Owner-authorized Core #214 excludes `stress_test` (2026-12-03): the explicitly u
 Owner-authorized Core #219 excludes `transcoder` (2026-12-03). Legacy queue input loss, broken callbacks and unverified receiver/job authentication require replacement. Block the complete transcoder/ server directory, standalone CMS callback and addon registry from maintained exports, selection, installers, staging and release verification. Retain historical source and existing installations/data. No alpha.26 replacement. Reviewed selection stays92.
 
 Owner-authorized Core #220 excludes `transifex` (2026-12-03), pending a supported APIv3/tx CLI replacement. Block all six legacy integration payloads from addon export, reviewed selection, installers, staging/release packaging and verification. Existing translations, language addons, installations/data and historical source are preserved. No alpha.26 asset replacement. Reviewed selection stays92.
+
+## Legacy Addon Publishing Tools, 2026-12-14
+
+The owner excluded `addon_publish` from future Extended catalogues (Core #104 and #36). Retain the six source files. The legacy tool exports TARs and manages local CMS Downloads entries. Extended already uses reviewed GitHub packages and signed catalogue synchronization. Do not redirect the legacy scripts to the test site.
+
+The audit selection contains 103 addons, 14 exclusions and one separate deferral (#129). Against pinned Core c903de81 the offline PHP 8.5 build produced 103 TARs with 4,766 payloads matching source. The PHP builder skips the registry during enumeration and rejects explicit and mixed requests. The reviewed builder rejects attempts to put it back into the selection. Five policy tests passed per runtime on PHP 8.2–8.5. Six selection, seven pilot and seven canonical tests passed separately.
+
+Keep published alpha.108 and its signatures intact. Promote the selection with the next consolidated publication, then verify both pilots and canonical membership before reporting the removal as live. Existing installs, third-party feeds and historical packages remain untouched.

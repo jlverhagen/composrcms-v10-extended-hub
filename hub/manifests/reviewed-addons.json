@@ -22,7 +22,8 @@
     "twitter_feed_integration_block",
     "user_sync",
     "weather",
-    "workflows"
+    "workflows",
+    "addon_publish"
   ],
   "addons": [
     {
@@ -32,10 +33,6 @@
     {
       "id": "ad_success",
       "name": "Ad Success"
-    },
-    {
-      "id": "addon_publish",
-      "name": "Addon Publishing Tools"
     },
     {
       "id": "alternate_emoticons",
@@ -453,8 +450,7 @@
     "twitter_support": "Installed client tested against trusted and rejected local certificates. External OAuth and provider support remain unverified. See Core #86 and #87.",
     "activity_feed": "Bounded PHP8.2–8.5 FPM posting/feed/profile/RSS checks pass with updater cursor normalization (#102). Legacy AJAX Unicode display issue remains; external providers and native HTTP deletion not exercised.",
     "ad_success": "Administrator report/fixture compatibility checked PHP8.2–8.5; requires existing super_logging analytics for real data; no campaign attribution/performance review.",
-    "addon_publish": "Legacy developer mass-publishing utility. PHP8.2–8.5 isolated helpers/build/publisher/native HTTP fixtures pass with three fixes (#104). Declared downloads/galleries dependencies; unrestricted live publishing, real download DB registration and actual master-password validation not exercised.",
-    "alternate_emoticons": "PHP8.2–8.5 registry/install/cache adapters and 26 image decodes pass (#105); native libpng interlace warnings recorded on every runtime. No live theme replacement or browser rendering acceptance.",
+    "alternate_emoticons": "Private PHP 8.2–8.5 FPM install, cold and warm theme resolution and GD decode passed for all 26 images (#105). Earlier CLI runs reported native libpng interlace warnings. No shared theme replacement or visual acceptance.",
     "amazon_affiliate_sales": "Installed PHP8.2 FPM and native CLI CMS/Tempcode checks on PHP8.2–8.5 pass (#106). Amazon client script/provider availability not tested; fixture affiliate ID only. Installation not repeated on all four FPM configurations.",
     "analysr": "Corrected cache tuples and disabled cached PHP class instantiation (#107). 44 native CLI CMS/Tempcode fixture cases PHP8.2–8.5 plus installed PHP8.2 FPM cases pass. Cache/HTTP fixture adapters; external Alexa availability and real-provider integration not exercised.",
     "antispam_question": "Site-customized question/probation example (#109), unchanged source. PHP8.2–8.5 isolated adapters and native CLI CMS/temporary-table SQL checks pass; installed PHP8.2 FPM absent-question and adapted SQL checks pass. No live join/configured probation policy or PHP8.3–8.5 FPM deployment claim.",
