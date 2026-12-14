@@ -40,3 +40,9 @@ The owner excluded `addon_publish` from future Extended catalogues (Core #104 an
 The audit selection contains 103 addons, 14 exclusions and one separate deferral (#129). Against pinned Core c903de81 the offline PHP 8.5 build produced 103 TARs with 4,766 payloads matching source. The PHP builder skips the registry during enumeration and rejects explicit and mixed requests. The reviewed builder rejects attempts to put it back into the selection. Five policy tests passed per runtime on PHP 8.2–8.5. Six selection, seven pilot and seven canonical tests passed separately.
 
 Keep published alpha.108 and its signatures intact. Promote the selection with the next consolidated publication, then verify both pilots and canonical membership before reporting the removal as live. Existing installs, third-party feeds and historical packages remain untouched.
+
+## Cloudinary, 2026-12-14
+
+The owner requested removal if the service could not be verified without an account. Even in test mode the addon needs a configured cloud name, API key and API secret. The actual transfer requires a provider response. Exclude cloudinary from the next maintained catalogue and both addon builders. Retain the historical source, packages and existing site data. The private disabled-hook check is not service acceptance.
+
+The next selection contains 102 addons, 4,752 payloads, 15 exclusions and one deferral. The full PHP 8.5 offline build matched the corrected Core payloads. Better Mail is included with the two [installed SMTP fixes](https://github.com/jlverhagen/composrcms-v10-extended/blob/81753f0441e6b0869c183c0bf0f66a0f7fcac5f1/docs/extended/php-w15-better-mail-cloudinary-2026-12-14.md). The five builder policy checks passed per version on PHP 8.2–8.5. Verify the new selection on both pilots and canonical feed after consolidated publication. Published alpha.108 remains unchanged.

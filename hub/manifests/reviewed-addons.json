@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "c903de81299e7886d6f4594c560c679172d4e303",
+  "reviewed_core_commit": "81753f0441e6b0869c183c0bf0f66a0f7fcac5f1",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/c903de81299e7886d6f4594c560c679172d4e303/docs/extended/php-w15-resume-2026-12-06.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/81753f0441e6b0869c183c0bf0f66a0f7fcac5f1/docs/extended/php-w15-resume-2026-12-06.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -23,7 +23,8 @@
     "user_sync",
     "weather",
     "workflows",
-    "addon_publish"
+    "addon_publish",
+    "cloudinary"
   ],
   "addons": [
     {
@@ -101,10 +102,6 @@
     {
       "id": "classified_ads",
       "name": "Classified Ads (incomplete demo)"
-    },
-    {
-      "id": "cloudinary",
-      "name": "Cloudinary"
     },
     {
       "id": "columns",
@@ -536,6 +533,7 @@
     "composer": "Warning: full installation overwrote a synthetic composer.json and uninstall removed later edits on all four PHP versions. Avoid these operations on Composer-managed sites pending Core #254. Private FPM startup passed with missing and synthetic loaders (#255). No real dependency or generated autoloader acceptance.",
     "trickstr": "Private installed chat hook tested with lazy MySQLi connections. Shared-site retest of the published hook remains open in Core #83.",
     "user_simple_csv_sync": "Private installed CSV imports and exports used temporary member tables and local files. Manual import authorization remains open in Core #84.",
-    "webdav": "Guest OPTIONS and private CMS root listings passed. Writes and locks used synthetic storage. External clients, rewrites and real login remain unverified. See Core #96."
+    "webdav": "Guest OPTIONS and private CMS root listings passed. Writes and locks used synthetic storage. External clients, rewrites and real login remain unverified. See Core #96.",
+    "better_mail": "Installed private PHP 8.2–8.5 SMTP tests passed after fixing the attachment EOF buffer and missing member ID checks. Loopback only. No real delivery, TLS or provider authentication. Core #91."
   }
 }
