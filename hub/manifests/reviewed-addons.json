@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "52dff5acfe1a51a9cd29108b2d53477c58c6600e",
+  "reviewed_core_commit": "0e1df14f10a40d03c2965594e6f529ef51d5e43c",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/52dff5acfe1a51a9cd29108b2d53477c58c6600e/docs/extended/php-w15-resume-2026-12-06.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/0e1df14f10a40d03c2965594e6f529ef51d5e43c/docs/extended/php-w15-resume-2026-12-06.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -435,8 +435,8 @@
   ],
   "known_limitations": {
     "facebook_support": "Legacy provider/API availability and live OAuth remain unverified.",
-    "gallery_syndication": "Legacy YouTube provider is documented as nonfunctional; Vimeo HTTP transport follow-up #92 remains.",
-    "image_syndication": "Object-initialization mitigation included; HTTP provider transport follow-up #94 remains.",
+    "gallery_syndication": "Corrected parent lookup passed private PHP 8.2–8.5 checks. No live publishing. Legacy YouTube provider is documented as nonfunctional; Vimeo HTTP transport follow-up #92 remains.",
+    "image_syndication": "Private upload controls and response parsing passed without live Photobucket. Object-initialization mitigation included; HTTP provider transport follow-up #94 remains.",
     "multi_domain_login": "Security follow-up #89 remains separate from PHP compatibility.",
     "testing_platform": "Selected installed SimpleTest suites and queue checks passed. The full legacy suite can modify installations and requires development dependencies.",
     "theme_debug": "Read-only analyser tested; permission-changing actions are not approved (#75).",
