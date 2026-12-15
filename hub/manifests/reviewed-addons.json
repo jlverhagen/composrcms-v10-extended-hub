@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "0e1df14f10a40d03c2965594e6f529ef51d5e43c",
+  "reviewed_core_commit": "0a6a5c7d34ea62aadc9ba8e8247d53734c8c2d5a",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/0e1df14f10a40d03c2965594e6f529ef51d5e43c/docs/extended/php-w15-resume-2026-12-06.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/0a6a5c7d34ea62aadc9ba8e8247d53734c8c2d5a/docs/extended/php-w15-resume-2026-12-06.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -531,6 +531,8 @@
     "user_simple_csv_sync": "Private installed CSV imports and exports used temporary member tables and local files. Manual import authorization remains open in Core #84.",
     "webdav": "Guest OPTIONS and private CMS root listings passed. Writes and locks used synthetic storage. External clients, rewrites and real login remain unverified. See Core #96.",
     "better_mail": "Installed private PHP 8.2–8.5 SMTP tests passed after fixing the attachment EOF buffer and missing member ID checks. Loopback only. No real delivery, TLS or provider authentication. Core #91.",
-    "free_article_import": "Private PHP 8.2–8.5 FPM imports, cached provider fixtures, duplicate suppression and invalid inputs passed. No live provider or scraping acceptance."
+    "free_article_import": "Private PHP 8.2–8.5 FPM imports, cached provider fixtures, duplicate suppression and invalid inputs passed. No live provider or scraping acceptance.",
+    "sortable_tables": "Blank CSV row fix passed installed PHP 8.2–8.5 checks with CSV and database rendering. Browser sorting was not repeated.",
+    "locations_catalogues": "Private location searches passed. No live geocoding. Transport issue #85 remains open."
   }
 }
