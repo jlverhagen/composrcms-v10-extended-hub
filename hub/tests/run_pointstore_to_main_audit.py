@@ -55,12 +55,20 @@ def main():
             (output / (mode + '.stderr')).write_text(run.stderr)
             assert run.returncode != 0 and not run.stderr, (run.stdout, run.stderr)
             failures = json.loads(run.stdout)['failures']
-            assert len(failures) == (2 if mode == 'original' else 1), failures
+            # Historical callbacks also fulfilled every non-completed status.
+            skipped = [f for f in failures if f['case'].startswith('skip ')]
+            assert [f['case'] for f in skipped] == [
+                'skip ' + status for status in ('Pending', 'Cancelled', 'SCancelled', 'Refunded', 'Failed', '')
+            ], skipped
+            expected_key = 'c_mail_subject' if mode == 'original' else 'cp_mail_body'
+            assert all(expected_key in f['error'] for f in skipped), skipped
+            mail_failures = [f for f in failures if f not in skipped]
+            assert len(mail_failures) == (2 if mode == 'original' else 1), failures
             key = 'c_mail_subject' if mode == 'original' else 'cp_mail_body'
-            assert all(key in f['error'] and f['case'].startswith('custom fulfillment mail') for f in failures), failures
+            assert all(key in f['error'] and f['case'].startswith('custom fulfillment mail') for f in mail_failures), failures
             result['baseline_modes'].append({'mode': mode, 'failures': failures})
     changed = [path for path in files if (core / path).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path])]
-    assert changed == [target], changed
+    assert changed == [target, 'sources_custom/hooks/systems/ecommerce/permission.php'], changed
     result['changed_payloads'] = changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe, core / 'sources/ecommerce.php']
     for path in php_files:
