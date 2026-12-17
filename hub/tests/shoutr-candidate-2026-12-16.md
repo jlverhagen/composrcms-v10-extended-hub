@@ -20,3 +20,18 @@ Chrome loaded the private PHP 8.2 CMS page through a temporary loopback adapter.
 - The test tab, private listener and workers were stopped. No shared deployment changed.
 
 The test covered browser receipt, preference persistence and multi-room behavior. It did not measure animation frames, run a screen reader, submit by clicking in Chrome, or exercise the ordinary-member polling endpoint. Verify the next signed package and catalogue before closing Core #204.
+
+## Ordinary-member polling
+
+With the candidate payloads installed in private Core alpha.33 copies, a synthetic ordinary CNS member and a separate synthetic administrator used private FastCGI sockets. No HTTP listener was needed. Database and mail isolation checks ran before the fixture changed site state. Each copy began closed and was restored to closed in a finally block.
+
+The member was confirmed to be neither a guest nor a super-admin and to have access to room 1 only. Requests used the native site/messages.php endpoint with action=new, no_reenter_message=1 and event_id=-1. The initial closed response had no chat rows. On each open private copy, the member read the allowed room, saw no rows for room 2, and received no replay at the latest cursor. A separate administrator submitted a unique plain-text message using the installed Shoutr block. The member received that message exactly once, with a larger ID. A subsequent poll was empty. Room 2 remained empty at cursor zero. After restoration the endpoint returned the original closed response.
+
+| PHP | Allowed history rows | Initial cursor | New cursor | Excluded room rows | Closed state restored |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 8.2.36 | 11 | 14 | 18 | 0 | Yes |
+| 8.3.37 | 9 | 12 | 14 | 0 | Yes |
+| 8.4.28 | 9 | 12 | 14 | 0 | Yes |
+| 8.5.13 | 9 | 12 | 14 | 0 | Yes |
+
+All workers stopped with no new PHP diagnostics. The shared installation was unchanged. The test used the staged files. Published package replay is tracked separately.
