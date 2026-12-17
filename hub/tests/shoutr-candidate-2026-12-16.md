@@ -35,3 +35,9 @@ The member was confirmed to be neither a guest nor a super-admin and to have acc
 | 8.5.13 | 9 | 12 | 14 | 0 | Yes |
 
 All workers stopped with no new PHP diagnostics. The shared installation was unchanged. The test used the staged files. Published package replay is tracked separately.
+
+## Final staged catalogue and native installation
+
+Hub revision 9de48a431efd8923d5f9a02c9ae9f86db4623d42 used the same Core pin and local placeholder tag. All four PHP versions rebuilt and verified 101 packages containing 4,690 payloads each. The updated limitation note changed build-info.json and SHA256SUMS only. The common SHA256SUMS digest for these builds was `0dbabc6d964ed7cbcb9b4a8f494f638f9076fe9ac26330fcb927869b9dadac35`. The Shoutr archive matched the earlier seven-file candidate.
+
+The native installer consumed this unsigned Shoutr archive on four separate fresh Core alpha.33 quick installs. PHP 8.2.36, 8.3.37, 8.4.28 and 8.5.13 each passed install, first render and repeat render with limits 0, 1 and 5 and the shoutbox helper. All 28 installed payload comparisons passed after the repeat runs. No workers or nonempty PHP logs remained in these four copies. This does not attest to a public signature.
