@@ -6,4 +6,17 @@ The private Hub runner used the revised PHP fixture and candidate files over the
 
 After pushing Core, all seven file blob IDs and the probe matched the pinned GitHub revision. A second build used the revision timestamp 1797475388 and the unchanged Hub publisher. All four local unsigned archives contained exactly the expected seven payloads plus addon metadata. Each payload matched its input byte for byte. The common SHA-256 of shoutr-10.x.tar was `1dead7535f5b448cfe1e33d685dccd3d9421b803807d974050e414b6a92a9e4c`.
 
-This is a single-addon candidate check. Run the full catalogue validation before publication. Verify the signed catalogue and replay the published archive on a private installation before closing #204.
+## Integrated catalogue and Chrome replay
+
+Checked out Core 638698c76a8efe2764777db632c9513f4fd58ae9 and Hub 9393ee961fdcf51a5a896838510bc093888fc681 into private test directories. Used the Core commit time for the source files and catalogue timestamp. The tag addons-2026.12.1-alpha.113 was a local placeholder. No release or signature was created.
+
+Each PHP version built 101 reviewed packages and verified the 4,690 payload files byte for byte. All four sets produced SHA256SUMS digest `9ed5883e35dcc555a9a82de5440006c41e61308440af0d56344e28c2797388a2`. The independent Hub Shoutr audit passed again on each checkout runtime and its TAR matched the catalogue package in each case.
+
+Chrome loaded the private PHP 8.2 CMS page through a temporary loopback adapter. The adapter served the rendered index.php HTML, CMS JavaScript and native site/messages.php responses with local URLs. Two synthetic administrator sessions were used. The sender submitted through FastCGI using the page's hidden fields and the receiving browser ran the CMS scripts. A preliminary direct POST without the hidden form fields returned HTTP 500 and did not advance either cursor. Use the generated form for replay.
+
+- The three checkboxes started off. Selecting the first selected both room 1 controls, leaving room 2 off. Reload retained that choice.
+- Room 1 received the new text in both status regions. Room 2 stayed blank. Clearing the duplicate control cleared both copies.
+- With motion off, room 2 received its own text while both room 1 regions retained their original text. Later empty polls used cursors 14 and 15 with no replay. No Chrome console errors were observed.
+- The test tab, private listener and workers were stopped. No shared deployment changed.
+
+The test covered browser receipt, preference persistence and multi-room behavior. It did not measure animation frames, run a screen reader, submit by clicking in Chrome, or exercise the ordinary-member polling endpoint. Verify the next signed package and catalogue before closing Core #204.
