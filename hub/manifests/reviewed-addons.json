@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "e6e4b0a0f730023670fc34a537f2944f65e28fe1",
+  "reviewed_core_commit": "746757ff6639f00ae111d7ab5cf6ce948998591a",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/e6e4b0a0f730023670fc34a537f2944f65e28fe1/docs/extended/shoutr-live-regions-2026-12-17.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/746757ff6639f00ae111d7ab5cf6ce948998591a/docs/extended/shoutr-browser-session-2026-12-17.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
