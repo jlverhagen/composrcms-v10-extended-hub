@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "2a9189a2380a68b1378fd0ee455f18b886b5205f",
+  "reviewed_core_commit": "638698c76a8efe2764777db632c9513f4fd58ae9",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2a9189a2380a68b1378fd0ee455f18b886b5205f/docs/extended/functional-followups-2026-12-16.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/638698c76a8efe2764777db632c9513f4fd58ae9/docs/extended/shoutr-full-page-2026-12-16.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -503,7 +503,7 @@
     "referrals": "Actual addon config/registry/hooks/admin/report/award helpers, native disposable INI parsing, selected Core notification parent declarations/override replacement helper; all DB/forum/cookie/notification/language/URL/form/Tempcode/CSV services captured. Stock signup/eCommerce transforms syntax-checked, not workflow executed. No real SQL/registration/payment/points/mail/CMS/install/FPM/browser/CSV quoting/security/privacy/report-count/qualification correctness acceptance. Counts/SQL/lifecycle review Core #198; retained.",
     "remote_content_grabber": "Actual addon source with captured HTTP/database/permission/sync services and native owned disposable file operations. Nullable content normalized. No actual network/SQL/CMS/install/FPM/browser/provider/security, safe dry-run or migration acceptance. testing_mode still writes files; filename/download/rewrite lifecycle review Core #200; retained as developer utility.",
     "reported_content": "Actual report module/registry/config and extracted Core composite-ID helper with captured database/forum/content-detail/language/URL/Tempcode/form/CAPTCHA/post/cache services; template/language contracts static/native INI only. No actual reports/SQL/posts/unvalidation/install/uninstall/CMS/FPM/browser/moderation authorization/privacy/security or full lifecycle acceptance. Defined author fallback, missing forum/content guards and reporting dependency corrected. Session thresholds/permission bypass/title-key topic matching/database guess remain Core #202; retained.",
-    "shoutr": "Polling and reduced-motion changes have synthetic client coverage. Multi-room behavior, browser and chat integration remain under review (#204).",
+    "shoutr": "Multi-room rendering and submissions passed private full-page PHP 8.2-8.5 checks. Motion is opt-in. Full-page browser interaction, ordinary-member polling and signed package replay remain open (#204).",
     "show_group_avatars": "Actual registry/miniblock and token-extracted Core escape_html/url_is_local/static_evaluate_tempcode. Database/forum/charset/language/hook-factory/member-box services are captured fixtures; SQL not executed and tooltip Tempcode is synthetic. Conversr dependency/unsupported-context guard added; parameter comment corrected. No actual users/groups/member privacy/access/profile hooks/native CMS/Tempcode compiler/install/FPM/browser/JavaScript/security/performance acceptance. Existing null-label/URL policy/raw limits preserved; review Core #206; retained.",
     "simplified_emails": "Unchanged registry/HTML/plain templates. Actual Core Tempcode/compiler/symbol functions and selected Core string helpers execute with named language/charset/config/locale/loader/PCRE services; no full CMS bootstrap. Synthetic trusted content and CSS/caller substitution only. No actual mail_wrap/Comcode/CSS pipeline/cache/theme discovery/SMTP/queue/delivery/install/FPM/browser/mail-client/security/full email integration acceptance. Remaining CSS/font/branding documentation and client/accessibility verification Core #208; retained.",
     "static_export": "Actual registry/menu/helper/minimodule source in fixture namespace; entry exit replaced with fixture exception and regex callback names routed by fixture dispatcher. Native regex/string/date and owned source-file metadata only; configuration/session/HTTP/SQL/sitemap/TAR/headers/temp writes/deletes/extraction/UI captured. Generated PHP syntax checked, not mail executed. Missing records/files/download field/optional dates/null HTTP guarded; hard staff_messaging dependency declared. No real CMS/FPM/browser/export/extraction/site changes/guest privacy/path/mail/security/full deployment acceptance. Existing settings/auto-open and exceptional session gap remain Core #210; retained.",

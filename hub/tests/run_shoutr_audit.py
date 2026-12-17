@@ -56,10 +56,12 @@ def main():
             raise AssertionError('Historical negative max did not reproduce nontermination')
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
     assert changed == [
+        registry,
         'themes/default/javascript_custom/shake.js',
         'themes/default/javascript_custom/shoutbox.js',
         'themes/default/javascript_custom/text_ghosts.js',
         'sources_custom/blocks/side_shoutbox.php',
+        'themes/default/templates_custom/BLOCK_SIDE_SHOUTBOX.tpl',
     ], changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
