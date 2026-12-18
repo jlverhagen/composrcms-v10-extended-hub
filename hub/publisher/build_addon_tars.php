@@ -3,7 +3,7 @@
  * Offline counterpart to the homesite's build_addons minimodule.
  *
  * Usage: php build_addon_tars.php CORE_CHECKOUT OUTPUT_DIRECTORY [ADDON_ID ...]
- * SOURCE_DATE_EPOCH sets all member timestamps (default 0 for standalone builds).
+ * SOURCE_DATE_EPOCH sets all member timestamps (default Core commit time, or 0 without Git metadata).
  * Run against a trusted, clean Composr source checkout. Registry hooks are PHP code.
  */
 
@@ -83,9 +83,23 @@ foreach (array('global3', 'zones', 'version', 'version2', 'addons', 'addons2', '
     require_code($module);
 }
 
-// The reviewed builder supplies the Core commit time. Direct exports may lack Git.
+// Direct audits of the same checkout must match build_reviewed_addons.py.
+// A standalone source snapshot without Git metadata has a stable zero fallback.
 $epoch = getenv('SOURCE_DATE_EPOCH');
-if ($epoch === false) {
+if ($epoch === false && file_exists($source . '/.git')) {
+    $git = proc_open(['git', '-C', $source, 'show', '-s', '--format=%ct', 'HEAD'],
+        [1 => ['pipe', 'w']], $pipes);
+    if (!is_resource($git)) {
+        fwrite(STDERR, "Cannot read Core commit time. Set SOURCE_DATE_EPOCH explicitly.\n");
+        exit(2);
+    }
+    $epoch = trim(stream_get_contents($pipes[1]));
+    fclose($pipes[1]);
+    if (proc_close($git) !== 0) {
+        fwrite(STDERR, "Cannot read Core commit time. Set SOURCE_DATE_EPOCH explicitly.\n");
+        exit(2);
+    }
+} elseif ($epoch === false) {
     $epoch = '0';
 }
 if (!preg_match('/\A[0-9]{1,10}\z/', $epoch) || (int) $epoch > 077777777777) {
