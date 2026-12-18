@@ -44,7 +44,11 @@ def main():
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
-        run, old = run_probe(probe, baseline, Path(temp) / 'scratch')
+        # Preserve the nine original failures against the pre-fix payload.
+        old_probe = Path(temp) / probe.name
+        old_probe.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show',
+            'c847212128362747bdbf5cc858f3866f4584af9f:docs/extended/probes/' + probe.name]))
+        run, old = run_probe(old_probe, baseline, Path(temp) / 'scratch')
         (output / 'baseline.stdout').write_text(run.stdout)
         assert run.returncode != 0 and len(old['failures']) == 9, old
         assert all(f['case'].startswith(('registry ', 'context guard ')) for f in old['failures']), old

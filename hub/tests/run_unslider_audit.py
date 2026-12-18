@@ -24,7 +24,7 @@ def main():
     assert len(files) == len(set(files)) == 17
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
-    historical = 'ab9cf3e1c589fb240716c4336ab534c0901c8d3d'
+    historical = '2d3426e1aa2cb05af26c46728b271183cb908d56'
     for path in files:
         assert (core / path).is_file() and not (core / path).is_symlink()
         assert (core / path).read_bytes() == subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]), path
@@ -36,7 +36,8 @@ def main():
     result = json.loads(run.stdout)
     assert not result['failures'], result
     rows = result.pop('render_cases')
-    assert len(rows) == 66
+    # Empty page lists return empty Tempcode in the six omitted combinations.
+    assert len(rows) == 60
     row_path = output / 'block-parameters.json'
     row_path.write_text(json.dumps(rows, indent=2)+'\n')
     template_probe = core / 'docs/extended/probes/unslider-tempcode.php'
@@ -45,7 +46,7 @@ def main():
     (output / 'tempcode.stderr').write_text(run.stderr)
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
     native = json.loads(run.stdout)
-    assert not native['failures'] and native['cases'] == 66, native
+    assert not native['failures'] and native['cases'] == 60, native
     result['native_tempcode'] = native
     images = [core / p for p in files if p.endswith('.jpg')]
     assert len(images) == 4
