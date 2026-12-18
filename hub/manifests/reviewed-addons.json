@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "2d3426e1aa2cb05af26c46728b271183cb908d56",
+  "reviewed_core_commit": "857b41a0e953bdaaf9ef6d0a1a1114a5399a3315",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2d3426e1aa2cb05af26c46728b271183cb908d56/docs/extended/unslider-229.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/857b41a0e953bdaaf9ef6d0a1a1114a5399a3315/docs/extended/unslider-229.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
