@@ -473,6 +473,25 @@ jobs:
           if-no-files-found: error
           retention-days: 5
 
+  reproducible-tar:
+    if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
+    needs: audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w15-mediaelement-*
+          path: matrix
+      - name: Compare actual MediaElement packages across fresh PHP jobs
+        run: |
+          set -euo pipefail
+          for php in 8.2 8.3 8.4 8.5; do
+            package="matrix/w15-mediaelement-$php/package/mediaelement-10.x.tar"
+            test -s "$package"
+            sha256sum "$package"
+            cmp matrix/w15-mediaelement-8.2/package/mediaelement-10.x.tar "$package"
+          done
+
   publication-inputs:
     runs-on: ubuntu-latest
     permissions:
@@ -502,7 +521,7 @@ jobs:
 
   publish-reviewed:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.publication-inputs.outputs.changed == 'true'
-    needs: [audit, publication-inputs]
+    needs: [audit, publication-inputs, reproducible-tar]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -534,16 +553,6 @@ jobs:
           set -euo pipefail
           tag="addons-$(date -u +%Y.%m).1-alpha.$RUN_NUMBER"
           echo "ADDON_TAG=$tag" >> "$GITHUB_ENV"
-          python3 - <<'PYTHON'
-          import os, subprocess
-          from pathlib import Path
-          stamp = int(subprocess.check_output(['git', '-C', 'core', 'show', '-s', '--format=%ct', 'HEAD'], text=True))
-          for name in subprocess.check_output(['git', '-C', 'core', 'ls-files', '-z']).split(b'\0'):
-              if name:
-                  path = Path('core') / os.fsdecode(name)
-                  if path.is_file() and not path.is_symlink():
-                      os.utime(path, (stamp, stamp))
-          PYTHON
           docker build --pull --build-arg PHP_MINOR=8.2 --tag addon-publisher --file hub/tests/php-components.Dockerfile hub/tests
           docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint addon-publisher \
             python3 hub/publisher/build_reviewed_addons.py --core core --output packages --tag "$tag" --source-id extended-hub
