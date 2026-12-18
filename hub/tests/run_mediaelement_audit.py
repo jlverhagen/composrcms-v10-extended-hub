@@ -95,6 +95,8 @@ def main():
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(
         ['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
+    if 'SOURCE_DATE_EPOCH' in os.environ:
+        snapshot_mtime = int(os.environ['SOURCE_DATE_EPOCH'])
     registry = core / 'sources_custom/hooks/systems/addon_registry/mediaelement.php'
     files = re.findall(r"'([^']+)'", registry.read_text().split('function get_file_list()')[1])
     assert len(files) == len(set(files)) == 15
@@ -138,8 +140,7 @@ def main():
 
     tars = output / 'package'
     tars.mkdir()
-    run = subprocess.run(['php', str(publisher / 'build_addon_tars.php'), str(core), str(tars), 'mediaelement'],
-                         env=dict(os.environ, SOURCE_DATE_EPOCH=str(snapshot_mtime)), text=True, capture_output=True)
+    run = subprocess.run(['php', str(publisher / 'build_addon_tars.php'), str(core), str(tars), 'mediaelement'], text=True, capture_output=True)
     (output / 'package.stdout').write_text(run.stdout)
     (output / 'package.stderr').write_text(run.stderr)
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
