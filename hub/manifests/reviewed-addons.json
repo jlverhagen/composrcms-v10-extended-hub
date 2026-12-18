@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "c847212128362747bdbf5cc858f3866f4584af9f",
+  "reviewed_core_commit": "2d3426e1aa2cb05af26c46728b271183cb908d56",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/c847212128362747bdbf5cc858f3866f4584af9f/docs/extended/shoutr-provider-contracts-2026-12-17.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/2d3426e1aa2cb05af26c46728b271183cb908d56/docs/extended/unslider-229.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
