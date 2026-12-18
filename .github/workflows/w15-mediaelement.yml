@@ -68,6 +68,7 @@ on:
       - 'hub/tests/php-components.Dockerfile'
       - 'hub/manifests/reviewed-addons.json'
       - 'hub/tests/test_reviewed_addons.py'
+      - 'hub/tests/test_publication_inputs.py'
       - 'hub/tests/test_browser_php.py'
       - 'hub/tests/test_pilot_catalogue_sync.py'
       - 'hub/tests/test_performance_compile_scope.py'
@@ -472,9 +473,36 @@ jobs:
           if-no-files-found: error
           retention-days: 5
 
+  publication-inputs:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      changed: ${{ steps.compare.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 hub/tests/test_publication_inputs.py
+      # Compare the whole push, even when it contains several commits.
+      - uses: actions/checkout@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          ref: ${{ github.event.before }}
+          path: previous
+          sparse-checkout: hub/manifests
+          persist-credentials: false
+      - name: Compare reviewed Core pin and selected addon IDs
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        id: compare
+        run: |
+          python3 hub/publisher/publication_inputs.py \
+            previous/hub/manifests/reviewed-addons.json \
+            hub/manifests/reviewed-addons.json >> "$GITHUB_OUTPUT"
+
   publish-reviewed:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: audit
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.publication-inputs.outputs.changed == 'true'
+    needs: [audit, publication-inputs]
     runs-on: ubuntu-latest
     permissions:
       contents: write
