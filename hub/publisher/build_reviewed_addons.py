@@ -6,6 +6,7 @@ replacement for a trusted signed catalogue.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import time
@@ -57,8 +58,14 @@ def build_reviewed(core, output, selection_path, tag, source_id, php='php', requ
     if output.exists() and any(output.iterdir()):
         raise ValueError('Output directory must be empty')
     output.mkdir(parents=True, exist_ok=True)
+    commit = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
+    epoch = os.environ.get('SOURCE_DATE_EPOCH')
+    if epoch is None:
+        epoch = subprocess.check_output(
+            ['git', '-C', str(core), 'show', '-s', '--format=%ct', commit], text=True).strip()
     subprocess.run([php, str(Path(__file__).with_name('build_addon_tars.php')),
-                    str(core), str(output), *[entry['id'] for entry in entries]], check=True)
+                    str(core), str(output), *[entry['id'] for entry in entries]],
+                   env=dict(os.environ, SOURCE_DATE_EPOCH=epoch), check=True)
     expected = {entry['id'] + '-10.x.tar' for entry in entries}
     if {p.name for p in output.glob('*.tar')} != expected:
         raise ValueError('Built archive selection differs from reviewed selection')
@@ -90,11 +97,10 @@ def build_reviewed(core, output, selection_path, tag, source_id, php='php', requ
     source_path.write_text(json.dumps(source, indent=2) + '\n')
     catalogue = build(source_path, output, now=issued)
     (output / 'catalogue.json').write_bytes(encode_catalogue(catalogue))
-    commit = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     (output / 'build-info.json').write_text(json.dumps({
         'core_commit': commit, 'reviewed_core_commit': selection['reviewed_core_commit'],
         'addon_ids': [entry['id'] for entry in entries], 'tag': tag,
-        'catalogue_source_id': source_id, 'catalogue_signed': False,
+        'tar_mtime_epoch': int(epoch), 'catalogue_source_id': source_id, 'catalogue_signed': False,
         'compatibility_evidence': selection['evidence'],
         'known_limitations': selection.get('known_limitations', {}),
     }, indent=2) + '\n')
