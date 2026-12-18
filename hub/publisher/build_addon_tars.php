@@ -3,6 +3,7 @@
  * Offline counterpart to the homesite's build_addons minimodule.
  *
  * Usage: php build_addon_tars.php CORE_CHECKOUT OUTPUT_DIRECTORY [ADDON_ID ...]
+ * SOURCE_DATE_EPOCH sets all member timestamps (default 0 for standalone builds).
  * Run against a trusted, clean Composr source checkout. Registry hooks are PHP code.
  */
 
@@ -82,8 +83,68 @@ foreach (array('global3', 'zones', 'version', 'version2', 'addons', 'addons2', '
     require_code($module);
 }
 
-// The offline builder fixes generated metadata time so repeated builds of the
-// same source tree are stable. Do not silently use an older create_addon API.
+// The reviewed builder supplies the Core commit time. Direct exports may lack Git.
+$epoch = getenv('SOURCE_DATE_EPOCH');
+if ($epoch === false) {
+    $epoch = '0';
+}
+if (!preg_match('/\A[0-9]{1,10}\z/', $epoch) || (int) $epoch > 077777777777) {
+    fwrite(STDERR, "Invalid SOURCE_DATE_EPOCH for a USTAR timestamp.\n");
+    exit(2);
+}
+$epoch = (int) $epoch;
+
+// Core takes UID/GID from sources/global.php and .editfrom times directly from
+// disk. Canonicalise only our private, uncompressed Core output before rename.
+// Verify each original checksum before replacing it. Never rewrite payload blocks.
+function canonicalise_addon_tar(string $path, int $epoch): void
+{
+    $stream = fopen($path, 'r+b');
+    if ($stream === false) {
+        throw new RuntimeException('Cannot open staged archive.');
+    }
+    try {
+        $zero = str_repeat("\0", 512);
+        $offset = 0;
+        while (true) {
+            $header = fread($stream, 512);
+            if ($header === $zero) {
+                if ($offset === 0 || fread($stream, 512) !== $zero || fread($stream, 1) !== '') {
+                    throw new RuntimeException('Invalid Core TAR end marker.');
+                }
+                break;
+            }
+            if (strlen($header) !== 512 || substr($header, 257, 5) !== 'ustar'
+                || !in_array($header[156], ["\0", '0'], true)) {
+                throw new RuntimeException('Unexpected Core TAR header.');
+            }
+            $size = trim(substr($header, 124, 12));
+            $checksum = trim(substr($header, 148, 8));
+            $header = substr_replace($header, '        ', 148, 8);
+            if (!preg_match('/\A[0-7]+\z/', $size) || !preg_match('/\A[0-7]+\z/', $checksum)
+                || tar_crc($header) !== octdec($checksum)) {
+                throw new RuntimeException('Invalid Core TAR size or checksum.');
+            }
+            $header = substr_replace($header, str_repeat("0000000\0", 2), 108, 16);
+            $header = substr_replace($header, sprintf('%011o', $epoch) . chr(0), 136, 12);
+            $header = substr_replace($header, pack('a8', decoct(tar_crc($header)) . ' '), 148, 8);
+            if (fseek($stream, $offset) !== 0 || fwrite($stream, $header) !== 512) {
+                throw new RuntimeException('Failed to write Core TAR header.');
+            }
+            $offset += 512 + file_size_to_tar_block_size(octdec($size));
+            if (fseek($stream, $offset) !== 0) {
+                throw new RuntimeException('Failed to seek to next Core TAR header.');
+            }
+        }
+        if (!fflush($stream)) {
+            throw new RuntimeException('Failed to flush Core TAR headers.');
+        }
+    } finally {
+        fclose($stream);
+    }
+}
+
+// Do not silently use an older create_addon API.
 $export_parameters = (new ReflectionFunction('create_addon'))->getParameters();
 if (!isset($export_parameters[15]) || $export_parameters[15]->getName() !== 'metadata_mtime') {
     fwrite(STDERR, "Core create_addon lacks generated metadata timestamp support.\n");
@@ -134,9 +195,10 @@ foreach (array_unique($ids) as $id) {
             $filename, $files, $info['name'], implode(',', $info['incompatibilities']),
             implode(',', $info['dependencies']), $info['author'], $info['organisation'],
             $info['version'], $info['category'], implode("\n", $info['copyright_attribution']),
-            $info['licence'], $info['description'], $stage, null, $source, 0
+            $info['licence'], $info['description'], $stage, null, $source, $epoch
         );
         $archive = $output . '/' . $stage . '/' . $filename;
+        canonicalise_addon_tar($archive, $epoch);
         if (!chmod($archive, 0644) || !rename($archive, $output . '/' . $filename)) {
             throw new RuntimeException('Could not move the archive into the output directory.');
         }
