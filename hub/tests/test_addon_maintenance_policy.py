@@ -1,8 +1,9 @@
-"""Exercise publication selection with inert source adapters, not TAR generation."""
+"""Exercise publication selection with an inert registry and a small USTAR fixture."""
 import os
 from pathlib import Path
 import shutil
 import subprocess
+import tarfile
 import tempfile
 import unittest
 
@@ -37,6 +38,14 @@ class AddonMaintenancePolicyTests(unittest.TestCase):
         registry.mkdir(parents=True)
         for name in ('global3', 'zones', 'version', 'tar', 'addons'):
             (sources / (name + '.php')).write_text('<?php\n')
+        (sources / 'tar.php').write_text('''<?php
+function tar_crc($header) { return array_sum(unpack('C*', $header)); }
+function file_size_to_tar_block_size($size) { return intdiv($size + 511, 512) * 512; }
+''')
+        member = tarfile.TarInfo('payload.txt')
+        member.size, member.uid, member.gid, member.mtime = 7, 123, 456, 123456
+        self.fixture = self.source / 'fixture.tar'
+        self.fixture.write_bytes(member.tobuf(tarfile.USTAR_FORMAT) + b'fixture'.ljust(1536, b'\0'))
         (sources / 'version2.php').write_text('<?php function get_version_branch($v) { return "10.x"; }')
         (sources / 'addons2.php').write_text('''<?php
 file_put_contents(get_custom_file_base().'/source-loaded', 'yes');
@@ -50,7 +59,7 @@ function read_addon_info($id, ...$args) {
 function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
   $version, $category, $copyright, $licence, $description, $stage, $unused, $source, $metadata_mtime) {
     if ($metadata_mtime !== 0) throw new RuntimeException('Metadata timestamp was not fixed');
-    file_put_contents(get_custom_file_base().'/'.$stage.'/'.$filename, 'fixture');
+    copy($source.'/fixture.tar', get_custom_file_base().'/'.$stage.'/'.$filename);
 }
 ''')
         for name in ('fixture', EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC, EXCLUDED_WEATHER, EXCLUDED_WORKFLOWS, 'addon_publish', 'cloudinary', 'composr_homesite'):
@@ -58,8 +67,10 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
         (self.source / 'payload.txt').write_text('fixture')
 
     def run_builder(self, *ids):
+        env = os.environ.copy()
+        env.pop('SOURCE_DATE_EPOCH', None)
         return subprocess.run([PHP, '-d', 'error_reporting=-1', str(BUILDER),
-            str(self.source), str(self.output), *ids], capture_output=True, text=True, timeout=20)
+            str(self.source), str(self.output), *ids], capture_output=True, text=True, timeout=20, env=env)
 
     def test_explicit_excluded_request_stops_before_source_execution(self):
         for addon in (EXCLUDED, EXCLUDED_SPREADSHEET, EXCLUDED_NESTED_CSV, EXCLUDED_GIT_STATUS, EXCLUDED_PERFORMANCE_COMPILE, EXCLUDED_STRESS_TEST, EXCLUDED_TRANSCODER, EXCLUDED_TRANSIFEX, EXCLUDED_TWITTER_FEED, EXCLUDED_USER_SYNC, EXCLUDED_WEATHER, EXCLUDED_WORKFLOWS, 'addon_publish', 'cloudinary', 'composr_homesite'):
@@ -81,7 +92,10 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(result.stderr, '')
         self.assertEqual(result.stdout.strip(), 'fixture-10.x.tar')
-        self.assertEqual((self.output / 'fixture-10.x.tar').read_text(), 'fixture')
+        with tarfile.open(self.output / 'fixture-10.x.tar') as archive:
+            member = archive.getmember('payload.txt')
+            self.assertEqual((member.uid, member.gid, member.mtime), (0, 0, 0))
+            self.assertEqual(archive.extractfile(member).read(), b'fixture')
         self.assertFalse(any(EXCLUDED in p.name for p in self.output.iterdir()))
         self.assertFalse(any(EXCLUDED_SPREADSHEET in p.name for p in self.output.iterdir()))
         self.assertFalse(any(EXCLUDED_NESTED_CSV in p.name for p in self.output.iterdir()))
@@ -92,6 +106,15 @@ function create_addon($filename, $files, $name, $incompat, $deps, $author, $org,
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(result.stderr, '')
         self.assertTrue((self.output / 'fixture-10.x.tar').is_file())
+
+    def test_invalid_archive_is_never_published(self):
+        data = self.fixture.read_bytes()
+        for invalid in (b'fixture', b'X' + data[1:], data[:-512]):
+            self.fixture.write_bytes(invalid)
+            result = self.run_builder('fixture')
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertFalse((self.output / 'fixture-10.x.tar').exists())
+            self.assertFalse(list(self.output.glob('.addon-build-*')))
 
     def test_old_core_without_metadata_timestamp_is_rejected(self):
         path = self.source / 'sources/addons2.php'
