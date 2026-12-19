@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "4eefd797937546f2fa4caffd4d8aa377e7da8ff1",
+  "reviewed_core_commit": "cc1ad99111c25632727f5a743eed9e271ba4c4f6",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/4eefd797937546f2fa4caffd4d8aa377e7da8ff1/docs/extended/custom-ratings-140.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/cc1ad99111c25632727f5a743eed9e271ba4c4f6/docs/extended/search-65.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
