@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "28098d5d8f9b1856d4fbf9d1cace109b603ee345",
+  "reviewed_core_commit": "cf17a3b9c39635b39b0ce0cfa4fb31a58eb63999",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/28098d5d8f9b1856d4fbf9d1cace109b603ee345/docs/extended/health-check-161.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/cf17a3b9c39635b39b0ce0cfa4fb31a58eb63999/docs/extended/upgrade-9.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
