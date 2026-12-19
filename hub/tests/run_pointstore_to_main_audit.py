@@ -7,7 +7,6 @@ from pathlib import Path
 import re
 import subprocess
 import tarfile
-import shutil
 import tempfile
 
 
@@ -35,22 +34,29 @@ def main():
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
     result = json.loads(run.stdout)
     assert not result['failures'], result['failures']
+    assert result['cases'] >= 292 and result['checks'] >= 5529, result
     result['baseline_modes'] = []
+    # Reproduce the historical failures with the exact probe and support
+    # files from the last reviewed release. The current probe above also
+    # needs the pricing, permissions, wizard and PayPal implementation.
+    fixture = '857b41a0e953bdaaf9ef6d0a1a1114a5399a3315'
+    result['baseline_fixture'] = fixture
     historical = '575dca9f5fdcd632c97fc2edea8b8becc8d9e669'
     target = 'sources_custom/hooks/systems/ecommerce/custom.php'
     original = subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + target], text=True)
     for mode in ('original', 'query_only'):
         with tempfile.TemporaryDirectory(prefix='pointstore-baseline-') as temp:
             baseline = Path(temp)
-            for path in files + ['sources/ecommerce.php']:
+            baseline_probe = baseline / probe.relative_to(core)
+            for path in files + ['sources/ecommerce.php', probe.relative_to(core).as_posix()]:
                 dest = baseline / path
                 dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(core / path, dest)
+                dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', fixture + ':' + path]))
             text = original
             if mode == 'query_only':
                 text = text.replace("array('id', 'c_title', 'c_cost')", "array('id', 'c_title', 'c_cost', 'c_mail_subject', 'c_mail_body')")
             (baseline / target).write_text(text)
-            run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(baseline)], text=True, capture_output=True)
+            run = subprocess.run(['php', '-d', 'display_errors=stderr', str(baseline_probe), str(baseline)], text=True, capture_output=True)
             (output / (mode + '.stdout')).write_text(run.stdout)
             (output / (mode + '.stderr')).write_text(run.stderr)
             assert run.returncode != 0 and not run.stderr, (run.stdout, run.stderr)
@@ -68,7 +74,7 @@ def main():
             assert all(key in f['error'] and f['case'].startswith('custom fulfillment mail') for f in mail_failures), failures
             result['baseline_modes'].append({'mode': mode, 'failures': failures})
     changed = [path for path in files if (core / path).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path])]
-    assert changed == [target, 'sources_custom/hooks/systems/ecommerce/permission.php'], changed
+    assert changed == [registry.relative_to(core).as_posix(), target, 'sources_custom/hooks/systems/ecommerce/permission.php'], changed
     result['changed_payloads'] = changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe, core / 'sources/ecommerce.php']
     for path in php_files:
