@@ -31,6 +31,7 @@ on:
       - 'hub/tests/run_pagination_protection_audit.py'
       - 'hub/tests/run_password_censor_audit.py'
       - 'hub/tests/run_pdf_viewer_audit.py'
+      - 'hub/tests/run_health_check_audit.py'
       - 'hub/tests/run_pointstore_to_main_audit.py'
       - 'hub/tests/run_psds_audit.py'
       - 'hub/tests/run_purrrr_audit.py'
@@ -226,6 +227,13 @@ jobs:
             --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
             --workdir /checkpoint w15-php \
             python3 hub/tests/run_pdf_viewer_audit.py --core core --output results/${{ matrix.php }}/pdf-viewer
+      - name: Run Health Check offline diagnostics and package checks
+        if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" \
+            --workdir /checkpoint w15-php \
+            python3 hub/tests/run_health_check_audit.py --core core --hub-commit "$GITHUB_SHA" --output results/${{ matrix.php }}/health-check
       - name: Run Point Store eCommerce compatibility and package checks
         if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
@@ -490,6 +498,8 @@ jobs:
             test -s "$package"
             sha256sum "$package"
             cmp matrix/w15-mediaelement-8.2/package/mediaelement-10.x.tar "$package"
+            cmp matrix/w15-mediaelement-8.2/health-check/package/health_check-10.x.tar \
+              "matrix/w15-mediaelement-$php/health-check/package/health_check-10.x.tar"
           done
 
   publication-inputs:
@@ -546,6 +556,10 @@ jobs:
           fetch-depth: 0
           path: core
           persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: w15-mediaelement-8.2
+          path: verified-php82
       - name: Build verified reviewed publication
         env:
           RUN_NUMBER: ${{ github.run_number }}
@@ -556,6 +570,9 @@ jobs:
           docker build --pull --build-arg PHP_MINOR=8.2 --tag addon-publisher --file hub/tests/php-components.Dockerfile hub/tests
           docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint addon-publisher \
             python3 hub/publisher/build_reviewed_addons.py --core core --output packages --tag "$tag" --source-id extended-hub
+          docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint addon-publisher \
+            python3 hub/tests/run_health_check_audit.py --core core --hub-commit "$GITHUB_SHA" --packages packages --tag "$tag"
+          cmp verified-php82/health-check/package/health_check-10.x.tar packages/health_check-10.x.tar
           (cd packages && sha256sum -- *.tar *.json > SHA256SUMS)
       - name: Publish immutable reviewed addon prerelease
         env:
