@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "7956ca7ccb620428a59bd0ea47f37f17eb0638aa",
+  "reviewed_core_commit": "b8cb18e28ce8d35bc2b9237713acb0509ba8cfbc",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/7956ca7ccb620428a59bd0ea47f37f17eb0638aa/docs/extended/pointstore-193.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/b8cb18e28ce8d35bc2b9237713acb0509ba8cfbc/docs/extended/pointstore-193.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
@@ -497,7 +497,7 @@
     "password_censor": "Actual source/Core native legacy crypto and patched notification function with captured DB/dispatcher services and owned synthetic fixture keys. No real SQL/posts/site keys/notification delivery/cron/loader/Tempcode/JS/install/FPM/browser/security/detection completeness acceptance. Retention/heuristics/crypto format/lifecycle modernization Core #188; retained.",
     "pdf_viewer": "Actual registry/Core PDF renderer/parameters/fallback with named services; static template and isolated bundled Node option/glyph checks. No CMS bootstrap/real Tempcode/install/FPM/browser/PDF rendering/CORS/attachment authorization/security acceptance. Viewer eval default disabled per CVE-2024-4367 workaround; old PDF.js modernization remains Core #190. Retained; hidden controls are not document access protection.",
     "performance_compile": "Excluded by owner decision Core #192: HipHop PHP compilation is explicitly a purpose of its override compiler. Skip compatibility audit; preserve historical source and installations. Both addon payloads blocked from maintained publication.",
-    "pointstore_to_main": "Deploy matching Core. Rounded zero is free. Legacy 400000 hours is unlimited. Reconcile pending claims, locks and historical completions manually. Only attributable new finite grants can expire automatically on full PayPal refunds or reversals. Review other adjustments in transaction logs. Live gateway and signed installed acceptance remain open (Core #193).",
+    "pointstore_to_main": "Deploy matching Core. Rounded zero is free. Legacy 400000 hours is unlimited. Reconcile pending claims, locks and historical completions manually. Only attributable new finite grants can expire automatically on full PayPal refunds or reversals. Review other adjustments in transaction logs. Installed filesystem cache and Admin Zone CGI checks passed. Live gateway and signed-package acceptance remain open (Core #193).",
     "psds": "Unchanged registry and15 graphic payloads. Direct registry/native PHP image-header/file-hash checks; Pillow decodes PNG,53 GIF frames and3 PSD merged composites separately. No CMS install/loader/FPM/browser/Photoshop layer-editing fidelity/visual or text accuracy/security acceptance. No production source change.",
     "purrrr": "Unchanged registry/install/wrapper and Core add_iotd with captured DB/translation/dedup/log/sitemap/Commandr/forum services; native image headers and separate Pillow JPEG decoding. No real SQL/language storage/deduplication/resource FS/sitemap/addon install/uninstall/file deletion/CMS/loader/FPM/browser/visual/security or photo-rights acceptance. Repeat-seed/current/uninstall/provenance work Core #196; retained.",
     "referrals": "Actual addon config/registry/hooks/admin/report/award helpers, native disposable INI parsing, selected Core notification parent declarations/override replacement helper; all DB/forum/cookie/notification/language/URL/form/Tempcode/CSV services captured. Stock signup/eCommerce transforms syntax-checked, not workflow executed. No real SQL/registration/payment/points/mail/CMS/install/FPM/browser/CSV quoting/security/privacy/report-count/qualification correctness acceptance. Counts/SQL/lifecycle review Core #198; retained.",
