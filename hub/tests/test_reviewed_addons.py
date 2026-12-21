@@ -13,19 +13,20 @@ class ReviewedSelectionTests(unittest.TestCase):
 
     def test_default_is_complete_reviewed_set(self):
         selected = select_addons(self.selection)
-        self.assertEqual(len(selected), 101)
+        self.assertEqual(len(selected), 102)
+        self.assertIn('member_xlsx_export', {entry['id'] for entry in selected})
         self.assertIn('addon_publish', self.selection['excluded'])
         self.assertIn('cloudinary', self.selection['excluded'])
         self.assertIn('composr_homesite', self.selection['excluded'])
         self.assertIn('community_billboard', {entry['id'] for entry in selected})
         self.assertIn('composer', {entry['id'] for entry in selected})
-        self.assertEqual(len({entry['id'] for entry in selected}), 101)
+        self.assertEqual(len({entry['id'] for entry in selected}), 102)
 
     def test_subset_keeps_requested_order(self):
         self.assertEqual([e['id'] for e in select_addons(self.selection, ['webdav', 'less'])], ['webdav', 'less'])
 
     def test_unreviewed_and_excluded_addons_rejected(self):
-        for value in ['composr_homesite', 'cloudinary', 'addon_publish', 'excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block', 'user_sync', 'unknown']:
+        for value in ['composr_homesite', 'cloudinary', 'addon_publish', 'excel_support', 'sheet72_pack', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block', 'user_sync', 'unknown']:
             with self.subTest(value=value), self.assertRaises(ValueError):
                 select_addons(self.selection, [value])
 
@@ -39,6 +40,27 @@ class ReviewedSelectionTests(unittest.TestCase):
                 selection = dict(self.selection, addons=self.selection['addons'] + [{'id': addon_id, 'name': 'Excluded'}])
                 with self.assertRaises(ValueError):
                     select_addons(selection)
+
+    def test_managed_export_contract(self):
+        from build_catalogue import CATALOGUE_SCHEMA
+        from jsonschema import Draft202012Validator
+        from member_xlsx_export import COMPATIBILITY, DIGEST, NAME, INFO
+        item = json.loads(CATALOGUE_SCHEMA.read_text())['properties']['addons']['items']
+        validate = Draft202012Validator(item).is_valid
+        entry = dict(id=NAME, name='Member XLSX export', version=INFO['version'],
+                     license=INFO['licence'], sha256=DIGEST, extended_compatibility=COMPATIBILITY,
+                     download_url='https://example.invalid/member_xlsx_export-10.x.tar',
+                     cms_compatibility=dict(major=10, minimum='10.0.52'),
+                     php_compatibility=dict(minimum='8.2'))
+        self.assertTrue(validate(entry))
+        for field, value in [('id', 'other'), ('version', '10'), ('sha256', '0' * 64),
+                             ('dependencies', ['excel_support'])]:
+            self.assertFalse(validate({**entry, field: value}))
+        for field, value in [('scope', 'import'), ('maximum', '2099.01.1'),
+                             ('csv_stream_api', 2), ('conflicts', [])]:
+            self.assertFalse(validate(dict(entry, extended_compatibility={**COMPATIBILITY, field: value})))
+        del entry['extended_compatibility']
+        self.assertFalse(validate(entry))
 
     def test_release_tag_validation(self):
         self.assertIsNotNone(TAG.fullmatch('addons-2026.11.1-alpha.26'))

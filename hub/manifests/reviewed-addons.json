@@ -1,16 +1,17 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "650d31f18397c4d477f97fc17d6fa5f8c0bad6c8",
+  "reviewed_core_commit": "d099b36866ffeacdfb18697e249cd128f2141578",
   "php_tested": [
     "8.2",
     "8.3",
     "8.4",
     "8.5"
   ],
-  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/650d31f18397c4d477f97fc17d6fa5f8c0bad6c8/docs/extended/innodb-63-alpha41-published.md",
+  "evidence": "https://github.com/jlverhagen/composrcms-v10-extended/blob/d099b36866ffeacdfb18697e249cd128f2141578/docs/extended/signed-export-72.md",
   "scope": "Bounded PHP compatibility evidence, not every provider/API or deployment workflow.",
   "excluded": [
     "excel_support",
+    "sheet72_pack",
     "nested_cpf_csv_lists",
     "composr_homesite_support_credits",
     "composr_release_build",
@@ -265,6 +266,10 @@
       "name": "Member file libraries"
     },
     {
+      "id": "member_xlsx_export",
+      "name": "Member XLSX export"
+    },
+    {
       "id": "mentorr",
       "name": "Mentorr"
     },
@@ -434,6 +439,7 @@
     }
   ],
   "known_limitations": {
+    "member_xlsx_export": "Export only, Core 2026.12.1-alpha.43 only. Requires PHP 8.2–8.5 with ZIP, private worker storage, explicit operator grant and dedicated cron tick. No legacy conversion, reader or import. See Core docs/extended/signed-export-72.md.",
     "facebook_support": "Legacy provider/API availability and live OAuth remain unverified.",
     "gallery_syndication": "Corrected parent lookup passed private PHP 8.2–8.5 checks. No live publishing. Legacy YouTube provider is documented as nonfunctional; Vimeo HTTP transport follow-up #92 remains.",
     "image_syndication": "Private upload controls and response parsing passed without live Photobucket. Object-initialization mitigation included; HTTP provider transport follow-up #94 remains.",
