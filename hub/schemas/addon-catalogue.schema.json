@@ -91,6 +91,63 @@
             "items": {
               "type": "string"
             }
+          },
+          "extended_compatibility": {
+            "const": {
+              "distribution": "composrcms-v10-extended",
+              "minimum": "2026.12.1-alpha.43",
+              "maximum": "2026.12.1-alpha.43",
+              "install_api": 1,
+              "csv_stream_api": 1,
+              "schema": 2,
+              "scope": "export",
+              "dependencies": [],
+              "conflicts": [
+                "excel_support",
+                "sheet72_pack"
+              ]
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "id": {
+              "const": "member_xlsx_export"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "extended_compatibility"
+          ],
+          "properties": {
+            "version": {
+              "const": "10.01"
+            },
+            "sha256": {
+              "const": "0fcc72792b3d51766c15b748cfb67694224a0319e0d6a7ab927da9ab6320a87f"
+            },
+            "cms_compatibility": {
+              "const": {
+                "major": 10,
+                "minimum": "10.0.52"
+              }
+            },
+            "php_compatibility": {
+              "const": {
+                "minimum": "8.2"
+              }
+            },
+            "dependencies": {
+              "const": []
+            }
+          }
+        },
+        "else": {
+          "not": {
+            "required": [
+              "extended_compatibility"
+            ]
           }
         }
       }

@@ -12,11 +12,12 @@ import subprocess
 import time
 from pathlib import Path
 
+import member_xlsx_export as export
 from build_catalogue import build, encode_catalogue, inspect_tar
 
 ID = re.compile(r'^[a-zA-Z0-9_]+$')
 TAG = re.compile(r'^addons-[1-9][0-9]{3}\.(0[1-9]|1[0-2])\.[1-9][0-9]*(-(alpha|beta|rc)\.[1-9][0-9]*)?$')
-BLOCKED = {'excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block', 'user_sync', 'weather', 'workflows', 'addon_publish', 'cloudinary', 'composr_homesite'}
+BLOCKED = {'sheet72_pack', 'excel_support', 'nested_cpf_csv_lists', 'composr_homesite_support_credits', 'composr_release_build', 'git_status', 'performance_compile', 'stress_test', 'transcoder', 'transifex', 'twitter_feed_integration_block', 'user_sync', 'weather', 'workflows', 'addon_publish', 'cloudinary', 'composr_homesite'}
 
 
 def select_addons(selection, requested=None):
@@ -63,9 +64,15 @@ def build_reviewed(core, output, selection_path, tag, source_id, php='php', requ
     if epoch is None:
         epoch = subprocess.check_output(
             ['git', '-C', str(core), 'show', '-s', '--format=%ct', commit], text=True).strip()
-    subprocess.run([php, str(Path(__file__).with_name('build_addon_tars.php')),
-                    str(core), str(output), *[entry['id'] for entry in entries]],
-                   env=dict(os.environ, SOURCE_DATE_EPOCH=epoch), check=True)
+    ordinary = [entry['id'] for entry in entries if entry['id'] != export.NAME]
+    if len(ordinary) != len(entries):
+        if source_id != 'extended-hub':
+            raise ValueError('Member export requires the canonical Hub source')
+        export.build_export(core, output)
+    if ordinary:
+        subprocess.run([php, str(Path(__file__).with_name('build_addon_tars.php')),
+                        str(core), str(output), *ordinary],
+                       env=dict(os.environ, SOURCE_DATE_EPOCH=epoch), check=True)
     expected = {entry['id'] + '-10.x.tar' for entry in entries}
     if {p.name for p in output.glob('*.tar')} != expected:
         raise ValueError('Built archive selection differs from reviewed selection')
@@ -89,6 +96,8 @@ def build_reviewed(core, output, selection_path, tag, source_id, php='php', requ
         dependencies = [value.strip() for value in info.get('dependencies', '').split(',') if value.strip()]
         if dependencies:
             result['dependencies'] = dependencies
+        if entry['id'] == export.NAME:
+            result['extended_compatibility'] = export.COMPATIBILITY
         catalogue_entries.append(result)
     issued = int(time.time()) if now is None else now
     source = {'schema_version': 1, 'source_id': source_id, 'issued_at': issued,
