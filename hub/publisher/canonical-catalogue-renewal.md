@@ -2,6 +2,16 @@
 
 The canonical source identity remains `extended-hub`, with the existing independently approved Ed25519 key. Its public endpoints remain [addons.json](https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.json) and [addons.sig.json](https://raw.githubusercontent.com/jlverhagen/composrcms-v10-extended-hub/main/hub/manifests/addons.sig.json).
 
+## Optional local approval for an enrolled site
+
+Publishing the public envelope and updating GitHub leave the site's independent approval unchanged by default. After separately approving a first canonical snapshot, an operator can set `refresh_local` to the JSON boolean `true` inside `canonical_snapshot` in the protected sync configuration. Keep the two pilot entries in `sources` unchanged. The browser configuration must already enable exactly one `extended-hub` source with its trusted keys. The site must resolve snapshots by approved digest.
+
+The same timer checks for local advancement even when the public envelope is unchanged. The prior digest, issuance and signature must agree with the existing approval. The incoming signed envelope must pass the reviewed release checks and match the verified package list. Before advancement, GitHub must serve the exact manifest bytes and matching detached signature. If GitHub still serves the previous manifest with more than a day left, the operator log records a wait and the next tick retries. Other mismatches or overdue publication fail the run. Monitor service failures and expiry independently.
+
+Core stages the verified pair and applies its locked high-water check using the site's own pins. Verify the canonical digest and issuance after a real change, check the local files as the web worker and retain the previous snapshot. Check both pilots and the Admin Zone. To stop automation, remove the opt-in and keep the latest approval. Never reset the record or modify signed expiry.
+
+For the isolated operator test, run `python3.11 hub/tests/local_canonical_acceptance.py /absolute/private/core-copy /absolute/path/to/php` on a host with restorecon and the publisher dependencies. Use PHP 8.2 through 8.5. The fixture uses ephemeral keys, synthetic metadata and a temporary state directory. It mocks GitHub responses and invokes the real PHP approval code.
+
 The protected VPS renewal service optionally accepts `canonical_snapshot` settings containing an absolute public `path` and its HTTPS `url`. It uses the existing GitHub pilot's local private key after the reviewed release/asset/TAR verification. Install `cryptography` alongside `jsonschema` in the isolated operator Python environment. No key, dependency or trust-store change is required in the CMS.
 
 The signer checks every advertised canonical package, validates the signature against the existing public pin, and atomically publishes a single JSON envelope with `schema_version`, exact `manifest_base64` bytes and detached `signature`. One envelope prevents consumers from reading a mixed manifest/signature pair during renewal. It renews within three days of seven-day expiry; unchanged metadata is preserved. The existing30-minute timer handles this alongside the two pilots. The GitHub deploy key on the VPS remains read-only.
