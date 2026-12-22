@@ -51,6 +51,57 @@ class ReleaseCheckTests(unittest.TestCase):
         return dict(manifest=manifest, signature=envelope, public_key=public_key, key_id=KEY_ID,
                     version=VERSION, archive=archive, inventory=archive.parent / 'inventory.json')
 
+    def test_retired_publisher_is_flagged_and_rejected(self):
+        for relative in (
+            'sources_custom/hooks/systems/addon_registry/composr_release_build.php',
+            'data_custom/build_rewrite_rules.php',
+            'sources_custom/make_release.php',
+            'adminzone/pages/minimodules_custom/make_release.php',
+            'sources_custom/hooks/systems/page_groupings/make_release.php',
+            'adminzone/pages/minimodules_custom/push_bugfix.php',
+            'adminzone/pages/minimodules_custom/plug_guid.php',
+            'data_custom/build_db_meta_file.php',
+        ):
+            with self.subTest(path=relative):
+                path = self.source / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+                result = self.run_cli('check_release_staging.py', '--source-dir', self.source)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                findings = {row['path']: row['findings'] for row in json.loads(result.stdout)}
+                self.assertIn('excluded legacy release addon payload', findings[relative])
+                with self.assertRaisesRegex(ValueError, 'Excluded legacy release addon payload'):
+                    build_package(self.source, self.root / 'package', VERSION)
+                self.assertFalse((self.root / 'package').exists())
+                path.unlink()
+
+    def test_shared_installer_inputs_remain_in_package(self):
+        shared = {
+            'exports/builds/index.html',
+            'data_custom/builds/index.html',
+            'data_custom/builds/readme.txt',
+            '_config.php.template',
+            'install.sql',
+            'install1.sql',
+            'install2.sql',
+            'install3.sql',
+            'install4.sql',
+            'user.sql',
+            'postinstall.sql',
+            'parameters.xml',
+            'manifest.xml',
+            'data_custom/execute_temp.php.bundle',
+        }
+        for relative in shared:
+            path = self.source / relative
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        result = self.run_cli('check_release_staging.py', '--source-dir', self.source)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        archive = build_package(self.source, self.root / 'package', VERSION)
+        inventory = json.loads((archive.parent / 'inventory.json').read_text())
+        self.assertTrue(shared.issubset({row['path'].partition('/')[2] for row in inventory['files']}))
+
     def test_staging_report_matches_packaged_file_inventory(self):
         result = self.run_cli('check_release_staging.py', '--source-dir', self.source)
         self.assertEqual(result.returncode, 0, result.stderr)

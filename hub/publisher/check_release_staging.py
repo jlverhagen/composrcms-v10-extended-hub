@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import re
 import stat
-from addon_maintenance_policy import is_excluded_workflows_payload, is_excluded_weather_payload, is_excluded_user_sync_payload, is_excluded_twitter_feed_payload, is_excluded_transifex_payload, is_excluded_transcoder_payload, is_excluded_stress_test_payload, is_excluded_performance_compile_payload, is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_git_status_payload
+from addon_maintenance_policy import is_excluded_workflows_payload, is_excluded_weather_payload, is_excluded_user_sync_payload, is_excluded_twitter_feed_payload, is_excluded_transifex_payload, is_excluded_transcoder_payload, is_excluded_stress_test_payload, is_excluded_performance_compile_payload, is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_git_status_payload, is_excluded_legacy_release_payload
 
 PRIVATE_KEY_HEADER = re.compile(rb'^-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----\r?$', re.MULTILINE)
 PRIVATE_KEY_NAMES = {'id_rsa', 'id_dsa', 'id_ecdsa', 'id_ed25519'}
@@ -55,6 +55,8 @@ def check_staging(source):
             findings.append('excluded stress_test addon payload')
         if is_excluded_performance_compile_payload(relative):
             findings.append('excluded performance_compile addon payload')
+        if is_excluded_legacy_release_payload(relative):
+            findings.append('excluded legacy release addon payload')
         if is_excluded_git_status_payload(relative):
             findings.append('excluded git_status addon payload')
         if is_excluded_spreadsheet_payload(relative):

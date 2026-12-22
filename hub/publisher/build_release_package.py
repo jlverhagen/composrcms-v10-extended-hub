@@ -12,7 +12,7 @@ import tempfile
 
 from build_release_manifest import DISTRIBUTION_ID, sha256_file, validate_version
 from check_release_staging import iter_staging_tree, staged_file_mode
-from addon_maintenance_policy import is_excluded_workflows_payload, is_excluded_weather_payload, is_excluded_user_sync_payload, is_excluded_twitter_feed_payload, is_excluded_transifex_payload, is_excluded_transcoder_payload, is_excluded_stress_test_payload, is_excluded_performance_compile_payload, is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_git_status_payload
+from addon_maintenance_policy import is_excluded_workflows_payload, is_excluded_weather_payload, is_excluded_user_sync_payload, is_excluded_twitter_feed_payload, is_excluded_transifex_payload, is_excluded_transcoder_payload, is_excluded_stress_test_payload, is_excluded_performance_compile_payload, is_excluded_spreadsheet_payload, is_excluded_nested_csv_payload, is_excluded_git_status_payload, is_excluded_legacy_release_payload
 
 
 class HashingReader:
@@ -88,6 +88,8 @@ def build_package(source, destination, version):
                             raise ValueError(f"Excluded stress_test addon payload: {relative}")
                         if is_excluded_performance_compile_payload(relative):
                             raise ValueError(f"Excluded performance_compile addon payload: {relative}")
+                        if is_excluded_legacy_release_payload(relative):
+                            raise ValueError(f"Excluded legacy release addon payload: {relative}")
                         if is_excluded_git_status_payload(relative):
                             raise ValueError(f"Excluded git_status addon payload: {relative}")
                         if is_excluded_nested_csv_payload(relative):
