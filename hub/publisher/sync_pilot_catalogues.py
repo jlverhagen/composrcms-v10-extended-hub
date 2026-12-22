@@ -191,6 +191,9 @@ def reconcile(settings):
                             settings['browser_config']], cwd=settings['site'], check=True)
             print(f'{source_id}: approved {len(reviewed)} reviewed addons from {release["tag_name"]}', flush=True)
         publish_canonical_snapshot(settings, catalogue, info, folder, assets, stage)
+        if (settings.get('canonical_snapshot') or {}).get('refresh_local') is True:
+            pin = Path(__file__).resolve().parents[1] / 'manifests/catalogue-public-key.json'
+            refresh_local_canonical(settings, selection, info, catalogue, stage, json.loads(pin.read_bytes()))
 
 
 def publish_canonical_snapshot(settings, catalogue, info, folder, assets, stage):
@@ -242,6 +245,57 @@ def publish_canonical_snapshot(settings, catalogue, info, folder, assets, stage)
     if get_url(config['url'], 4 * 1024 * 1024) != encoded:
         raise ValueError('published canonical envelope bytes differ')
     print(f'extended-hub: published signed canonical snapshot with {len(catalogue["addons"])} addons', flush=True)
+
+
+def refresh_local_canonical(settings, selection, info, catalogue, stage, pin):
+    """Advance only an explicitly enrolled site's existing canonical approval."""
+    from update_canonical_catalogue import accept_snapshot
+    config = settings.get('canonical_snapshot', {})
+    if config.get('refresh_local', False) is not True:
+        return
+    identity = 'extended-hub'
+    browser = json.loads(Path(settings['browser_config']).read_bytes())
+    sources = [s for s in browser['sources'] if s['id'] == identity]
+    if len(sources) != 1 or sources[0]['enabled'] is not True:
+        raise ValueError('expected one enabled canonical browser source')
+    state = Path(settings['state'])
+    record = state / 'catalogue-high-water.json'
+    approved = json.loads(record.read_bytes())['sources'][identity]
+    digest_hex = approved['sha256']
+    if not re.fullmatch('[0-9a-f]{64}', digest_hex):
+        raise ValueError('invalid canonical approval digest')
+    prior = state / (identity + '-' + digest_hex)
+    previous = (prior / 'catalogue.json').read_bytes()
+    previous_sig = json.loads((prior / 'catalogue.sig.json').read_bytes())
+    if (hashlib.sha256(previous).hexdigest() != digest_hex or
+            json.loads(previous)['issued_at'] != approved['issued_at']):
+        raise ValueError('local snapshot differs from approval')
+    snapshot = json.loads(Path(config['path']).read_bytes())
+    payload, signature = accept_snapshot(snapshot, selection, info, pin, previous, previous_sig)
+    if json.loads(payload)['addons'] != catalogue['addons']:
+        raise ValueError('canonical entries differ from verified release')
+    if payload == previous:
+        print('extended-hub: local approval current', flush=True)
+        return
+    root = SELECTION.rsplit('/', 1)[0]
+    github = get_url(root + '/addons.json', 2097152)
+    if github != payload:
+        if github == previous and json.loads(previous)['expires_at'] > time.time() + 86400:
+            print('extended-hub: awaiting GitHub publication, retaining local approval', flush=True)
+            return
+        raise ValueError('canonical GitHub publication differs or renewal overdue')
+    if json.loads(get_url(root + '/addons.sig.json', 4096)) != snapshot['signature']:
+        raise ValueError('GitHub signature differs from canonical envelope')
+    signed = stage / 'local-canonical'
+    signed.mkdir(mode=0o700)
+    (signed / 'catalogue.json').write_bytes(payload)
+    (signed / 'catalogue.sig.json').write_bytes(signature)
+    subprocess.run([settings['php'], '-r', APPROVE, str(state), str(signed), identity,
+                    settings['browser_config']], cwd=settings['site'], check=True)
+    current = json.loads(record.read_bytes())['sources'][identity]
+    if current != {'issued_at': json.loads(payload)['issued_at'], 'sha256': digest(signed / 'catalogue.json')}:
+        raise ValueError('canonical approval readback failed')
+    print('extended-hub: approved local GitHub snapshot', flush=True)
 
 
 def main():
