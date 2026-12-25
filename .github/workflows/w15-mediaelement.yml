@@ -22,6 +22,7 @@ on:
     paths:
       - '.github/workflows/w15-mediaelement.yml'
       - 'hub/tests/run_mediaelement_audit.py'
+      - 'hub/tests/w15_payload.py'
       - 'hub/tests/run_member_comments_audit.py'
       - 'hub/tests/run_member_filedumps_audit.py'
       - 'hub/tests/run_mentorr_audit.py'
@@ -31,6 +32,7 @@ on:
       - 'hub/tests/run_pagination_protection_audit.py'
       - 'hub/tests/run_password_censor_audit.py'
       - 'hub/tests/run_pdf_viewer_audit.py'
+      - 'hub/tests/check_pdf_staging.py'
       - 'hub/tests/run_health_check_audit.py'
       - 'hub/tests/run_pointstore_to_main_audit.py'
       - 'hub/tests/run_psds_audit.py'
@@ -115,11 +117,21 @@ jobs:
           fetch-depth: 0
           path: core
           persist-credentials: false
+      - name: Confirm reviewed Core checkout
+        run: |
+          test "$(git -C core rev-parse HEAD)" = "${{ steps.pin.outputs.sha }}"
+          git -C core show -s --format='Reviewed Core %H tree %T' HEAD
       - name: Check vendored JavaScript syntax
         run: |
           mkdir -p results/${{ matrix.php }}
           node --version > results/${{ matrix.php }}/node-version.txt
-          node --check core/themes/default/javascript_custom/mediaelement-and-player.js
+          if grep -q 'data_custom/mediaelement/8.0.2/mediaelement.js' core/sources_custom/hooks/systems/addon_registry/mediaelement.php; then
+            node --check core/data_custom/mediaelement/8.0.2/mediaelement.js
+            node --check core/data_custom/mediaelement/8.0.2/es.js
+            node --check core/themes/default/javascript_custom/composr_mediaelement.js
+          else
+            node --check core/themes/default/javascript_custom/mediaelement-and-player.js
+          fi
           node --check core/themes/default/javascript_custom/unslider.js
           node --check hub/tests/unslider-component.js
       - name: Build existing PHP component image
@@ -210,16 +222,26 @@ jobs:
       - name: Check PDF viewer bundled options and benign glyph path
         if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
-          node core/docs/extended/probes/pdf-viewer-options.cjs core > results/${{ matrix.php }}/pdf-viewer-node.json
-          node --check core/data_custom/pdf_viewer/build/pdf.js
-          node --check core/data_custom/pdf_viewer/build/pdf.worker.js
-          node --check core/data_custom/pdf_viewer/web/viewer.js
-          node --check core/data_custom/pdf_viewer/web/debugger.js
-          git -C core show 9701ec650adfdb2aeb5dd6c58587d62d00ed8147:data_custom/pdf_viewer/web/viewer.js > /tmp/pdf-viewer-baseline.js
-          mkdir -p /tmp/pdf-baseline/data_custom/pdf_viewer/web /tmp/pdf-baseline/data_custom/pdf_viewer/build
-          cp /tmp/pdf-viewer-baseline.js /tmp/pdf-baseline/data_custom/pdf_viewer/web/viewer.js
-          cp core/data_custom/pdf_viewer/build/pdf.js /tmp/pdf-baseline/data_custom/pdf_viewer/build/
-          node core/docs/extended/probes/pdf-viewer-options.cjs /tmp/pdf-baseline --baseline > results/${{ matrix.php }}/pdf-viewer-node-baseline.json
+          version=$(python3 hub/tests/run_pdf_viewer_audit.py --identify --core core --output results/${{ matrix.php }}/pdf-viewer)
+          if [[ "$version" == 6.5.438 ]]; then
+            viewer=core/data_custom/pdf_viewer
+            for script in "$viewer/$version"/build/*.mjs "$viewer/$version"/web/*.mjs "$viewer/web/document-$version.js"; do
+              node --check "$script"
+            done
+          elif [[ "$version" == 2.2.228 ]]; then
+            node core/docs/extended/probes/pdf-viewer-options.cjs core > results/${{ matrix.php }}/pdf-viewer-node.json
+            node --check core/data_custom/pdf_viewer/build/pdf.js
+            node --check core/data_custom/pdf_viewer/build/pdf.worker.js
+            node --check core/data_custom/pdf_viewer/web/viewer.js
+            node --check core/data_custom/pdf_viewer/web/debugger.js
+            git -C core show 9701ec650adfdb2aeb5dd6c58587d62d00ed8147:data_custom/pdf_viewer/web/viewer.js > /tmp/pdf-viewer-baseline.js
+            mkdir -p /tmp/pdf-baseline/data_custom/pdf_viewer/web /tmp/pdf-baseline/data_custom/pdf_viewer/build
+            cp /tmp/pdf-viewer-baseline.js /tmp/pdf-baseline/data_custom/pdf_viewer/web/viewer.js
+            cp core/data_custom/pdf_viewer/build/pdf.js /tmp/pdf-baseline/data_custom/pdf_viewer/build/
+            node core/docs/extended/probes/pdf-viewer-options.cjs /tmp/pdf-baseline --baseline > results/${{ matrix.php }}/pdf-viewer-node-baseline.json
+          else
+            exit 1
+          fi
       - name: Run PDF viewer compatibility and package checks
         if: ${{ !inputs.publication_policy_only && inputs.audit_target != 'translation' }}
         run: |
