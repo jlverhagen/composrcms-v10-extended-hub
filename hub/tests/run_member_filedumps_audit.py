@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import shutil
+from w15_payload import LEGACY, current_payload, verify_members
 import tempfile
 import tarfile
 
@@ -23,7 +23,7 @@ def main():
     probe = core / 'docs/extended/probes/member-filedumps-isolated.php'
     registry = core / 'sources_custom/hooks/systems/addon_registry/member_filedumps.php'
     files = re.findall(r"'([^']+)'", registry.read_text().split('function get_file_list()')[1])
-    assert len(files) == len(set(files)) == 5
+    current = current_payload(core, files, 5, 5)
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -31,14 +31,17 @@ def main():
         os.utime(core / path, (snapshot_mtime, snapshot_mtime))
     with tempfile.TemporaryDirectory(prefix='member-filedumps-baseline-') as temp:
         baseline = Path(temp)
-        for path in files + ['sources/files2.php']:
+        # The historical failure predates page-access checks and stable folders.
+        # Pair the old implementation with its own fixture and dependencies.
+        legacy_probe = probe.relative_to(core).as_posix()
+        for path in files + ['sources/files2.php', legacy_probe]:
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(core / path, dest)
+            dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', LEGACY + ':' + path]))
         for path in ['sources_custom/miniblocks/myfiles.php', 'sources_custom/hooks/modules/members/filedump.php']:
             original = subprocess.check_output(['git', '-C', str(core), 'show', 'b2f531a380aa210e284dbabc10459d719034b4d0:' + path])
             (baseline / path).write_bytes(original)
-        old = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(baseline)], text=True, capture_output=True)
+        old = subprocess.run(['php', '-d', 'display_errors=stderr', str(baseline / legacy_probe), str(baseline)], text=True, capture_output=True)
         (output / 'baseline.stdout').write_text(old.stdout)
         (output / 'baseline.stderr').write_text(old.stderr)
         assert old.returncode != 0 and not old.stderr, (old.stdout, old.stderr)
@@ -50,6 +53,7 @@ def main():
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
     result = json.loads(run.stdout)
     assert not result['failures'], result['failures']
+    result['payload_profile'] = 'current' if current else 'legacy'
     result['baseline_failures'] = baseline_result['failures']
     php_files = [core / p for p in files if p.endswith('.php')] + [probe, core / 'sources/files2.php']
     for path in php_files:
@@ -64,6 +68,7 @@ def main():
     tar_path = tars / 'member_filedumps-10.x.tar'
     count = 0
     with tarfile.open(tar_path) as archive:
+        verify_members(archive, files)
         for member in archive.getmembers():
             if member.isfile() and member.name != 'addon.inf':
                 assert member.name in files
