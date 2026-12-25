@@ -22,6 +22,8 @@ def verify(root, selection, tag, expected):
     catalogue = read(root / 'catalogue.json')
     info = read(root / 'build-info.json')
     ids = validate_candidate(selection, info, catalogue, tag)
+    if info['compatibility_evidence'] != selection['evidence']:
+        raise ValueError('Evidence reference drifted')
     if len(ids) != len(catalogue['addons']) or 'excel_support' in ids:
         raise ValueError('Duplicate or excluded package')
     if {p.name for p in root.glob('*.tar')} != {i + '-10.x.tar' for i in ids}:

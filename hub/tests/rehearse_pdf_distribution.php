@@ -4,6 +4,7 @@ if (PHP_SAPI !== 'cli' || $argc !== 6) {
     exit(1);
 }
 list(, $core, $work, $index, $old, $new) = $argv;
+require_once $core . '/sources/addon_install_policy.php';
 require_once $core . '/sources_custom/extended_catalogue_high_water.php';
 require_once $core . '/sources_custom/extended_addon_browser.php';
 require_once $core . '/sources_custom/extended_addon_download.php';
