@@ -13,7 +13,7 @@ import tarfile
 
 
 # Sorted sha256sum records for the reviewed 419-file overlay from Core #351.
-MANIFEST = "69cc925d6d0650d0b8fc2e3e719b500fbe2bebc875bfacdb37b6a25903dfb725"
+MANIFEST = "b6bc072348bdd3fc0e756cb566d51852ff6bc4f9ba8501eb89bb4875d28ec3d6"
 
 
 def digest(data):
