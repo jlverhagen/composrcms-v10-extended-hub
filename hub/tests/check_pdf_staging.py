@@ -1,4 +1,4 @@
-"""Check private PDF.js 6.5.438 candidates without changing the published W15 audit.
+"""Check private PDF.js candidates without changing the published W15 audit.
 
 Run after build_reviewed_addons.py on a disposable Core staging overlay:
 python3.11 hub/tests/check_pdf_staging.py --payload /path/to/overlay /path/to/candidate
@@ -20,16 +20,32 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def inventory(root):
+LEGACY = "2.2.228"
+MODERN = "6.5.438"
+PINS = {
+    LEGACY: (403, "1ab487be0055eb6dba1ec89c09ada79b2d79c682edbf9d530cc5ce9448f2f5bc"),
+    MODERN: (419, MANIFEST),
+}
+
+
+def identify(files):
+    records = "".join(f"{files[name]}  ./{name}\n" for name in sorted(files))
+    fingerprint = len(files), digest(records.encode())
+    for version, pin in PINS.items():
+        if fingerprint == pin:
+            return version
+    raise ValueError("Unreviewed PDF.js inventory or content")
+
+
+def inventory(root, version=MODERN):
     files = {}
     for path in root.rglob("*"):
         if path.is_symlink():
             raise ValueError(f"Unexpected symbolic link: {path}")
         if path.is_file():
             files[path.relative_to(root).as_posix()] = digest(path.read_bytes())
-    records = "".join(f"{files[name]}  ./{name}\n" for name in sorted(files))
-    if len(files) != 419 or digest(records.encode()) != MANIFEST:
-        raise ValueError("Unexpected PDF.js 6.5.438 inventory or content")
+    if identify(files) != version:
+        raise ValueError("Wrong PDF.js version")
     return files
 
 
@@ -60,10 +76,11 @@ def check_candidate(root, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--payload", required=True, type=Path)
+    parser.add_argument("--pdfjs-version", choices=PINS, default=MODERN)
     parser.add_argument("--installed", type=Path)
     parser.add_argument("candidates", nargs="+", type=Path)
     args = parser.parse_args()
-    files = inventory(args.payload)
+    files = inventory(args.payload, args.pdfjs_version)
     archive_hashes = {check_candidate(root, files) for root in args.candidates}
     if len(archive_hashes) != 1:
         raise ValueError("Candidate archive bytes differ")
@@ -72,7 +89,7 @@ def main():
             path = args.installed / name
             if path.is_symlink() or digest(path.read_bytes()) != checksum:
                 raise ValueError(f"Installed file differs: {name}")
-    print(json.dumps(dict(payloads=len(files), candidates=len(args.candidates),
+    print(json.dumps(dict(version=args.pdfjs_version, payloads=len(files), candidates=len(args.candidates),
                           installed=bool(args.installed), sha256=archive_hashes.pop())))
 
 
