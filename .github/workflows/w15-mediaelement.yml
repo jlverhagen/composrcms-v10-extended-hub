@@ -117,6 +117,10 @@ jobs:
           fetch-depth: 0
           path: core
           persist-credentials: false
+      - name: Confirm reviewed Core checkout
+        run: |
+          test "$(git -C core rev-parse HEAD)" = "${{ steps.pin.outputs.sha }}"
+          git -C core show -s --format='Reviewed Core %H tree %T' HEAD
       - name: Check vendored JavaScript syntax
         run: |
           mkdir -p results/${{ matrix.php }}
