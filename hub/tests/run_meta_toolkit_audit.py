@@ -1,5 +1,7 @@
 """Offline Meta Toolkit fixtures; never use a live site, SQL connection or shell export."""
 import argparse
+import sys
+from w15_payload import current_payload, verify_members
 import hashlib
 import json
 import os
@@ -64,29 +66,30 @@ def main():
     probe = core / 'docs/extended/probes/meta-toolkit-isolated.php'
     registry = core / 'sources_custom/hooks/systems/addon_registry/meta_toolkit.php'
     files = json.loads(subprocess.check_output(['php', '-r', 'require $argv[1]; echo json_encode((new Hook_addon_registry_meta_toolkit())->get_file_list(), JSON_THROW_ON_ERROR);', str(registry)], text=True))
-    assert len(files) == len(set(files)) == 15
+    current = current_payload(core, files, 15, 16)
     pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     epoch = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
         assert (core / path).is_file() and not (core / path).is_symlink()
         os.utime(core / path, (epoch, epoch))
-    with tempfile.TemporaryDirectory(prefix='meta-toolkit-baseline-') as temp:
-        baseline = Path(temp)
-        for path in files + SUPPORT:
-            dest = baseline / path
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(core / path, dest)
-        for path in CHANGED:
-            (baseline / path).write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', BASELINE + ':' + path]))
-        base_out = output / 'baseline'
-        base_out.mkdir()
-        old, _ = probe_run(probe, baseline, 'main', base_out)
-        assert old.returncode != 0 and not old.stderr, (old.stdout, old.stderr)
-        baseline_result = json.loads(old.stdout)
-        assert len(baseline_result['failures']) >= 5, baseline_result
-        old_upgrade, _ = probe_run(probe, baseline, 'upgrade', base_out)
-        assert old_upgrade.returncode != 0 and 'filemtime()' in old_upgrade.stderr, (old_upgrade.stdout, old_upgrade.stderr)
-        baseline_result['upgrade_diagnostic'] = old_upgrade.stderr
+    if not current:
+        with tempfile.TemporaryDirectory(prefix='meta-toolkit-baseline-') as temp:
+            baseline = Path(temp)
+            for path in files + SUPPORT:
+                dest = baseline / path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(core / path, dest)
+            for path in CHANGED:
+                (baseline / path).write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', BASELINE + ':' + path]))
+            base_out = output / 'baseline'
+            base_out.mkdir()
+            old, _ = probe_run(probe, baseline, 'main', base_out)
+            assert old.returncode != 0 and not old.stderr, (old.stdout, old.stderr)
+            baseline_result = json.loads(old.stdout)
+            assert len(baseline_result['failures']) >= 5, baseline_result
+            old_upgrade, _ = probe_run(probe, baseline, 'upgrade', base_out)
+            assert old_upgrade.returncode != 0 and 'filemtime()' in old_upgrade.stderr, (old_upgrade.stdout, old_upgrade.stderr)
+            baseline_result['upgrade_diagnostic'] = old_upgrade.stderr
     native_out = output / 'native'
     native_out.mkdir()
     run, _ = probe_run(probe, core, 'main', native_out)
@@ -94,7 +97,16 @@ def main():
     result = json.loads(run.stdout)
     assert not result['failures'], result
     mode_results = []
-    for mode in ['sql', 'tar', 'schema', 'schemas', 'tables', 'strings', 'upgrade']:
+    modes = ['schema', 'schemas', 'tables', 'strings']
+    if current:
+        for test in ('test_meta_toolkit.py', 'test_meta_exports.py', 'test_meta_language_report.py'):
+            run = subprocess.run([sys.executable, str(core / 'tools/extended' / test)],
+                                 text=True, capture_output=True)
+            assert run.returncode == 0 and not run.stderr, (test, run.stdout, run.stderr)
+            mode_results.append({'mode': test, 'result': 'pass'})
+    else:
+        modes += ['sql', 'tar', 'upgrade']
+    for mode in modes:
         run, state = probe_run(probe, core, mode, native_out)
         assert run.returncode == 0 and not run.stderr, (mode, run.stdout, run.stderr)
         assert state.get('checks', 0) > 0, (mode, state)
@@ -114,8 +126,9 @@ def main():
             assert run.stdout == 'FIXTURE TAR' and len(state['tar_files']) == 1
             assert state['tar_files'][0][1] == 'sources/blocks/fixture.php'
         mode_results.append({'mode': mode, 'checks': state['checks'], 'result': 'pass', 'effects': 'fixture services only'})
-    result['baseline_failures'] = baseline_result['failures']
-    result['baseline_upgrade_diagnostic'] = baseline_result['upgrade_diagnostic']
+    if not current:
+        result['baseline_failures'] = baseline_result['failures']
+        result['baseline_upgrade_diagnostic'] = baseline_result['upgrade_diagnostic']
     result['component_modes'] = mode_results
     php_files = [core / p for p in files if p.endswith('.php')] + [probe] + [core / p for p in SUPPORT]
     for path in php_files:
@@ -136,12 +149,13 @@ def main():
     tar_path = tars / 'meta_toolkit-10.x.tar'
     payloads = 0
     with tarfile.open(tar_path) as archive:
+        verify_members(archive, files)
         for member in archive.getmembers():
             if member.isfile() and member.name != 'addon.inf':
                 assert member.name in files
                 assert archive.extractfile(member).read() == (core / member.name).read_bytes()
                 payloads += 1
-    assert payloads == 15
+    assert payloads == len(files)
     result.update(core_commit=pin, snapshot_mtime_epoch=epoch, syntax_checks=len(php_files),
                   shell_syntax_checks=1, shell_fixture_lines=2, package_payloads=payloads,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
@@ -150,6 +164,7 @@ def main():
         entry = next(e for e in json.loads(catalogue_path.read_text())['addons'] if e['id'] == 'meta_toolkit')
         assert entry['sha256'] == result['package_sha256'], 'Audited TAR must match full-candidate identity'
         result['full_candidate_identity_matches'] = True
+    result['payload_profile'] = 'current' if current else 'legacy'
     (output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print('META_TOOLKIT_SUMMARY ' + json.dumps(result))
 

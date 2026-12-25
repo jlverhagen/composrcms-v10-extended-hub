@@ -22,6 +22,7 @@ on:
     paths:
       - '.github/workflows/w15-mediaelement.yml'
       - 'hub/tests/run_mediaelement_audit.py'
+      - 'hub/tests/w15_payload.py'
       - 'hub/tests/run_member_comments_audit.py'
       - 'hub/tests/run_member_filedumps_audit.py'
       - 'hub/tests/run_mentorr_audit.py'
@@ -120,7 +121,13 @@ jobs:
         run: |
           mkdir -p results/${{ matrix.php }}
           node --version > results/${{ matrix.php }}/node-version.txt
-          node --check core/themes/default/javascript_custom/mediaelement-and-player.js
+          if grep -q 'data_custom/mediaelement/8.0.2/mediaelement.js' core/sources_custom/hooks/systems/addon_registry/mediaelement.php; then
+            node --check core/data_custom/mediaelement/8.0.2/mediaelement.js
+            node --check core/data_custom/mediaelement/8.0.2/es.js
+            node --check core/themes/default/javascript_custom/composr_mediaelement.js
+          else
+            node --check core/themes/default/javascript_custom/mediaelement-and-player.js
+          fi
           node --check core/themes/default/javascript_custom/unslider.js
           node --check hub/tests/unslider-component.js
       - name: Build existing PHP component image

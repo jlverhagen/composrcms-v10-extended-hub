@@ -1,5 +1,6 @@
 """Offline CI replay for MediaElement; publishes nothing and uses no CMS secrets."""
 import argparse
+from w15_payload import current_payload, verify_members
 import hashlib
 import json
 import os
@@ -99,25 +100,26 @@ def main():
         snapshot_mtime = int(os.environ['SOURCE_DATE_EPOCH'])
     registry = core / 'sources_custom/hooks/systems/addon_registry/mediaelement.php'
     files = re.findall(r"'([^']+)'", registry.read_text().split('function get_file_list()')[1])
-    assert len(files) == len(set(files)) == 15
+    current = current_payload(core, files, 15, 9)
 
-    # Reproduce the dependency defect on only the previous audio template.
-    with tempfile.TemporaryDirectory(prefix='mediaelement-baseline-') as temp:
-        baseline = Path(temp)
-        support = ['sources/media_renderer.php',
-                   'sources/hooks/systems/media_rendering/audio_websafe.php',
-                   'sources/hooks/systems/media_rendering/video_websafe.php']
-        for path in files + support:
-            dest = baseline / path
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(core / path, dest)
-        original = subprocess.check_output(['git', '-C', str(core), 'show',
-                                           '0f115e0429b5ae3b82392aaff51ab5628065b2f0^:themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl'])
-        (baseline / 'themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl').write_bytes(original)
-        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(baseline)], text=True, capture_output=True)
-        (output / 'baseline.stdout').write_text(run.stdout)
-        (output / 'baseline.stderr').write_text(run.stderr)
-        assert run.returncode != 0 and 'jQuery declared before player' in run.stderr, (run.stdout, run.stderr)
+    support = ['sources/media_renderer.php',
+               'sources/hooks/systems/media_rendering/audio_websafe.php',
+               'sources/hooks/systems/media_rendering/video_websafe.php']
+    if not current:
+        # Reproduce the dependency defect on only the previous audio template.
+        with tempfile.TemporaryDirectory(prefix='mediaelement-baseline-') as temp:
+            baseline = Path(temp)
+            for path in files + support:
+                dest = baseline / path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(core / path, dest)
+            original = subprocess.check_output(['git', '-C', str(core), 'show',
+                                               '0f115e0429b5ae3b82392aaff51ab5628065b2f0^:themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl'])
+            (baseline / 'themes/default/templates_custom/MEDIA_AUDIO_WEBSAFE.tpl').write_bytes(original)
+            run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(baseline)], text=True, capture_output=True)
+            (output / 'baseline.stdout').write_text(run.stdout)
+            (output / 'baseline.stderr').write_text(run.stderr)
+            assert run.returncode != 0 and 'jQuery declared before player' in run.stderr, (run.stdout, run.stderr)
 
     run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(core)], text=True, capture_output=True)
     (output / 'native.stdout').write_text(run.stdout)
@@ -129,11 +131,15 @@ def main():
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
         assert run.returncode == 0 and not run.stderr, (str(path), run.stdout, run.stderr)
 
-    # Inspect rather than execute the legacy plugin and vector assets.
-    swf = (core / 'data_custom/mediaelement/flashmediaelement.swf').read_bytes()
-    assert swf[:3] in (b'FWS', b'CWS', b'ZWS')
-    with zipfile.ZipFile(core / 'data_custom/mediaelement/silverlightmediaelement.xap') as archive:
-        assert archive.testzip() is None and archive.namelist()
+    if not current:
+        # Inspect rather than execute the legacy plugin and vector assets.
+        swf = (core / 'data_custom/mediaelement/flashmediaelement.swf').read_bytes()
+        assert swf[:3] in (b'FWS', b'CWS', b'ZWS')
+        with zipfile.ZipFile(core / 'data_custom/mediaelement/silverlightmediaelement.xap') as archive:
+            assert archive.testzip() is None and archive.namelist()
+    else:
+        assert not any(p.endswith(('.swf', '.xap')) for p in files)
+        assert (core / 'data_custom/mediaelement/8.0.2/LICENSE').stat().st_size > 0
     for path in files:
         if path.endswith('.svg'):
             assert '<svg' in (core / path).read_text()
@@ -148,15 +154,16 @@ def main():
     verify_reproducible_tar(core, publisher, files, tar_path, snapshot_mtime)
     count = 0
     with tarfile.open(tar_path) as archive:
+        verify_members(archive, files)
         for member in archive.getmembers():
             if member.isfile() and member.name != 'addon.inf':
                 assert member.name in files
                 assert archive.extractfile(member).read() == (core / member.name).read_bytes()
                 count += 1
-    assert count == 15
+    assert count == len(files)
     result = {'php': version, 'core_commit': source_pin, 'snapshot_mtime_epoch': snapshot_mtime,
               'assertions': native['checks'], 'cases': native['cases'], 'syntax_checks': len(syntax_files),
-              'baseline_expected_failure': 'missing audio jQuery dependency',
+              'baseline_expected_failure': None if current else 'missing audio jQuery dependency',
               'reproducible_tar': True, 'package_payloads': count, 'package_sha256': hashlib.sha256(tar_path.read_bytes()).hexdigest(),
               'limits': native['limits'], 'published': False}
     if minor == '8.2':
@@ -184,12 +191,13 @@ def main():
         assert len(catalogue['addons']) == len(list(full.glob('*.tar'))) == len(expected_ids)
         assert {entry['id'] for entry in catalogue['addons']} == expected_ids
         assert payloads > 0
-        result['full_candidate'] = {'addons': len(expected_ids), 'payloads': payloads, 'selection_tests': 6,
+        result['full_candidate'] = {'addons': len(expected_ids), 'payloads': payloads, 'selection_tests_passed': True,
                                     'catalogue_sha256': hashlib.sha256((full / 'catalogue.json').read_bytes()).hexdigest(), 'signed': False}
         # Keep only compact evidence and the audited TAR in uploaded artifacts.
         for tar_path in full.glob('*.tar'):
             if tar_path.name != 'mediaelement-10.x.tar':
                 tar_path.unlink()
+    result['payload_profile'] = 'current' if current else 'legacy'
     (output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print(json.dumps(result))
 
