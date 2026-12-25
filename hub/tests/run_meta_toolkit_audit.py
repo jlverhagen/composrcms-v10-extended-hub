@@ -121,7 +121,12 @@ def main():
         elif mode == 'tables':
             assert 'sample' in run.stdout and 'AUTO' in run.stdout
         elif mode == 'strings':
-            assert 'PUBLIC' in run.stdout and 'Summary' in run.stdout
+            assert 'PUBLIC' in run.stdout
+            if current:
+                assert 'File coverage for EN' in run.stdout and 'fixture.ini' in run.stdout
+                assert 'Core usage estimates' in run.stdout
+            else:
+                assert 'Summary' in run.stdout
         elif mode == 'upgrade':
             assert run.stdout == 'FIXTURE TAR' and len(state['tar_files']) == 1
             assert state['tar_files'][0][1] == 'sources/blocks/fixture.php'
