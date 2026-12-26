@@ -93,20 +93,7 @@
             }
           },
           "extended_compatibility": {
-            "const": {
-              "distribution": "composrcms-v10-extended",
-              "minimum": "2026.12.1-alpha.43",
-              "maximum": "2026.12.1-alpha.43",
-              "install_api": 1,
-              "csv_stream_api": 1,
-              "schema": 2,
-              "scope": "export",
-              "dependencies": [],
-              "conflicts": [
-                "excel_support",
-                "sheet72_pack"
-              ]
-            }
+            "type": "object"
           }
         },
         "if": {
@@ -121,12 +108,6 @@
             "extended_compatibility"
           ],
           "properties": {
-            "version": {
-              "const": "10.01"
-            },
-            "sha256": {
-              "const": "0fcc72792b3d51766c15b748cfb67694224a0319e0d6a7ab927da9ab6320a87f"
-            },
             "cms_compatibility": {
               "const": {
                 "major": 10,
@@ -141,7 +122,61 @@
             "dependencies": {
               "const": []
             }
-          }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "version": {
+                  "const": "10.01"
+                },
+                "sha256": {
+                  "const": "0fcc72792b3d51766c15b748cfb67694224a0319e0d6a7ab927da9ab6320a87f"
+                },
+                "extended_compatibility": {
+                  "const": {
+                    "distribution": "composrcms-v10-extended",
+                    "minimum": "2026.12.1-alpha.43",
+                    "maximum": "2026.12.1-alpha.43",
+                    "install_api": 1,
+                    "csv_stream_api": 1,
+                    "schema": 2,
+                    "scope": "export",
+                    "dependencies": [],
+                    "conflicts": [
+                      "excel_support",
+                      "sheet72_pack"
+                    ]
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "version": {
+                  "const": "10.02"
+                },
+                "sha256": {
+                  "const": "1ed42f1acbf567d261d730378098acf8dd2540cd36c60f38b54e8e78fee5c221"
+                },
+                "extended_compatibility": {
+                  "const": {
+                    "distribution": "composrcms-v10-extended",
+                    "minimum": "2026.12.1-alpha.44",
+                    "maximum": "2026.12.1-alpha.44",
+                    "install_api": 1,
+                    "csv_stream_api": 1,
+                    "schema": 2,
+                    "scope": "export",
+                    "dependencies": [],
+                    "conflicts": [
+                      "excel_support",
+                      "sheet72_pack"
+                    ]
+                  }
+                }
+              }
+            }
+          ]
         },
         "else": {
           "not": {

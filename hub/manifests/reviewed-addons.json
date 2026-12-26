@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_core_commit": "0bd96c709c7dc207376fbd830d5e37bacc211a32",
+  "reviewed_core_commit": "4301d38f1c5b3f9b4424520907fd83ded98c69ac",
   "php_tested": [
     "8.2",
     "8.3",
@@ -439,7 +439,7 @@
     }
   ],
   "known_limitations": {
-    "member_xlsx_export": "Export only, Core 2026.12.1-alpha.43 only. Requires PHP 8.2–8.5 with ZIP, private worker storage, explicit operator grant and dedicated cron tick. No legacy conversion, reader or import. See Core docs/extended/signed-export-72.md.",
+    "member_xlsx_export": "Export only, Core 2026.12.1-alpha.44 only. Requires PHP 8.2–8.5 with ZIP, private worker storage, explicit operator grant and dedicated cron tick. No legacy conversion, reader or import. See Core docs/extended/signed-export-72.md.",
     "facebook_support": "Legacy provider/API availability and live OAuth remain unverified.",
     "gallery_syndication": "Retired Vimeo API disabled. Preserve embeds and mappings. Legacy YouTube provider remains nonfunctional. No live publishing verification (#92).",
     "image_syndication": "Photobucket authorization and uploads disabled. Preserve existing links and images (#94).",
