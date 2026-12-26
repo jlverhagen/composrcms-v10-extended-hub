@@ -53,6 +53,20 @@ class ReviewedSelectionTests(unittest.TestCase):
                      cms_compatibility=dict(major=10, minimum='10.0.52'),
                      php_compatibility=dict(minimum='8.2'))
         self.assertTrue(validate(entry))
+        # Keep the signed alpha.151 snapshot readable for verification and rollback.
+        historical = dict(entry, version='10.01',
+                          sha256='0fcc72792b3d51766c15b748cfb67694224a0319e0d6a7ab927da9ab6320a87f',
+                          extended_compatibility=dict(COMPATIBILITY, minimum='2026.12.1-alpha.43',
+                                                      maximum='2026.12.1-alpha.43'))
+        self.assertTrue(validate(historical))
+        self.assertEqual(INFO['version'], '10.02')
+        self.assertEqual(COMPATIBILITY['minimum'], '2026.12.1-alpha.44')
+        self.assertEqual(COMPATIBILITY['maximum'], COMPATIBILITY['minimum'])
+        for field in ('version', 'sha256', 'extended_compatibility'):
+            self.assertFalse(validate({**entry, field: historical[field]}))
+            self.assertFalse(validate({**historical, field: entry[field]}))
+        self.assertFalse(validate(dict(entry, extended_compatibility=dict(
+            COMPATIBILITY, minimum=historical['extended_compatibility']['minimum']))))
         for field, value in [('id', 'other'), ('version', '10'), ('sha256', '0' * 64),
                              ('dependencies', ['excel_support'])]:
             self.assertFalse(validate({**entry, field: value}))
