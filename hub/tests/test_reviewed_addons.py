@@ -4,7 +4,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'publisher'))
-from build_reviewed_addons import select_addons, TAG
+from build_reviewed_addons import select_addons, TAG, check_referrals_version
 
 
 class ReviewedSelectionTests(unittest.TestCase):
@@ -75,6 +75,14 @@ class ReviewedSelectionTests(unittest.TestCase):
             self.assertFalse(validate(dict(entry, extended_compatibility={**COMPATIBILITY, field: value})))
         del entry['extended_compatibility']
         self.assertFalse(validate(entry))
+
+    def test_referrals_upgrade_version(self):
+        self.assertEqual(select_addons(self.selection, ['referrals'])[0]['id'], 'referrals')
+        check_referrals_version('referrals', '10.05')
+        for version in [None, '10', '10.04', '10.050', '10.06']:
+            with self.assertRaises(ValueError):
+                check_referrals_version('referrals', version)
+        check_referrals_version('member_xlsx_export', '10.02')
 
     def test_release_tag_validation(self):
         self.assertIsNotNone(TAG.fullmatch('addons-2026.11.1-alpha.26'))
