@@ -36,6 +36,11 @@ def select_addons(selection, requested=None):
     return [reviewed[addon] for addon in ids]
 
 
+def check_referrals_version(addon_id, version):
+    if addon_id == 'referrals' and version != '10.05':
+        raise ValueError('Expected reviewed referrals version 10.05')
+
+
 def metadata(info, php):
     code = "error_reporting(E_ALL); $m=parse_ini_string(stream_get_contents(STDIN), false, INI_SCANNER_RAW); if (!is_array($m)) exit(2); echo json_encode($m, JSON_THROW_ON_ERROR);"
     result = subprocess.run([php, '-r', code], input=info, text=True,
@@ -82,6 +87,7 @@ def build_reviewed(core, output, selection_path, tag, source_id, php='php', requ
         info = metadata(inspect_tar(output / filename), php)
         if info.get('name') != entry['id']:
             raise ValueError('Exported addon identity mismatch')
+        check_referrals_version(entry['id'], info.get('version'))
         licence = info.get('licence', '')
         if not licence or not info.get('version'):
             raise ValueError('Missing exported licence/version')
