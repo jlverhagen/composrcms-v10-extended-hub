@@ -4,14 +4,14 @@ import io
 import tarfile
 
 NAME = 'member_xlsx_export'
-TARGET = '2026.12.1-alpha.44'
-DIGEST = '1ed42f1acbf567d261d730378098acf8dd2540cd36c60f38b54e8e78fee5c221'
+TARGET = '2026.12.1-alpha.45'
+DIGEST = '8b7b87e2fd7c830f955b891dbd2e6639f7d4becf2d9bf84df7ad23bb5208efac'
 FILES = {
     f'adminzone/pages/modules_custom/admin_{NAME}.php',
     *(f'sources_custom/{NAME}_{part}.php' for part in ('adapter', 'workbook', 'scratch', 'recovery')),
     *(f'sources_custom/hooks/systems/{hook}/{NAME}.php' for hook in ('addon_registry', 'tasks', 'cron')),
 }
-INFO = dict(name=NAME, version='10.02', author='Extended', organisation='Extended',
+INFO = dict(name=NAME, version='10.03', author='Extended', organisation='Extended',
             category='Uncategorised/Alpha', copyright_attribution='',
             licence='Licensed on the same terms as Composr',
             description='Export member IDs and usernames to XLSX',

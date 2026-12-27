@@ -71,9 +71,17 @@ class ReviewedSelectionTests(unittest.TestCase):
                           sha256='0fcc72792b3d51766c15b748cfb67694224a0319e0d6a7ab927da9ab6320a87f',
                           extended_compatibility=dict(COMPATIBILITY, minimum='2026.12.1-alpha.43',
                                                       maximum='2026.12.1-alpha.43'))
+        previous = dict(entry, version='10.02',
+                        sha256='1ed42f1acbf567d261d730378098acf8dd2540cd36c60f38b54e8e78fee5c221',
+                        extended_compatibility=dict(COMPATIBILITY, minimum='2026.12.1-alpha.44',
+                                                    maximum='2026.12.1-alpha.44'))
         self.assertTrue(validate(historical))
-        self.assertEqual(INFO['version'], '10.02')
-        self.assertEqual(COMPATIBILITY['minimum'], '2026.12.1-alpha.44')
+        self.assertTrue(validate(previous))
+        for field in ('version', 'sha256', 'extended_compatibility'):
+            self.assertFalse(validate({**entry, field: previous[field]}))
+            self.assertFalse(validate({**previous, field: entry[field]}))
+        self.assertEqual(INFO['version'], '10.03')
+        self.assertEqual(COMPATIBILITY['minimum'], '2026.12.1-alpha.45')
         self.assertEqual(COMPATIBILITY['maximum'], COMPATIBILITY['minimum'])
         for field in ('version', 'sha256', 'extended_compatibility'):
             self.assertFalse(validate({**entry, field: historical[field]}))
