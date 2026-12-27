@@ -37,6 +37,17 @@ def main():
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
     result = json.loads(run.stdout)
     assert not result['failures'], result['failures']
+    assert result['cases'] >= 116 and result['checks'] >= 332, 'incomplete referrals fixture'
+    # Exercise the actual site/forum SQL adapters, lifecycle and privacy assertions separately.
+    lifecycle = core / 'docs/extended/probes/referrals-report-198.php'
+    run = subprocess.run(['php', '-d', 'display_errors=stderr', str(lifecycle)],
+                         text=True, capture_output=True)
+    (output / 'lifecycle.stdout').write_text(run.stdout)
+    (output / 'lifecycle.stderr').write_text(run.stderr)
+    assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
+    match = re.fullmatch(re.escape(result['php']) + r' PASS (\d+) checks', run.stdout.strip())
+    assert match and int(match[1]) >= 356, run.stdout
+    result['lifecycle_checks'] = int(match[1])
     support = ['sources/global.php', 'sources/notifications.php', 'sources/cns_join.php', 'sources/hooks/systems/ecommerce/usergroup.php', 'sources/hooks/systems/ecommerce/cart_orders.php']
     historical = 'd3a70a87f9077964b88045765776c1f1f9a83946'
     with tempfile.TemporaryDirectory(prefix='referrals-baseline-') as temp:
@@ -49,7 +60,12 @@ def main():
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(core / path, dest)
-        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(baseline), str(output / 'baseline-state'), '--baseline'], text=True, capture_output=True)
+        # Keep the v10 negative control independent of changes to the 10.05 API.
+        legacy = baseline / 'legacy-probe.php'
+        legacy.write_bytes(subprocess.check_output([
+            'git', '-C', str(core), 'show',
+            '7b63d4c8cdf30e9184b6c5e370c3f17322980e89:docs/extended/probes/referrals-isolated.php']))
+        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(legacy), str(baseline), str(output / 'baseline-state'), '--baseline'], text=True, capture_output=True)
         (output / 'baseline.stdout').write_text(run.stdout)
         (output / 'baseline.stderr').write_text(run.stderr)
         assert run.returncode != 0 and not run.stderr, (run.stdout, run.stderr)
@@ -58,8 +74,22 @@ def main():
         assert any('parse_ini_file' in f['error'] or 'foreach' in f['error'] or 'Undefined array key' in f['error'] for f in baseline_result['failures']), baseline_result
         result['baseline_failures'] = baseline_result['failures']
     result['changed_payloads'] = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert len(result['changed_payloads']) == 7, result['changed_payloads']
-    php_files = [core / p for p in files if p.endswith('.php')] + [probe] + [core / p for p in support]
+    expected_changes = {
+        'adminzone/pages/modules_custom/admin_referrals.php',
+        'lang_custom/EN/referrals.ini',
+        'sources_custom/cns_join.php',
+        'sources_custom/hooks/modules/members/referrals.php',
+        'sources_custom/hooks/systems/addon_registry/referrals.php',
+        'sources_custom/hooks/systems/ecommerce/cart_orders.php',
+        'sources_custom/hooks/systems/ecommerce/usergroup.php',
+        'sources_custom/hooks/systems/notifications/referral_staff.php',
+        'sources_custom/hooks/systems/page_groupings/referrals.php',
+        'sources_custom/hooks/systems/startup/referrals.php',
+        'sources_custom/referrals.php',
+        'text_custom/referrals.txt',
+    }
+    assert set(result['changed_payloads']) == expected_changes, result['changed_payloads']
+    php_files = [core / p for p in files if p.endswith('.php')] + [probe, lifecycle] + [core / p for p in support]
     transformed = [output / 'probe-state' / (name + '-transformed.php') for name in ['join', 'usergroup', 'cart']]
     for path in php_files + transformed:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -81,6 +111,13 @@ def main():
     tar_path = tars / 'referrals-10.x.tar'
     count = 0
     with tarfile.open(tar_path) as archive:
+        assert sorted(archive.getnames()) == sorted(files + ['addon.inf'])
+        metadata = archive.extractfile('addon.inf').read().decode('utf-8')
+        for field, value in {'name': 'referrals', 'version': '10.05',
+                             'extended_distribution': 'composrcms-v10-extended',
+                             'min_cms_version': '2026.12.1-alpha.45',
+                             'extended_install_api': 'referrals-1'}.items():
+            assert re.findall(r'^' + field + r'="([^"]*)"$', metadata, re.M) == [value], field
         for member in archive.getmembers():
             if member.isfile() and member.name != 'addon.inf':
                 assert member.name in files
@@ -93,7 +130,11 @@ def main():
     catalogue_path = output.parent / 'reviewed-candidate/catalogue.json'
     if catalogue_path.is_file():
         entry=next(e for e in json.loads(catalogue_path.read_text())['addons'] if e['id']=='referrals')
-        assert entry['sha256']==result['package_sha256']
+        assert entry['sha256'] == result['package_sha256']
+        assert entry['version'] == '10.05'
+        assert entry['extended_compatibility'] == {
+            'distribution': 'composrcms-v10-extended', 'minimum': '2026.12.1-alpha.45',
+            'install_api': 'referrals-1'}
         result['full_candidate_identity_matches']=True
     (output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print('REFERRALS_SUMMARY ' + json.dumps(result))
