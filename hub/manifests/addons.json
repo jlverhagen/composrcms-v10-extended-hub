@@ -1073,8 +1073,8 @@
         "dependencies": [],
         "distribution": "composrcms-v10-extended",
         "install_api": 1,
-        "maximum": "2026.12.1-alpha.45",
-        "minimum": "2026.12.1-alpha.45",
+        "maximum": "2026.12.1-alpha.44",
+        "minimum": "2026.12.1-alpha.44",
         "schema": 2,
         "scope": "export"
       },
@@ -1084,8 +1084,8 @@
       "php_compatibility": {
         "minimum": "8.2"
       },
-      "sha256": "8b7b87e2fd7c830f955b891dbd2e6639f7d4becf2d9bf84df7ad23bb5208efac",
-      "version": "10.03"
+      "sha256": "1ed42f1acbf567d261d730378098acf8dd2540cd36c60f38b54e8e78fee5c221",
+      "version": "10.02"
     },
     {
       "author": "Kamen Blaginov",
