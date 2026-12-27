@@ -7,12 +7,37 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'publisher'))
-from sync_pilot_catalogues import BASE, assets_for, validate_candidate, public_directory
+from sync_pilot_catalogues import BASE, REPO, recent_releases, assets_for, validate_candidate, public_directory
 
 
 class PilotSyncTests(unittest.TestCase):
+    def test_release_pages_are_lazy_and_bounded(self):
+        with patch('sync_pilot_catalogues.get_url', return_value=json.dumps([{}] * 10)) as fetch:
+            releases = recent_releases()
+            next(releases)
+            self.assertEqual(fetch.call_count, 1)
+            self.assertEqual(len(list(releases)), 29)
+            self.assertEqual(fetch.call_args_list, [
+                call(f'https://api.github.com/repos/{REPO}/releases?per_page=10&page={page}', 4 * 1024 * 1024)
+                for page in range(1, 4)
+            ])
+
+    def test_short_release_page_finishes_search_in_order(self):
+        data = [{'id': i} for i in range(12)]
+        with patch('sync_pilot_catalogues.get_url', side_effect=[json.dumps(data[:10]), json.dumps(data[10:])]):
+            self.assertEqual(list(recent_releases()), data)
+        with patch('sync_pilot_catalogues.get_url', return_value='[]'):
+            self.assertEqual(list(recent_releases()), [])
+
+    def test_invalid_release_page_stops_publication(self):
+        for bad in ({}, [None], [{}] * 11):
+            with patch('sync_pilot_catalogues.get_url', return_value=json.dumps(bad)):
+                with self.assertRaises(ValueError):
+                    list(recent_releases())
+
     def setUp(self):
         self.tag = 'addons-2026.12.1-alpha.87'
         self.selection = {'schema_version': 1, 'reviewed_core_commit': 'a' * 40,
