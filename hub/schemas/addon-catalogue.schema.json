@@ -179,10 +179,36 @@
           ]
         },
         "else": {
-          "not": {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "referrals"
+              },
+              "version": {
+                "const": "10.05"
+              }
+            }
+          },
+          "then": {
             "required": [
               "extended_compatibility"
-            ]
+            ],
+            "properties": {
+              "extended_compatibility": {
+                "const": {
+                  "distribution": "composrcms-v10-extended",
+                  "minimum": "2026.12.1-alpha.45",
+                  "install_api": "referrals-1"
+                }
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "extended_compatibility"
+              ]
+            }
           }
         }
       }
