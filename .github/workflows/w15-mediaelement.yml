@@ -585,9 +585,15 @@ jobs:
       - name: Build verified reviewed publication
         env:
           RUN_NUMBER: ${{ github.run_number }}
+          PREVIOUS_HUB: ${{ github.event.before }}
+          REVIEWED_CORE: ${{ steps.source.outputs.sha }}
         run: |
           set -euo pipefail
           tag="addons-$(date -u +%Y.%m).1-alpha.$RUN_NUMBER"
+          # This coordinated release was rehearsed as alpha.155 before PR checks advanced the counter.
+          if [[ "$PREVIOUS_HUB" == "7d5a105abf9eb25818bf032ccc95c897fa2dd6f3" && "$REVIEWED_CORE" == "9f0fca284492f3d656dc9e29a62f0835649606f0" ]]; then
+            tag="addons-2026.12.1-alpha.155"
+          fi
           echo "ADDON_TAG=$tag" >> "$GITHUB_ENV"
           docker build --pull --build-arg PHP_MINOR=8.2 --tag addon-publisher --file hub/tests/php-components.Dockerfile hub/tests
           docker run --rm --network none --user "$(id -u):$(id -g)" --mount "type=bind,source=$GITHUB_WORKSPACE,target=/checkpoint" --workdir /checkpoint addon-publisher \
