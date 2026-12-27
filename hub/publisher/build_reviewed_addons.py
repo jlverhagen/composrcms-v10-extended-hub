@@ -36,6 +36,21 @@ def select_addons(selection, requested=None):
     return [reviewed[addon] for addon in ids]
 
 
+def check_referrals_version(addon_id, version):
+    if addon_id == 'referrals' and version != '10.05':
+        raise ValueError('Expected reviewed referrals version 10.05')
+
+
+def referrals_compatibility(info):
+    expected = {'extended_distribution': 'composrcms-v10-extended',
+                'min_cms_version': '2026.12.1-alpha.45',
+                'extended_install_api': 'referrals-1'}
+    if any(info.get(key) != value for key, value in expected.items()):
+        raise ValueError('Incorrect referrals Core requirements')
+    return {'distribution': info['extended_distribution'], 'minimum': info['min_cms_version'],
+            'install_api': info['extended_install_api']}
+
+
 def metadata(info, php):
     code = "error_reporting(E_ALL); $m=parse_ini_string(stream_get_contents(STDIN), false, INI_SCANNER_RAW); if (!is_array($m)) exit(2); echo json_encode($m, JSON_THROW_ON_ERROR);"
     result = subprocess.run([php, '-r', code], input=info, text=True,
@@ -82,6 +97,7 @@ def build_reviewed(core, output, selection_path, tag, source_id, php='php', requ
         info = metadata(inspect_tar(output / filename), php)
         if info.get('name') != entry['id']:
             raise ValueError('Exported addon identity mismatch')
+        check_referrals_version(entry['id'], info.get('version'))
         licence = info.get('licence', '')
         if not licence or not info.get('version'):
             raise ValueError('Missing exported licence/version')
@@ -98,6 +114,8 @@ def build_reviewed(core, output, selection_path, tag, source_id, php='php', requ
             result['dependencies'] = dependencies
         if entry['id'] == export.NAME:
             result['extended_compatibility'] = export.COMPATIBILITY
+        if entry['id'] == 'referrals':
+            result['extended_compatibility'] = referrals_compatibility(info)
         catalogue_entries.append(result)
     issued = int(time.time()) if now is None else now
     source = {'schema_version': 1, 'source_id': source_id, 'issued_at': issued,

@@ -4,12 +4,25 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'publisher'))
-from build_reviewed_addons import select_addons, TAG
+from build_reviewed_addons import select_addons, TAG, check_referrals_version, referrals_compatibility
 
 
 class ReviewedSelectionTests(unittest.TestCase):
     def setUp(self):
         self.selection = json.loads((Path(__file__).resolve().parents[1] / 'manifests/reviewed-addons.json').read_text())
+
+    def test_referrals_requirements(self):
+        fields = {'extended_distribution': 'composrcms-v10-extended',
+                  'min_cms_version': '2026.12.1-alpha.45',
+                  'extended_install_api': 'referrals-1'}
+        self.assertEqual(referrals_compatibility(fields), {
+            'distribution': 'composrcms-v10-extended', 'minimum': '2026.12.1-alpha.45',
+            'install_api': 'referrals-1'})
+        for key in fields:
+            with self.assertRaises(ValueError):
+                referrals_compatibility({k: v for k, v in fields.items() if k != key})
+            with self.assertRaises(ValueError):
+                referrals_compatibility(dict(fields, **{key: '2026.12.1-alpha.44'}))
 
     def test_default_is_complete_reviewed_set(self):
         selected = select_addons(self.selection)
@@ -58,9 +71,17 @@ class ReviewedSelectionTests(unittest.TestCase):
                           sha256='0fcc72792b3d51766c15b748cfb67694224a0319e0d6a7ab927da9ab6320a87f',
                           extended_compatibility=dict(COMPATIBILITY, minimum='2026.12.1-alpha.43',
                                                       maximum='2026.12.1-alpha.43'))
+        previous = dict(entry, version='10.02',
+                        sha256='1ed42f1acbf567d261d730378098acf8dd2540cd36c60f38b54e8e78fee5c221',
+                        extended_compatibility=dict(COMPATIBILITY, minimum='2026.12.1-alpha.44',
+                                                    maximum='2026.12.1-alpha.44'))
         self.assertTrue(validate(historical))
-        self.assertEqual(INFO['version'], '10.02')
-        self.assertEqual(COMPATIBILITY['minimum'], '2026.12.1-alpha.44')
+        self.assertTrue(validate(previous))
+        for field in ('version', 'sha256', 'extended_compatibility'):
+            self.assertFalse(validate({**entry, field: previous[field]}))
+            self.assertFalse(validate({**previous, field: entry[field]}))
+        self.assertEqual(INFO['version'], '10.03')
+        self.assertEqual(COMPATIBILITY['minimum'], '2026.12.1-alpha.45')
         self.assertEqual(COMPATIBILITY['maximum'], COMPATIBILITY['minimum'])
         for field in ('version', 'sha256', 'extended_compatibility'):
             self.assertFalse(validate({**entry, field: historical[field]}))
@@ -75,6 +96,14 @@ class ReviewedSelectionTests(unittest.TestCase):
             self.assertFalse(validate(dict(entry, extended_compatibility={**COMPATIBILITY, field: value})))
         del entry['extended_compatibility']
         self.assertFalse(validate(entry))
+
+    def test_referrals_upgrade_version(self):
+        self.assertEqual(select_addons(self.selection, ['referrals'])[0]['id'], 'referrals')
+        check_referrals_version('referrals', '10.05')
+        for version in [None, '10', '10.04', '10.050', '10.06']:
+            with self.assertRaises(ValueError):
+                check_referrals_version('referrals', version)
+        check_referrals_version('member_xlsx_export', '10.02')
 
     def test_release_tag_validation(self):
         self.assertIsNotNone(TAG.fullmatch('addons-2026.11.1-alpha.26'))
