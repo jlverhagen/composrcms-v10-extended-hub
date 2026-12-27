@@ -201,7 +201,11 @@ foreach (array_unique($ids) as $id) {
             }
         }
 
-        $filename = $id . '-' . get_version_branch(floatval($info['version'])) . '.tar';
+        // The Hub download branch identifies the CMS series. The referrals
+        // database revision belongs in addon.inf, not in the asset name.
+        $filename = ($id === 'referrals' && strval($info['version']) === '10.05')
+            ? 'referrals-10.x.tar'
+            : $id . '-' . get_version_branch(floatval($info['version'])) . '.tar';
         $stage = '.addon-build-' . bin2hex(random_bytes(12));
         if (!mkdir($output . '/' . $stage, 0700)) {
             throw new RuntimeException('Could not create a staging directory.');
