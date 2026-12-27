@@ -39,16 +39,25 @@ def main():
     for path in files:
         assert (core / path).is_file() and not (core / path).is_symlink()
         os.utime(core / path, (snapshot_mtime, snapshot_mtime))
-    review_only = any((core / path).read_bytes() != subprocess.check_output(
+    revised = any((core / path).read_bytes() != subprocess.check_output(
         ['git', '-C', str(core), 'show', LEGACY + ':' + path]) for path in files)
     with tempfile.TemporaryDirectory(prefix='static-export-fixtures-') as temp:
-        run, result = run_probe(probe, core, Path(temp))
+        scratch = Path(temp) / 'scratch'
+        run, result = run_probe(probe, core, scratch)
         assert run.returncode == 0 and not result['failures'], result
         generated_count = len(result['generated_mailer_files'])
-        if review_only:
-            assert result['review_only'] is True and generated_count == 0
+        if revised:
+            assert result['confirmed_tar'] is True and generated_count == 0
+            with tarfile.open(scratch / 'verified.tar', 'r:') as archive:
+                assert archive.getnames() == ['page-1.htm', 'page-2.htm', 'image-1.png']
+                assert all(m.isfile() and m.mode == 0o644 and m.mtime == 0 for m in archive)
+                first = archive.extractfile('page-1.htm').read()
+                assert b'href="page-2.htm"' in first and b'src="image-1.png"' in first
+                assert b'Public news' in archive.extractfile('page-2.htm').read()
+                image = archive.extractfile('image-1.png').read()
+                assert image.startswith(b'\x89PNG\r\n\x1a\n') and b'unwanted-metadata' not in image
         else:
-            assert not result.get('review_only') and generated_count > 0
+            assert not result.get('confirmed_tar') and generated_count > 0
         for generated in result['generated_mailer_files']:
             check = subprocess.run(['php', '-l', generated], text=True, capture_output=True)
             assert check.returncode == 0 and not check.stderr, (check.stdout, check.stderr)
@@ -73,7 +82,7 @@ def main():
         assert all(f['case'].startswith(('registry/', 'dependency ', 'sitemap callback ', 'entry export ')) for f in old['failures']), old
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
     expected = {registry, 'sources_custom/static_export.php', 'adminzone/pages/minimodules_custom/static_export.php'}
-    if review_only:
+    if revised:
         expected.add('sources_custom/hooks/systems/page_groupings/static_export.php')
     assert set(changed) == expected, changed
     php_files = [core / p for p in files] + [probe]
