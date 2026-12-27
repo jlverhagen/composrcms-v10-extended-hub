@@ -100,10 +100,22 @@ def download(asset, destination):
 
 
 
+def recent_releases():
+    """Search up to 30 releases without loading all their asset metadata at once."""
+    for page in range(1, 4):
+        url = f'https://api.github.com/repos/{REPO}/releases?per_page=10&page={page}'
+        batch = json.loads(get_url(url, 4 * 1024 * 1024))
+        if not isinstance(batch, list) or len(batch) > 10 or not all(isinstance(r, dict) for r in batch):
+            raise ValueError('invalid release page')
+        yield from batch
+        if len(batch) < 10:
+            break
+
+
 def reconcile(settings):
     selection = json.loads(get_url(SELECTION, 262144))
     select_addons(selection)
-    releases = json.loads(get_url(f'https://api.github.com/repos/{REPO}/releases?per_page=30', 4 * 1024 * 1024))
+    releases = recent_releases()
     cache = Path(settings['cache']); cache.mkdir(mode=0o700, exist_ok=True)
     candidate = None
     # Never select a draft, an old selection, or an arbitrary package URL.
