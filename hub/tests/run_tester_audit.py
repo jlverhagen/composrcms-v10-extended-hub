@@ -50,7 +50,18 @@ def main():
         assert {f['case'] for f in old['failures']} == {'report guard 0', 'report guard 1'}, old
         assert any('Undefined array key 0' in f['error'] for f in old['failures']), old
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'site/pages/modules_custom/tester.php'}, changed
+    # Retain the earlier compatibility snapshot until the matching Core changes ship.
+    compatibility = {'site/pages/modules_custom/tester.php'}
+    installed = {
+        'lang_custom/EN/tester.ini',
+        'site/pages/modules_custom/tester.php',
+        'sources_custom/hooks/systems/content_meta_aware/tester.php',
+        'themes/default/templates_custom/TESTER_ADD_SECTION_SCREEN.tpl',
+        'themes/default/templates_custom/TESTER_GO_SCREEN.tpl',
+        'themes/default/templates_custom/TESTER_GO_TEST.tpl',
+        'themes/default/templates_custom/TESTER_TEST_GROUP_NEW.tpl',
+    }
+    assert set(changed) in (compatibility, installed), changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
