@@ -27,7 +27,13 @@ def main():
     probe = core / 'docs/extended/probes/stealr-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/stealr.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1])
-    assert len(files) == len(set(files)) == 7
+    destination = 'sources_custom/hooks/systems/config/stealr_destination.php'
+    revised = destination in files
+    extra = {'sources_custom/hooks/systems/page_groupings/stealr.php', 'adminzone/pages/minimodules_custom/stealr_history.php'}
+    recovery = bool(extra.intersection(files))
+    if recovery:
+        assert revised and extra.issubset(files)
+    assert len(files) == len(set(files)) == (10 if recovery else 8 if revised else 7)
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -40,18 +46,27 @@ def main():
     historical = '14398a2a542141b602d345652f9feb3ec629c556'
     with tempfile.TemporaryDirectory(prefix='stealr-baseline-') as temp:
         baseline = Path(temp) / 'core'
-        for path in files + ['sources/cns_groups2.php']:
+        for path in [p for p in files if p != destination and p not in extra] + ['sources/cns_groups2.php']:
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
-        run, old = run_probe(probe, baseline, Path(temp) / 'scratch')
+        legacy_probe = Path(temp) / 'legacy.php'
+        legacy_probe.write_bytes(subprocess.check_output([
+            'git', '-C', str(core), 'show',
+            '9f0fca284492f3d656dc9e29a62f0835649606f0:docs/extended/probes/stealr-isolated.php']))
+        run, old = run_probe(legacy_probe, baseline, Path(temp) / 'scratch')
         (output / 'baseline.stdout').write_text(run.stdout)
         assert run.returncode != 0 and len(old['failures']) >= 15, old
         assert any('array_rand()' in f['error'] and f['error'].startswith('ValueError:') for f in old['failures']), old
         assert any('count()' in f['error'] and f['error'].startswith('TypeError:') for f in old['failures']), old
         assert all(f['case'].startswith(('registry/', 'context guard ', 'strategy ', 'group selector ', 'empty group ', 'random query ')) for f in old['failures']), old
-    changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'sources_custom/hooks/systems/addon_registry/stealr.php', 'sources_custom/hooks/systems/cron/stealr.php'}, changed
+    changed = [p for p in files if p in extra or p == destination or (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
+    expected = {registry, 'sources_custom/hooks/systems/cron/stealr.php'}
+    if revised:
+        expected.update({destination, 'lang_custom/EN/stealr.ini'})
+    if recovery:
+        expected.update(extra)
+    assert set(changed) == expected, changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe, core / 'sources/cns_groups2.php']
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -61,7 +76,7 @@ def main():
     run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(tars), 'stealr'], text=True, capture_output=True)
     (output / 'package.stdout').write_text(run.stdout)
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
-    tar_path = tars / 'stealr-10.x.tar'
+    tar_path = tars / ('stealr-10.01.x.tar' if recovery else 'stealr-10.x.tar')
     found = []
     with tarfile.open(tar_path) as archive:
         for member in archive.getmembers():
@@ -70,8 +85,21 @@ def main():
                 assert archive.extractfile(member).read() == (core / member.name).read_bytes()
                 found.append(member.name)
     assert set(found) == set(files)
+    if revised:
+        with tempfile.TemporaryDirectory(prefix='stealr-payload-') as temp:
+            payload = Path(temp) / 'core'
+            with tarfile.open(tar_path) as archive:
+                for path in files:
+                    target = payload / path
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(archive.extractfile(path).read())
+            helper = 'sources/cns_groups2.php'
+            (payload / 'sources').mkdir()
+            (payload / helper).write_bytes((core / helper).read_bytes())
+            check, packaged = run_probe(probe, payload, Path(temp) / 'scratch')
+            assert check.returncode == 0 and packaged == result, packaged
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=7, baseline_failures=old['failures'], changed_payloads=changed,
+                  syntax_checks=len(php_files), package_payloads=len(files), baseline_failures=old['failures'], changed_payloads=changed,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     catalogue_path = output.parent / 'reviewed-candidate/catalogue.json'
     if catalogue_path.is_file():
