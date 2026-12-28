@@ -29,7 +29,11 @@ def main():
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1])
     destination = 'sources_custom/hooks/systems/config/stealr_destination.php'
     revised = destination in files
-    assert len(files) == len(set(files)) == (8 if revised else 7)
+    extra = {'sources_custom/hooks/systems/page_groupings/stealr.php', 'adminzone/pages/minimodules_custom/stealr_history.php'}
+    recovery = bool(extra.intersection(files))
+    if recovery:
+        assert revised and extra.issubset(files)
+    assert len(files) == len(set(files)) == (10 if recovery else 8 if revised else 7)
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -42,7 +46,7 @@ def main():
     historical = '14398a2a542141b602d345652f9feb3ec629c556'
     with tempfile.TemporaryDirectory(prefix='stealr-baseline-') as temp:
         baseline = Path(temp) / 'core'
-        for path in [p for p in files if p != destination] + ['sources/cns_groups2.php']:
+        for path in [p for p in files if p != destination and p not in extra] + ['sources/cns_groups2.php']:
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
@@ -56,10 +60,12 @@ def main():
         assert any('array_rand()' in f['error'] and f['error'].startswith('ValueError:') for f in old['failures']), old
         assert any('count()' in f['error'] and f['error'].startswith('TypeError:') for f in old['failures']), old
         assert all(f['case'].startswith(('registry/', 'context guard ', 'strategy ', 'group selector ', 'empty group ', 'random query ')) for f in old['failures']), old
-    changed = [p for p in files if p == destination or (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
+    changed = [p for p in files if p in extra or p == destination or (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
     expected = {registry, 'sources_custom/hooks/systems/cron/stealr.php'}
     if revised:
         expected.update({destination, 'lang_custom/EN/stealr.ini'})
+    if recovery:
+        expected.update(extra)
     assert set(changed) == expected, changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe, core / 'sources/cns_groups2.php']
     for path in php_files:
