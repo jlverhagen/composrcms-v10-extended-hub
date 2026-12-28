@@ -76,7 +76,7 @@ def main():
     run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(tars), 'stealr'], text=True, capture_output=True)
     (output / 'package.stdout').write_text(run.stdout)
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
-    tar_path = tars / 'stealr-10.x.tar'
+    tar_path = tars / ('stealr-10.01.x.tar' if recovery else 'stealr-10.x.tar')
     found = []
     with tarfile.open(tar_path) as archive:
         for member in archive.getmembers():
