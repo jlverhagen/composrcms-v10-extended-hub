@@ -1,4 +1,4 @@
-"""Actual report module with captured application services; no real CMS/SQL/posts/unvalidation effects."""
+"""Exercise the isolated Thumbnail Editor and compare package payloads with the historical baseline."""
 import argparse
 import hashlib
 import json
@@ -38,7 +38,9 @@ def main():
     probe = core / 'docs/extended/probes/thumbnail-editor-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/thumbnail_editor.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1])
-    assert len(files) == len(set(files)) == 9
+    symbol = 'sources_custom/hooks/systems/symbols/THUMBNAIL_EDITOR.php'
+    original = [p for p in files if p != symbol]
+    assert len(original) == 9 and len(files) == len(set(files))
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -51,7 +53,7 @@ def main():
     historical = 'b57b8590cb3ba3f3b516d820a4eb2d273a946b7c'
     with tempfile.TemporaryDirectory(prefix='thumbnail_editor-baseline-') as temp:
         baseline = Path(temp) / 'core'
-        for path in files + ['sources/images.php']:
+        for path in original + ['sources/images.php']:
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
@@ -60,8 +62,19 @@ def main():
         assert len(old['failures']) >= 15, old
         assert any('Undefined array key' in f['error'] for f in old['failures']), old
         assert any('crop destination' in f['case'] for f in old['failures']), old
-    changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'data_custom/upload-crop/upload_crop_v1.2.php'}, changed
+    changed = [p for p in original if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
+    expected = {'data_custom/upload-crop/upload_crop_v1.2.php'}
+    if symbol in files:
+        changed.append(symbol)
+        template = 'themes/default/templates_custom/MEDIA_IMAGE_WEBSAFE.tpl'
+        expected.update({symbol, registry, template})
+        installer = (core / 'sources/addons2.php').read_text()
+        if 'function thumbnail_editor_template_conflict()' in installer:
+            guard = installer.split('function thumbnail_editor_template_conflict()', 1)[1].split('\n}', 1)[0]
+            historical_template = subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + template])
+            for payload in [historical_template, (core / template).read_bytes()]:
+                assert hashlib.sha256(payload).hexdigest() in guard, 'review the stock template fingerprints before packaging'
+    assert set(changed) == expected, changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -81,7 +94,7 @@ def main():
                 found.append(member.name)
     assert set(found) == set(files)
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=9, baseline_failures=old['failures'], changed_payloads=changed,
+                  syntax_checks=len(php_files), package_payloads=len(files), baseline_failures=old['failures'], changed_payloads=changed,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     catalogue_path = output.parent / 'reviewed-candidate/catalogue.json'
     if catalogue_path.is_file():
