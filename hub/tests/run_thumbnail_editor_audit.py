@@ -1,4 +1,4 @@
-"""Actual report module with captured application services; no real CMS/SQL/posts/unvalidation effects."""
+"""Exercise the isolated Thumbnail Editor and compare package payloads with the historical baseline."""
 import argparse
 import hashlib
 import json
@@ -38,9 +38,9 @@ def main():
     probe = core / 'docs/extended/probes/thumbnail-editor-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/thumbnail_editor.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1])
-    assert len(files) == len(set(files)) == (10 if 'sources_custom/hooks/systems/symbols/THUMBNAIL_EDITOR.php' in files else 9)
     symbol = 'sources_custom/hooks/systems/symbols/THUMBNAIL_EDITOR.php'
     original = [p for p in files if p != symbol]
+    assert len(original) == 9 and len(files) == len(set(files))
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -66,7 +66,14 @@ def main():
     expected = {'data_custom/upload-crop/upload_crop_v1.2.php'}
     if symbol in files:
         changed.append(symbol)
-        expected.update({symbol, registry, 'themes/default/templates_custom/MEDIA_IMAGE_WEBSAFE.tpl'})
+        template = 'themes/default/templates_custom/MEDIA_IMAGE_WEBSAFE.tpl'
+        expected.update({symbol, registry, template})
+        installer = (core / 'sources/addons2.php').read_text()
+        if 'function thumbnail_editor_template_conflict()' in installer:
+            guard = installer.split('function thumbnail_editor_template_conflict()', 1)[1].split('\n}', 1)[0]
+            historical_template = subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + template])
+            for payload in [historical_template, (core / template).read_bytes()]:
+                assert hashlib.sha256(payload).hexdigest() in guard, 'review the stock template fingerprints before packaging'
     assert set(changed) == expected, changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
