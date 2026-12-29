@@ -27,11 +27,16 @@ def main():
     probe = core / 'docs/extended/probes/transliteration-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/transliteration.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1].split(');', 1)[0])
-    notices = {
+    # PR CI checks the reviewed Core pin until a separate publication decision.
+    # Only the byte-exact historical registry may omit the notice payloads.
+    historical = '4274e388b6e33a4bae5aab8333c03a5ea3b6fca6'
+    legacy = (core / registry).read_bytes() == subprocess.check_output(
+        ['git', '-C', str(core), 'show', historical + ':' + registry])
+    notices = set() if legacy else {
         'sources_custom/Transliterator/' + name
         for name in ('NOTICE.txt', 'ARTISTIC.txt', 'LGPL-2.1.txt', 'CPAL-1.0.txt')
     }
-    assert len(files) == len(set(files)) == 183
+    assert len(files) == len(set(files)) == 179 + len(notices)
     assert {p for p in files if not p.endswith('.php')} == notices
     for notice in notices:
         assert (core / notice).stat().st_size > 1000
@@ -45,7 +50,6 @@ def main():
         run, result = run_probe(probe, core, Path(temp))
     (output / 'native.stdout').write_text(run.stdout)
     assert run.returncode == 0 and not result['failures'], result
-    historical = '4274e388b6e33a4bae5aab8333c03a5ea3b6fca6'
     existing = subprocess.run(['php', str(probe), str(core), '-', 'existing'], text=True, capture_output=True)
     assert existing.returncode == 0 and not existing.stderr, (existing.stdout, existing.stderr)
     result['preexisting_function_probe'] = json.loads(existing.stdout)
@@ -60,7 +64,10 @@ def main():
         assert run.returncode != 0 and len(old['failures']) >= 18, old
         assert any('invalid byte preservation' in f['case'] for f in old['failures']), old
     changed = [p for p in original if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'sources_custom/Transliterator/Transliterator.php', registry}, changed
+    expected = {'sources_custom/Transliterator/Transliterator.php'}
+    if not legacy:
+        expected.add(registry)
+    assert set(changed) == expected, changed
     changed.extend(sorted(notices))
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
