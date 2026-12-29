@@ -201,10 +201,11 @@ foreach (array_unique($ids) as $id) {
             }
         }
 
-        // The Hub download branch identifies the CMS series. The referrals
-        // database revision belongs in addon.inf, not in the asset name.
-        $filename = ($id === 'referrals' && strval($info['version']) === '10.05')
-            ? 'referrals-10.x.tar'
+        // Reviewed revisions retain the CMS series filename. create_addon
+        // records the actual revision in addon.inf for upgrade detection.
+        $revisions = array('referrals' => '10.05', 'stealr' => '10.01', 'translation' => '10.01', 'transliteration' => '10.01');
+        $filename = (isset($revisions[$id]) && strval($info['version']) === $revisions[$id])
+            ? $id . '-10.x.tar'
             : $id . '-' . get_version_branch(floatval($info['version'])) . '.tar';
         $stage = '.addon-build-' . bin2hex(random_bytes(12));
         if (!mkdir($output . '/' . $stage, 0700)) {
