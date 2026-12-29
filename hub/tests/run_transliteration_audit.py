@@ -60,7 +60,7 @@ def main():
         assert run.returncode != 0 and len(old['failures']) >= 18, old
         assert any('invalid byte preservation' in f['case'] for f in old['failures']), old
     changed = [p for p in original if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'sources_custom/Transliterator/Transliterator.php', registry.relative_to(core).as_posix()}, changed
+    assert set(changed) == {'sources_custom/Transliterator/Transliterator.php', registry}, changed
     changed.extend(sorted(notices))
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
