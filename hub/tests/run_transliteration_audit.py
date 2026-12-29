@@ -27,7 +27,15 @@ def main():
     probe = core / 'docs/extended/probes/transliteration-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/transliteration.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1].split(');', 1)[0])
-    assert len(files) == len(set(files)) == 179
+    notices = {
+        'sources_custom/Transliterator/' + name
+        for name in ('NOTICE.txt', 'ARTISTIC.txt', 'LGPL-2.1.txt', 'CPAL-1.0.txt')
+    }
+    assert len(files) == len(set(files)) == 183
+    assert {p for p in files if not p.endswith('.php')} == notices
+    for notice in notices:
+        assert (core / notice).stat().st_size > 1000
+    original = [p for p in files if p not in notices]
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -43,7 +51,7 @@ def main():
     result['preexisting_function_probe'] = json.loads(existing.stdout)
     with tempfile.TemporaryDirectory(prefix='transliteration-baseline-') as temp:
         baseline = Path(temp) / 'core'
-        for path in files + ['sources/character_sets.php']:
+        for path in original + ['sources/character_sets.php']:
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
@@ -51,8 +59,9 @@ def main():
         (output / 'baseline.stdout').write_text(run.stdout)
         assert run.returncode != 0 and len(old['failures']) >= 18, old
         assert any('invalid byte preservation' in f['case'] for f in old['failures']), old
-    changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'sources_custom/Transliterator/Transliterator.php'}, changed
+    changed = [p for p in original if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
+    assert set(changed) == {'sources_custom/Transliterator/Transliterator.php', registry.relative_to(core).as_posix()}, changed
+    changed.extend(sorted(notices))
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -72,7 +81,7 @@ def main():
                 found.append(member.name)
     assert set(found) == set(files)
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=179, baseline_failures=old['failures'], changed_payloads=changed,
+                  syntax_checks=len(php_files), package_payloads=len(files), baseline_failures=old['failures'], changed_payloads=changed,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     if result['php'].startswith('8.2.') and not (output.parent / 'reviewed-candidate/catalogue.json').is_file():
         full = output.parent / 'reviewed-candidate'
