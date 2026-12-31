@@ -45,7 +45,17 @@ def main():
                   cases=sum(r['cases'] for r in results), scenarios=results, failures=[], limits=results[0]['limits'])
     historical = 'a35a34f1a01fca88ea65685172c31d61c0bae695'
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert changed == [], changed
+    # Keep the historical pin accepted while Core #237 is under review.
+    hook = 'sources_custom/hooks/systems/cns_implicit_usergroups/usergroup_intersection.php'
+    assert set(files) == {registry, hook}
+    if changed:
+        assert changed == [hook], changed
+        assert hashlib.sha256((core / hook).read_bytes()).hexdigest() == 'fecdba41676e00f6c7d347090ae3f5b1e49adce29b3631170a6c21da01834c42'
+        assert all(not r['diagnostic_observations'] for r in results)
+        assert all(r['cases'] >= 18 for r in results)
+        result['intersection_policy'] = 'validated-example'
+    else:
+        result['intersection_policy'] = 'historical-example'
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
