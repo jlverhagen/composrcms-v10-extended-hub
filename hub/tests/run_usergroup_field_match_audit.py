@@ -50,9 +50,17 @@ def main():
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
+        # #235 added helpers absent from the historical source. Only the negative
+        # control uses the pre-#235 probe. All candidate scenarios run above.
+        baseline_probe = Path(temp) / probe.name
+        probe_pin = '9f0fca284492f3d656dc9e29a62f0835649606f0'
+        baseline_probe.write_bytes(subprocess.check_output([
+            'git', '-C', str(core), 'show', probe_pin + ':' + probe.relative_to(core).as_posix()
+        ]))
+        result['baseline_probe_commit'] = probe_pin
         baseline_results = []
         for scenario in ['normal', 'null-default']:
-            run, old = run_probe(probe, baseline, scenario)
+            run, old = run_probe(baseline_probe, baseline, scenario)
             (output / ('baseline-' + scenario + '.json')).write_text(run.stdout)
             assert run.returncode != 0, old
             baseline_results.append(old)
