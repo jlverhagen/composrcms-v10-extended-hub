@@ -28,7 +28,12 @@ def main():
     probe = core / 'docs/extended/probes/wordpress-children-tempcode.php'
     registry = 'sources_custom/hooks/systems/addon_registry/wordpress_style_page_children.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1].split(');', 1)[0])
-    assert len(files) == len(set(files)) == 2
+    helper = 'sources_custom/wordpress_style_page_children.php'
+    modern = (core / helper).is_file()
+    expected = {registry, 'themes/default/templates_custom/BLOCK_MAIN_COMCODE_PAGE_CHILDREN.tpl'}
+    if modern:
+        expected.add(helper)
+    assert set(files) == expected and len(files) == len(expected)
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -38,8 +43,16 @@ def main():
     (output / 'native.stdout').write_text(run.stdout)
     assert run.returncode == 0 and not result['failures'], result
     historical = '8d1e94877184bf99780e6b319566f3c7f6d4b614'
-    changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert changed == [], changed
+    changed = [p for p in files if p == helper or
+               (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
+    if modern:
+        assert set(changed) == expected, changed
+        access = core / 'docs/extended/probes/child-access-241.php'
+        run = subprocess.run(['php', '-d', 'display_errors=stderr', str(access)], text=True, capture_output=True)
+        assert run.returncode == 0 and not run.stderr and 'passed' in run.stdout, (run.stdout, run.stderr)
+        result['access_probe'] = run.stdout.strip()
+    else:
+        assert changed == [], changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -59,7 +72,7 @@ def main():
                 found.append(member.name)
     assert set(found) == set(files)
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=2, changed_payloads=changed,
+                  syntax_checks=len(php_files), package_payloads=len(files), changed_payloads=changed,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     if result['php'].startswith('8.2.') and not (output.parent / 'reviewed-candidate/catalogue.json').is_file():
         full = output.parent / 'reviewed-candidate'
