@@ -96,7 +96,7 @@ def main():
     run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(tars), 'youtube_channel_integration_block'], text=True, capture_output=True)
     (output / 'package.stdout').write_text(run.stdout)
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
-    tar_path = tars / 'youtube_channel_integration_block-10.01.x.tar' if modern else tars / 'youtube_channel_integration_block-10.x.tar'
+    tar_path = tars / 'youtube_channel_integration_block-10.x.tar'
     found = []
     with tarfile.open(tar_path) as archive:
         for member in archive.getmembers():
