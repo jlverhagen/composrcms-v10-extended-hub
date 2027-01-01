@@ -39,7 +39,7 @@ def main():
         run, result = run_probe(probe, core, scratch)
         (output / 'native.stdout').write_text(run.stdout)
         assert run.returncode == 0 and not result['harness_failures'], result
-        assert result['compatibility_accepted'] is False and len(result['observed_unsupported_behaviors']) == 6, result
+        assert result['compatibility_accepted'] is False, result
         transforms = []
         for path in sorted(scratch.glob('*.php')):
             run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -48,7 +48,26 @@ def main():
         result['transformed_syntax'] = transforms
     historical = '3f41d3445b33ee4ad2fcffd5035cf76b38621ab1'
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert changed == [], changed
+    # Keep the historical negative controls. Only accept the reviewed repair files
+    # and a matching probe as an alternative, without changing publication policy.
+    candidate = {
+        'lang_custom/EN/workflows.ini': '2af0b6fe6bd5599081383bd52d4fe778761d8083',
+        'sources_custom/workflows.php': 'a4ec67d9af4e934af631cb3b1d3b1441099e448f',
+        'sources_custom/workflows2.php': '2466d2f86fae736cc6bdaa60248f92540211ba3c',
+        'adminzone/pages/modules_custom/admin_workflow.php': '0fca9102b77ea09f348f03c4f962925ffa24ccd0',
+        'docs/extended/probes/workflows-diagnostic.php': '62810be22c4f12b44c9ba2f30225e8637af07cc9',
+        'sources_custom/galleries2.php': '1f64977be661a02fc321491a63ea4bb9d4bc0639'
+}
+    if changed:
+        assert set(changed) == set(candidate) - {str(probe.relative_to(core))}, changed
+        for path, expected in candidate.items():
+            actual = subprocess.check_output(['git', '-C', str(core), 'hash-object', '--', path], text=True).strip()
+            assert actual == expected, path
+        assert result['observed_unsupported_behaviors'] == [], result
+        assert result['cases'] >= 56 and result['assertions'] >= 249, result
+        assert len(transforms) == 3 and all(t['syntax_ok'] for t in transforms), transforms
+    else:
+        assert len(result['observed_unsupported_behaviors']) == 6, result
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -66,7 +85,7 @@ def main():
     result.update(core_commit=source_pin, syntax_checks=len(php_files), package_built=False, published=False,
                   maintenance_decision='owner_excluded_pending_repair_or_replacement', publication_rejected=True,
                   core_export_fixture_processes=3, diagnostic_only=True, reviewed_selection_unchanged=True,
-                  source_unchanged_from=historical,
+                  source_unchanged_from=None if changed else historical, changed_payloads=changed,
                   source_sha256={p: hashlib.sha256((core / p).read_bytes()).hexdigest() for p in files})
     (output / 'summary.json').write_text(json.dumps(result, indent=2) + '\n')
     print('WORKFLOWS_DIAGNOSTIC_SUMMARY ' + json.dumps(result))
