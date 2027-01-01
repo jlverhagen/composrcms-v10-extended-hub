@@ -28,7 +28,13 @@ def main():
     probe = core / 'docs/extended/probes/youtube-channel-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/youtube_channel_integration_block.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1].split(');', 1)[0])
-    assert len(files) == len(set(files)) == 12
+    extra = {'sources_custom/youtube_channel.php', 'sources_custom/hooks/systems/cron/youtube_channel.php', 'themes/default/javascript_custom/youtube_channel.js'}
+    modern = 'sources_custom/youtube_channel.php' in files
+    original_probe = probe
+    if modern:
+        assert extra <= set(files)
+        probe = core / 'docs/extended/probes/youtube-channel-cron.php'
+    assert len(files) == len(set(files)) == (15 if modern else 12)
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -51,17 +57,20 @@ def main():
     assert run.returncode == 0 and not templates['failures'], templates
     result['native_tempcode'] = templates
     historical = 'd1b0949e895b226f2e2f9b995bb1279127cd6e5f'
-    changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'sources_custom/blocks/youtube_channel.php', 'themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl'}, changed
+    changed = [p for p in files if p in extra or (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
+    expected = {'sources_custom/blocks/youtube_channel.php', 'themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL_STYLE.tpl'}
+    if modern:
+        expected.update(extra | {registry, 'lang_custom/EN/youtube_channel.ini', 'themes/default/templates_custom/BLOCK_YOUTUBE_CHANNEL.tpl'})
+    assert set(changed) == expected, changed
     with tempfile.TemporaryDirectory(prefix='youtube-baseline-') as temp:
         baseline = Path(temp)
         for path in files:
-            if path.endswith(('.php', '.tpl')):
+            if path not in extra and path.endswith(('.php', '.tpl')):
                 dest = baseline / path
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
         old_vectors = baseline / 'vectors.json'
-        run, old = probe_json(probe, old_vectors, baseline)
+        run, old = probe_json(original_probe, old_vectors, baseline)
         (output / 'baseline.stdout').write_text(run.stdout)
         names = {f['case'] for f in old['failures']}
         assert run.returncode != 0 and {'empty playlist', 'missing snippet thumbnails', 'invalid duration 1', 'malformed statistics'} <= names, old
@@ -87,7 +96,7 @@ def main():
     run = subprocess.run(['php', str(repo / 'hub/publisher/build_addon_tars.php'), str(core), str(tars), 'youtube_channel_integration_block'], text=True, capture_output=True)
     (output / 'package.stdout').write_text(run.stdout)
     assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
-    tar_path = tars / 'youtube_channel_integration_block-10.x.tar'
+    tar_path = tars / 'youtube_channel_integration_block-10.01.x.tar' if modern else tars / 'youtube_channel_integration_block-10.x.tar'
     found = []
     with tarfile.open(tar_path) as archive:
         for member in archive.getmembers():
@@ -97,7 +106,7 @@ def main():
                 found.append(member.name)
     assert set(found) == set(files)
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=12, changed_payloads=changed,
+                  syntax_checks=len(php_files), package_payloads=len(files), changed_payloads=changed,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     if result['php'].startswith('8.2.') and not (output.parent / 'reviewed-candidate/catalogue.json').is_file():
         full = output.parent / 'reviewed-candidate'
