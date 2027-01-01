@@ -40,6 +40,14 @@ def main():
     historical = '70854c97d3012897f8d03c26c01c524d17f76b5a'
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
     expected_changed = {'sources_custom/hooks/systems/symbols/STATE_CODE_TO_NAME.php', 'sources_custom/hooks/systems/symbols/STATE_NAME_TO_CODE.php'}
+    fields = probe.with_name('world-regions-fields.php')
+    if fields.is_file():
+        location = 'sources_custom/locations.php'
+        assert subprocess.check_output(['git', '-C', str(core), 'hash-object', location], text=True).strip() == 'd783c228c2a7baeecc01e247b81f8600392ec5ec'
+        expected_changed.add(location)
+        check = subprocess.run(['php', str(fields), str(core)], text=True, capture_output=True)
+        assert check.returncode == 0 and not check.stderr and 'repeated field creation passed' in check.stdout, check
+        result['field_fixture'] = check.stdout.strip()
     assert set(changed) == expected_changed, changed
     with tempfile.TemporaryDirectory(prefix='world-regions-baseline-') as temp:
         baseline = Path(temp)
@@ -53,7 +61,7 @@ def main():
         assert run.returncode != 0 and {f['case'] for f in old['failures']} == expected_failures, old
         assert all('rawurlencode(): Passing null' in f['error'] for f in old['failures'] if 'direct' not in f['case']), old
     result['baseline_failures'] = old['failures']
-    php_files = [core / p for p in files if p.endswith('.php')] + [probe]
+    php_files = [core / p for p in files if p.endswith('.php')] + [probe] + ([fields] if fields.is_file() else [])
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
         assert run.returncode == 0 and not run.stderr, (path, run.stdout, run.stderr)
