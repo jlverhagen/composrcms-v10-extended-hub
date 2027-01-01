@@ -203,7 +203,7 @@ foreach (array_unique($ids) as $id) {
 
         // Reviewed revisions retain the CMS series filename. create_addon
         // records the actual revision in addon.inf for upgrade detection.
-        $revisions = array('referrals' => '10.05', 'stealr' => '10.01', 'translation' => '10.01', 'transliteration' => '10.01', 'youtube_channel_integration_block' => '10.01');
+        $revisions = array('community_billboard' => '10.01', 'referrals' => '10.05', 'stealr' => '10.01', 'translation' => '10.01', 'transliteration' => '10.01', 'youtube_channel_integration_block' => '10.01');
         $filename = (isset($revisions[$id]) && strval($info['version']) === $revisions[$id])
             ? $id . '-10.x.tar'
             : $id . '-' . get_version_branch(floatval($info['version'])) . '.tar';
