@@ -51,11 +51,11 @@ def main():
     # Keep the historical negative controls. Only accept the reviewed repair files
     # and a matching probe as an alternative, without changing publication policy.
     candidate = {
-        'lang_custom/EN/workflows.ini': '27631b51227b687c0439e4cf7cc0f86654d7882e',
-        'sources_custom/workflows.php': '990d3edfff2ba68ff2c9bed2a50ccb2a9ede509d',
+        'lang_custom/EN/workflows.ini': '1d4dd29bfe71680bd0068141d0143b3faa59ca57',
+        'sources_custom/workflows.php': '9ebe253a317d90e9339ca1302217d755af3549e2',
         'sources_custom/workflows2.php': '2466d2f86fae736cc6bdaa60248f92540211ba3c',
-        'adminzone/pages/modules_custom/admin_workflow.php': 'eb85a24131798efa35ebd8ce7016f59f24bcf5f8',
-        'docs/extended/probes/workflows-diagnostic.php': '8d82821f85def926e6230462cc4372da582a7b8d',
+        'adminzone/pages/modules_custom/admin_workflow.php': '9a65b815c3df8e3276edadf0314e31bd61eb3557',
+        'docs/extended/probes/workflows-diagnostic.php': 'a6af3c22c3126eae158f0f483a5f64ae577b959c',
         'sources_custom/galleries2.php': '1f64977be661a02fc321491a63ea4bb9d4bc0639'
 }
     if changed:
@@ -64,7 +64,7 @@ def main():
             actual = subprocess.check_output(['git', '-C', str(core), 'hash-object', '--', path], text=True).strip()
             assert actual == expected, path
         assert result['observed_unsupported_behaviors'] == [], result
-        assert result['cases'] >= 64 and result['assertions'] >= 270, result
+        assert result['cases'] >= 69 and result['assertions'] >= 306, result
         assert len(transforms) == 3 and all(t['syntax_ok'] for t in transforms), transforms
     else:
         assert len(result['observed_unsupported_behaviors']) == 6, result
