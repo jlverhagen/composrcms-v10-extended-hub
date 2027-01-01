@@ -47,6 +47,7 @@ def main():
             'adminzone/pages/modules_custom/admin_community_billboard.php',
             'sources_custom/hooks/blocks/main_staff_checklist/community_billboard.php',
             'lang_custom/EN/community_billboard.ini',
+            'sources_custom/hooks/systems/notifications/pointstore_request_community_billboard.php',
             'sources_custom/hooks/systems/addon_registry/community_billboard.php',
         })
     assert set(changed) == expected_changed, changed
