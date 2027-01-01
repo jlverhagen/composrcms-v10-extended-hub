@@ -40,6 +40,15 @@ def main():
     historical = '3906e274f7d632f42b0d3e49f6c31b77dd8d83bd'
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
     expected_changed = {'sources_custom/hooks/systems/symbols/COMMUNITY_BILLBOARD.php', 'sources_custom/hooks/modules/pointstore/community_billboard.php'}
+    modern = 'billboard_orders' in (core / 'adminzone/pages/modules_custom/admin_community_billboard.php').read_text()
+    if modern:
+        expected_changed.update({
+            'sources_custom/community_billboard.php',
+            'adminzone/pages/modules_custom/admin_community_billboard.php',
+            'sources_custom/hooks/blocks/main_staff_checklist/community_billboard.php',
+            'lang_custom/EN/community_billboard.ini',
+            'sources_custom/hooks/systems/addon_registry/community_billboard.php',
+        })
     assert set(changed) == expected_changed, changed
     with tempfile.TemporaryDirectory(prefix='community-billboard-baseline-') as temp:
         baseline = Path(temp)
@@ -47,7 +56,15 @@ def main():
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
-        run, old = run_probe(probe, core, baseline)
+        legacy_probe = probe
+        if modern:
+            # The historical control predates the order ledger and duration editing.
+            legacy_probe = baseline / probe.name
+            legacy_probe.write_bytes(subprocess.check_output([
+                'git', '-C', str(core), 'show',
+                'ccd71b1463c9bd1b4ff9e8cf61220839c25a2951:' + probe.relative_to(core).as_posix(),
+            ]))
+        run, old = run_probe(legacy_probe, core, baseline)
         (output / 'baseline.stdout').write_text(run.stdout)
         assert run.returncode != 0 and len(old['failures']) == 14, old
         count_errors = [f for f in old['failures'] if f['case'].startswith('symbol suppressed query failure')]
