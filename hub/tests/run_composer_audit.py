@@ -1,4 +1,4 @@
-"""Composer bridge synthetic startup, native SPL and unchanged package checks."""
+"""Composer bridge synthetic startup, native SPL and site-owned manifest and package checks."""
 import argparse
 import hashlib
 import json
@@ -13,7 +13,10 @@ import tempfile
 
 def run_probe(probe, root, scratch):
     run = subprocess.run(['php', '-d', 'display_errors=stderr', str(probe), str(root), str(scratch)], text=True, capture_output=True)
-    assert not run.stderr, (run.stdout, run.stderr)
+    errors = run.stderr.splitlines()
+    for kind in ('ParseError', 'RuntimeException'):
+        assert errors.count(f'Composr Composer bridge: root loader failed ({kind})') == 4, errors
+    assert len(errors) == 8, errors
     return run, json.loads(run.stdout)
 
 
@@ -28,7 +31,7 @@ def main():
     probe = core / 'docs/extended/probes/composer-isolated.php'
     registry = 'sources_custom/hooks/systems/addon_registry/composer.php'
     files = re.findall(r"'([^']+)'", (core / registry).read_text().split('function get_file_list()')[1].split(');', 1)[0])
-    assert len(files) == len(set(files)) == 3
+    assert files == [registry, 'sources_custom/hooks/systems/startup/composer.php']
     source_pin = subprocess.check_output(['git', '-C', str(core), 'rev-parse', 'HEAD'], text=True).strip()
     snapshot_mtime = int(subprocess.check_output(['git', '-C', str(core), 'show', '-s', '--format=%ct', 'HEAD'], text=True))
     for path in files:
@@ -40,7 +43,7 @@ def main():
     assert run.returncode == 0 and not result['failures'], result
     historical = 'e9a5b1c144a7589db46e42a835fdc3dc9d17d214'
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert changed == [], changed
+    assert changed == files, changed
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
@@ -53,6 +56,8 @@ def main():
     tar_path = tars / 'composer-10.x.tar'
     found = []
     with tarfile.open(tar_path) as archive:
+        assert sorted(archive.getnames()) == sorted(files + ['addon.inf'])
+        assert b'version="10.01"' in archive.extractfile('addon.inf').read()
         for member in archive.getmembers():
             if member.isfile() and member.name != 'addon.inf':
                 assert member.name in files and member.name not in found
@@ -60,7 +65,7 @@ def main():
                 found.append(member.name)
     assert set(found) == set(files)
     result.update(core_commit=source_pin, snapshot_mtime_epoch=snapshot_mtime,
-                  syntax_checks=len(php_files), package_payloads=3, changed_payloads=changed,
+                  syntax_checks=len(php_files), package_payloads=len(files), changed_payloads=changed,
                   package_sha256=hashlib.sha256(tar_path.read_bytes()).hexdigest(), published=False)
     if result['php'].startswith('8.2.') and not (output.parent / 'reviewed-candidate/catalogue.json').is_file():
         full = output.parent / 'reviewed-candidate'
