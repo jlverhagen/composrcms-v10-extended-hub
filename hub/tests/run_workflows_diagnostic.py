@@ -52,10 +52,10 @@ def main():
     # and a matching probe as an alternative, without changing publication policy.
     candidate = {
         'lang_custom/EN/workflows.ini': '8e1dfdea96fc2f20723760e5055fdb32d3500226',
-        'sources_custom/workflows.php': '0c1f474e93950dd43af2b12ff84f919c9dc93b51',
+        'sources_custom/workflows.php': 'ecb1a60c28640cfa5474fb88f3415f6d869442fe',
         'sources_custom/workflows2.php': '2466d2f86fae736cc6bdaa60248f92540211ba3c',
         'adminzone/pages/modules_custom/admin_workflow.php': '9afdab7f6b428e31b9fa0bd1fa7047be6abda4a2',
-        'docs/extended/probes/workflows-diagnostic.php': '07098c676a0ea2e4a3bf7c24dcf8c98994267f3f',
+        'docs/extended/probes/workflows-diagnostic.php': '6c9ef8a40ca1e12cf4de45159b4551a0b7aa1d33',
         'sources_custom/galleries2.php': '1f64977be661a02fc321491a63ea4bb9d4bc0639'
 }
     if changed:
@@ -64,7 +64,7 @@ def main():
             actual = subprocess.check_output(['git', '-C', str(core), 'hash-object', '--', path], text=True).strip()
             assert actual == expected, path
         assert result['observed_unsupported_behaviors'] == [], result
-        assert result['cases'] >= 76 and result['assertions'] >= 352, result
+        assert result['cases'] >= 78 and result['assertions'] >= 370, result
         assert len(transforms) == 3 and all(t['syntax_ok'] for t in transforms), transforms
     else:
         assert len(result['observed_unsupported_behaviors']) == 6, result
