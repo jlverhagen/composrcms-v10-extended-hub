@@ -60,6 +60,54 @@ class Replica(unittest.TestCase):
     def pull(self, clock=time.time):
         return sync(self.root, self.pin, lambda url, cap: self.files[url], clock)
 
+    def stage(self, enable=True):
+        from update_canonical_catalogue import stage_candidate
+        pin = 'a' * 40
+        selection = dict(schema_version=1, reviewed_core_commit=pin, addons=[dict(id='fixture')])
+        info = dict(core_commit=pin, reviewed_core_commit=pin, tag=self.tag, catalogue_signed=False,
+                    catalogue_source_id='extended-hub', addon_ids=['fixture'])
+        snapshot = dict(schema_version=1, manifest_base64=base64.b64encode(self.files[RAW + '/addons.json']).decode(),
+                        signature=json.loads(self.files[RAW + '/addons.sig.json']))
+        return stage_candidate(self.work, snapshot, selection, info, self.pin, enable,
+                               lambda url, cap: self.files[url])
+
+    def checkout(self):
+        self.work = self.root / 'checkout'
+        self.work.mkdir()
+        for name in ['addons.json', 'addons.sig.json']:
+            (self.work / name).write_bytes(self.files[RAW + '/' + name])
+
+    def test_first_inventory_without_pair_diff(self):
+        self.checkout()
+        self.assertIsNone(self.stage(False))
+        target = self.stage()
+        self.assertEqual(target.read_bytes(), self.files[self.sums])
+        del self.files[self.url]
+        self.cat['issued_at'] += 1
+        self.sign()
+        self.assertEqual(self.stage(False), target)
+        self.assertEqual((self.work / 'addons.json').read_bytes(), self.files[RAW + '/addons.json'])
+
+    def test_failed_release_preserves_pair(self):
+        self.checkout()
+        old = {p: p.read_bytes() for p in self.work.iterdir()}
+        self.cat['issued_at'] += 1
+        self.sign()
+        self.files[self.url] = b'bad archive'
+        with self.assertRaises(ValueError):
+            self.stage()
+        self.assertEqual(old, {p: p.read_bytes() for p in self.work.iterdir()})
+
+    def test_immutable_release(self):
+        self.checkout()
+        target = self.stage()
+        self.cat['issued_at'] += 1
+        self.entry['sha256'] = '0' * 64
+        self.sign()
+        with self.assertRaisesRegex(ValueError, 'immutable'):
+            self.stage(False)
+        self.assertEqual(target.read_bytes(), self.files[self.sums])
+
     def test_atomic(self):
         old = self.pull()
         current = self.root / 'current'

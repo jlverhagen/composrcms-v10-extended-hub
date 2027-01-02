@@ -15,12 +15,14 @@ on:
       - 'hub/publisher/update_canonical_catalogue.py'
       - 'hub/publisher/sync_pilot_catalogues.py'
       - 'hub/tests/test_canonical_catalogue.py'
+      - 'hub/publisher/github_authority.py'
+      - 'hub/publisher/test_github_authority.py'
 
 permissions:
   contents: read
 
 concurrency:
-  group: canonical-catalogue-publication
+  group: canonical-catalogue-publication${{ github.event_name == 'pull_request' && github.ref || '' }}
   cancel-in-progress: false
 
 jobs:
@@ -36,9 +38,10 @@ jobs:
         run: |
           python3 -m unittest discover -s hub/tests -p test_canonical_catalogue.py
           python3 -m unittest discover -s hub/tests -p test_pilot_catalogue_sync.py
+          python3 hub/publisher/test_github_authority.py -v
 
   publish:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: ubuntu-latest
     permissions:
@@ -52,19 +55,28 @@ jobs:
       - name: Install verifier dependencies
         run: python3 -m pip install 'cryptography>=42' 'jsonschema>=4,<5'
       - name: Verify public signed snapshot against existing key and current reviewed selection
+        env:
+          ENABLE_INVENTORY: ${{ vars.EXTENDED_GITHUB_INVENTORY }}
         run: |
-          python3 hub/publisher/update_canonical_catalogue.py \
+          set -euo pipefail
+          flags=()
+          if [[ "$ENABLE_INVENTORY" == true ]]; then flags+=(--enable-inventory); fi
+          python3 hub/publisher/update_canonical_catalogue.py "${flags[@]}" \
             --snapshot-url https://composr.duckdns.org/extended-mirror/addons/reviewed/canonical-snapshot.json
       - name: Publish only verified canonical metadata
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if git diff --quiet -- hub/manifests/addons.json hub/manifests/addons.sig.json; then
+          paths=(hub/manifests/addons.json hub/manifests/addons.sig.json)
+          tag=$(python3 -c 'import json; print(json.load(open("hub/manifests/addons.json"))["addons"][0]["download_url"].split("/")[-2])')
+          sums="hub/manifests/releases/$tag/SHA256SUMS"
+          if [[ -f "$sums" ]]; then paths+=("$sums"); fi
+          git add -- "${paths[@]}"
+          if git diff --cached --quiet; then
             echo 'Canonical catalogue is current.'
             exit 0
           fi
-          git add -- hub/manifests/addons.json hub/manifests/addons.sig.json
           git -c user.name='Composr Catalogue Publisher' -c user.email='composr-catalogue@users.noreply.github.com' \
             commit -m 'Renew verified signed canonical addon catalogue'
           gh auth setup-git
