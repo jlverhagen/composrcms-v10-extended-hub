@@ -60,7 +60,8 @@ def main():
         assert run.returncode != 0 and len(old['failures']) >= 10, old
         assert any('TypeError:' in f['error'] for f in old['failures']), old
     changed = [p for p in original if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {registry, 'sources_custom/translation.php'}, changed
+    assert set(changed) == {registry, 'sources_custom/translation.php',
+                            'sources_custom/hooks/systems/symbols/PROVIDE_WITH_TRANSLATION.php'}, changed
     changed.extend(sorted(added))
     php_files = [core / p for p in files if p.endswith('.php')] + [probe]
     for path in php_files:
