@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the VPS's public signed snapshot before updating the two canonical files."""
+"""Verify the VPS's public signed snapshot before updating canonical catalogue and optional release inventory."""
 import argparse
 import base64
 import json
@@ -40,10 +40,45 @@ def accept_snapshot(snapshot, selection, info, pin, previous, previous_signature
     return payload, (json.dumps(signature, sort_keys=True, separators=(',', ':')) + '\n').encode()
 
 
+def stage_candidate(manifests, snapshot, selection, info, pin, enable_inventory, get=None):
+    from github_authority import fetch, inventory, verify_archive, MAX_ARCHIVE_BYTES
+    from tempfile import TemporaryDirectory
+
+    manifest, signature = accept_snapshot(snapshot, selection, info, pin,
+        (manifests / 'addons.json').read_bytes(), json.loads((manifests / 'addons.sig.json').read_bytes()))
+    current = json.loads(manifest)
+    tag, sums = inventory(current)
+    releases = manifests / 'releases'
+    target = releases / tag / 'SHA256SUMS'
+    if releases.is_symlink() or target.parent.is_symlink() or target.is_symlink():
+        raise ValueError('unexpected inventory symlink')
+    if target.exists():
+        if target.read_bytes() != sums:
+            raise ValueError('immutable inventory differs from the signed release')
+    elif enable_inventory or releases.exists():
+        # Only the initial promotion of each release needs all its archives.
+        # Renewals still compare the entire signed projection to the committed inventory.
+        with TemporaryDirectory() as folder:
+            for entry in current['addons']:
+                archive = Path(folder) / (entry['id'] + '-10.x.tar')
+                archive.write_bytes((get or fetch)(entry['download_url'], MAX_ARCHIVE_BYTES))
+                verify_archive(entry, Path(folder))
+                archive.unlink()
+        verify_pair(manifest, json.loads(signature), pin)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with target.open('xb') as stream:
+            stream.write(sums)
+    # The workflow publishes the staged paths together in a single guarded Git commit.
+    (manifests / 'addons.json').write_bytes(manifest)
+    (manifests / 'addons.sig.json').write_bytes(signature)
+    return target if target.exists() else None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--snapshot-url', required=True)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument('--enable-inventory', action='store_true')
     args = parser.parse_args()
     root = args.root
     manifests = root / 'hub/manifests'
@@ -58,11 +93,9 @@ def main():
         raise ValueError('invalid release tag')
     info = json.loads(get_url(f'{BASE}/{tag}/build-info.json', 2097152))
     selection = json.loads((manifests / 'reviewed-addons.json').read_bytes())
-    manifest, signature = accept_snapshot(snapshot, selection, info, pin,
-        (manifests / 'addons.json').read_bytes(), json.loads((manifests / 'addons.sig.json').read_bytes()))
-    # No writes occur until all signature, freshness, membership, release pin and rollback gates pass.
-    (manifests / 'addons.json').write_bytes(manifest)
-    (manifests / 'addons.sig.json').write_bytes(signature)
+    target = stage_candidate(manifests, snapshot, selection, info, pin, args.enable_inventory)
+    if target:
+        print(f'Verified inventory: {target.relative_to(root)}')
     print(f'Canonical extended-hub verified: {len(catalogue["addons"])} addons; {tag}')
 
 
