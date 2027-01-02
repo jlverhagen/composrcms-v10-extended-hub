@@ -1,7 +1,6 @@
 """Offline checksum preparation and opt-in pull-only archive replication (#288)."""
 import argparse
 import fcntl
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -53,7 +52,10 @@ def prepare(manifests, archives, pin):
     raw = (manifests / 'addons.json').read_bytes()
     if len(raw) > MAX_CATALOGUE_BYTES:
         raise ValueError('oversized catalogue')
-    cat = verify_pair(raw, json.loads((manifests / 'addons.sig.json').read_bytes()), pin)
+    sig = (manifests / 'addons.sig.json').read_bytes()
+    if len(sig) > 4096:
+        raise ValueError('oversized signature')
+    cat = verify_pair(raw, json.loads(sig), pin)
     tag, sums = inventory(cat)
     for entry in cat['addons']:
         verify_archive(entry, archives)
@@ -92,13 +94,16 @@ def sync(root, pin, get=fetch, clock=time):
     with (root / 'sync.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         raw = get(RAW + '/addons.json', MAX_CATALOGUE_BYTES)
-        sig = get(RAW + '/addons.sig.json', 16384)
+        sig = get(RAW + '/addons.sig.json', 4096)
         cat = verify_pair(raw, json.loads(sig), pin, int(clock()))
+        if len(sig) > 4096:
+            raise ValueError('oversized signature')
         tag, expected = inventory(cat)
         sums = get(f'{RAW}/releases/{tag}/SHA256SUMS', MAX_CATALOGUE_BYTES)
         if sums != expected:
             raise ValueError('GitHub checksum mismatch')
         current = root / 'current'
+        reusable = None
         if current.is_symlink():
             previous = (current / 'addons.json').read_bytes()
             old_sig = json.loads((current / 'addons.sig.json').read_bytes())
@@ -108,6 +113,17 @@ def sync(root, pin, get=fetch, clock=time):
             old_tag, old_sums = inventory(old)
             if old_tag == tag and old_sums != sums:
                 raise ValueError('release changed')
+            if old_tag == tag:
+                reusable = current / 'archives' / tag
+                try:
+                    for entry in cat['addons']:
+                        verify_archive(entry, reusable)
+                except (ValueError, OSError):
+                    reusable = None
+                if (reusable and previous == raw and (current / 'addons.sig.json').read_bytes() == sig
+                        and (current / 'SHA256SUMS').read_bytes() == sums):
+                    verify_pair(raw, json.loads(sig), pin, int(clock()))
+                    return current.resolve()
         elif current.exists() or any(root.glob('generation-*')):
             raise ValueError('missing or invalid current link; inspect prior generations')
         stage = Path(tempfile.mkdtemp(prefix='staging-', dir=root))
@@ -115,7 +131,10 @@ def sync(root, pin, get=fetch, clock=time):
         folder.mkdir(parents=True)
         for entry in cat['addons']:
             path = folder / (entry['id'] + '-10.x.tar')
-            path.write_bytes(get(entry['download_url'], MAX_ARCHIVE_BYTES))
+            if reusable:
+                os.link(reusable / path.name, path)
+            else:
+                path.write_bytes(get(entry['download_url'], MAX_ARCHIVE_BYTES))
             verify_archive(entry, folder)
         for name, data in [('addons.json', raw), ('addons.sig.json', sig), ('SHA256SUMS', sums)]:
             (stage / name).write_bytes(data)

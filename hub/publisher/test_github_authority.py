@@ -64,7 +64,8 @@ class Replica(unittest.TestCase):
         old = self.pull()
         current = self.root / 'current'
         self.assertEqual((current / 'archives' / self.tag / self.name).read_bytes(), self.files[self.url])
-        for url, error in [(self.url, ValueError), (self.sums, ValueError), (RAW + '/addons.json', InvalidSignature)]:
+        self.assertEqual(self.pull(), old)
+        for url, error in [(self.sums, ValueError), (RAW + '/addons.json', InvalidSignature)]:
             self.files[url] += b'x'
             with self.assertRaises(error):
                 self.pull()
@@ -76,6 +77,20 @@ class Replica(unittest.TestCase):
         self.assertNotEqual(old, new)
         self.assertEqual(current.resolve(), new)
         self.assertEqual((current / 'addons.sig.json').read_bytes(), self.files[RAW + '/addons.sig.json'])
+
+    def test_interruption(self):
+        old = self.pull()
+        self.tag = 'addons-2027.01.1-alpha.2'
+        self.cat['issued_at'] += 1
+        self.entry['download_url'] = f'{BASE}/{self.tag}/{self.name}'
+        self.sign()
+        self.files[f'{RAW}/releases/{self.tag}/SHA256SUMS'] = f'{self.digest}  {self.tag}/{self.name}\n'.encode()
+        self.files[self.entry['download_url']] = b'bad'
+        with self.assertRaises(ValueError):
+            self.pull()
+        self.assertEqual((self.root / 'current').resolve(), old)
+        self.files[self.entry['download_url']] = self.files[self.url]
+        self.assertNotEqual(self.pull(), old)
 
     def test_rollback(self):
         old = self.pull()
