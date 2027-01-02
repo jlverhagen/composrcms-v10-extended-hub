@@ -1,6 +1,6 @@
 # GitHub release checksums and archive replication (Core #288)
 
-Development only. These commands are independent of the active signer, pilot reconciliation and GitHub Actions. Do not point them at existing pilot roots or schedule them as part of testing.
+Use these commands privately before rollout. The canonical workflow now shares the release verification helpers. Do not point them at existing pilot roots or schedule them as part of testing.
 
 ## Release preparation
 
@@ -26,7 +26,7 @@ Expose only `current/archives/` through a read-only HTTPS alias with directory l
 
 ## Private tests
 
-Run `python hub/publisher/test_github_authority.py -v`. Six offline tests exercise preparation, signature and inventory failures, exact replica copies, stale and equal-time changes, bad versions, unexpected origins, mid-sync expiry, interrupted release replacement and recovery. For Core interoperation run the following from hub/publisher with a new private destination, then pass that destination to Core's hub-replica-288.php probe. The private key exists only in memory.
+Run `python hub/publisher/test_github_authority.py -v`. Nine offline tests exercise preparation, signature and inventory failures, exact replica copies, stale and equal-time changes, bad versions, unexpected origins, mid-sync expiry, interrupted release replacement and recovery. For Core interoperation run the following from hub/publisher with a new private destination, then pass that destination to Core's hub-replica-288.php probe. The private key exists only in memory.
 
 ```python
 import json, shutil
@@ -38,3 +38,13 @@ case.pull()
 shutil.copytree(case.root, '/private/replica-fixture', symlinks=True)
 case.doCleanups()
 ```
+
+## Canonical workflow rollout
+
+The canonical workflow validates pull requests and relevant main pushes without running its publication job. The existing scheduled and manually dispatched main runs keep their signature, expiry, reviewed selection, release pin, rollback and branch-head checks. The signing source and schedule are unchanged. Initial inventory creation requires separate release approval. Until then leave the repository variable `EXTENDED_GITHUB_INVENTORY` unset and do not manually populate the releases directory.
+
+After approval, set that variable to the literal string `true` for the first inventory-enabled canonical run. On first promotion the updater verifies every release archive against the signed catalogue and internal metadata before writing the new inventory. Existing inventories must match byte for byte. The presence of the releases directory keeps subsequent releases subject to the same gate even if the variable is cleared. A failed download or conflicting checksum stops promotion. Retain the previous Git commit and retry after correcting the source. Never rewrite an immutable inventory to fix a changed asset.
+
+The job stages only the verified pair and its exact release inventory. An initially missing inventory is committed even when the pair is unchanged. Once the inventory is present, identical renewals skip redundant archive downloads. Confirm all three GitHub paths and the Git tree before enabling pull mirrors or opting clients into enforcement. Keep former pilots available pending live testing.
+
+Private validation at 7f478d71 passed 7 canonical tests, 10 pilot tests and 9 publisher/replica tests. A disposable Git index confirmed both the single new inventory and the three-file change without staging unrelated files. Core's https-288.py probe exercised the mirror and client over private TLS with synthetic assets. No live dispatch, production variable change or publication was part of acceptance.
