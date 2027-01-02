@@ -33,10 +33,28 @@ def main():
     for path in files:
         assert (core / path).is_file() and not (core / path).is_symlink()
         os.utime(core / path, (snapshot_mtime, snapshot_mtime))
-    with tempfile.TemporaryDirectory(prefix='reported-content-fixtures-') as temp:
-        run, result = run_probe(probe, core, Path(temp))
+    current = core / 'docs/extended/probes/reported-content-request.php'
+    run = subprocess.run(['php', '-d', 'display_errors=stderr', str(current)], text=True, capture_output=True)
     (output / 'native.stdout').write_text(run.stdout)
-    assert run.returncode == 0 and not result['failures'], result
+    assert run.returncode == 0 and not run.stderr, (run.stdout, run.stderr)
+    match = re.fullmatch(r'PASS (\S+) (\d+) report request cases\s*', run.stdout)
+    assert match and int(match[2]) >= 432, run.stdout
+    result = dict(php=match[1], cases=int(match[2]), failures=[])
+    schema = subprocess.run(['php', str(Path(__file__).with_name('report_schema_46.php')), str(core)],
+                            text=True, capture_output=True)
+    assert schema.returncode == 0 and not schema.stderr and schema.stdout.strip() == 'PASS schema 6', schema
+    result['schema'] = 6
+    # Reproduce both sides of the previous regression with its own schema-3 fixture.
+    with tempfile.TemporaryDirectory(prefix='reported-content-fixtures-') as temp:
+        previous = Path(temp) / 'previous'
+        for path in files + ['sources/content.php', probe.relative_to(core).as_posix()]:
+            dest = previous / path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show',
+                                                       '9f0fca284492f3d656dc9e29a62f0835649606f0:' + path]))
+        run, fixed = run_probe(previous / probe.relative_to(core), previous, Path(temp) / 'scratch')
+        assert run.returncode == 0 and not fixed['failures'], fixed
+        result['previous_cases'] = fixed['cases']
     historical = 'da77dc8ecfb3008173a3616004e450eab44832a8'
     with tempfile.TemporaryDirectory(prefix='reported-content-baseline-') as temp:
         baseline = Path(temp) / 'core'
@@ -51,8 +69,8 @@ def main():
         assert any('Undefined variable $member' in f['error'] for f in old['failures'])
         assert all(f['case'].startswith(('form ', 'guard ', 'registry/')) for f in old['failures']), old
     changed = [p for p in files if (core / p).read_bytes() != subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + p])]
-    assert set(changed) == {'sources_custom/hooks/systems/addon_registry/reported_content.php', 'site/pages/modules_custom/report_content.php'}, changed
-    php_files = [core / p for p in files if p.endswith('.php')] + [probe, core / 'sources/content.php']
+    assert set(changed) == {'lang_custom/EN/report_content.ini', 'sources_custom/hooks/systems/addon_registry/reported_content.php', 'site/pages/modules_custom/report_content.php'}, changed
+    php_files = [core / p for p in files if p.endswith('.php')] + [current, probe, core / 'sources/content.php']
     for path in php_files:
         run = subprocess.run(['php', '-l', str(path)], text=True, capture_output=True)
         assert run.returncode == 0 and not run.stderr, (path, run.stdout, run.stderr)

@@ -44,7 +44,12 @@ def main():
             dest = baseline / path
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(subprocess.check_output(['git', '-C', str(core), 'show', historical + ':' + path]))
-        run, old = run_probe(probe, baseline, Path(temp) / 'scratch')
+        # Keep the baseline on its original test vocabulary. The current probe
+        # above exercises newer features absent from the historical source.
+        original_probe = Path(temp) / probe.name
+        original_probe.write_bytes(subprocess.check_output([
+            'git', '-C', str(core), 'show', '9f0fca284492f3d656dc9e29a62f0835649606f0:' + probe.relative_to(core).as_posix()]))
+        run, old = run_probe(original_probe, baseline, Path(temp) / 'scratch')
         (output / 'baseline.stdout').write_text(run.stdout)
         assert run.returncode != 0 and len(old['failures']) == 1, old
         assert old['failures'][0]['case'] == 'no matching content null'
