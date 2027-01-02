@@ -201,6 +201,32 @@
                   }
                 }
               }
+            },
+            {
+              "properties": {
+                "version": {
+                  "const": "10.04"
+                },
+                "sha256": {
+                  "const": "c0bb9f4f45cbb9c5c5619040505483c88d9b525ad66dc4624096987fc678a4b8"
+                },
+                "extended_compatibility": {
+                  "const": {
+                    "distribution": "composrcms-v10-extended",
+                    "minimum": "2027.01.1-alpha.46",
+                    "maximum": "2027.01.1-alpha.46",
+                    "install_api": 1,
+                    "csv_stream_api": 1,
+                    "schema": 2,
+                    "scope": "export",
+                    "dependencies": [],
+                    "conflicts": [
+                      "excel_support",
+                      "sheet72_pack"
+                    ]
+                  }
+                }
+              }
             }
           ]
         },

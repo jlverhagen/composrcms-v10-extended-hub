@@ -80,8 +80,17 @@ class ReviewedSelectionTests(unittest.TestCase):
         for field in ('version', 'sha256', 'extended_compatibility'):
             self.assertFalse(validate({**entry, field: previous[field]}))
             self.assertFalse(validate({**previous, field: entry[field]}))
-        self.assertEqual(INFO['version'], '10.03')
-        self.assertEqual(COMPATIBILITY['minimum'], '2026.12.1-alpha.45')
+        previous = dict(entry, version='10.03',
+                        sha256='8b7b87e2fd7c830f955b891dbd2e6639f7d4becf2d9bf84df7ad23bb5208efac',
+                        extended_compatibility=dict(COMPATIBILITY, minimum='2026.12.1-alpha.45',
+                                                    maximum='2026.12.1-alpha.45'))
+        self.assertTrue(validate(previous))
+        for field in ('version', 'sha256', 'extended_compatibility'):
+            self.assertFalse(validate({**entry, field: previous[field]}))
+            self.assertFalse(validate({**previous, field: entry[field]}))
+        self.assertEqual(INFO['version'], '10.04')
+        self.assertEqual(DIGEST, 'c0bb9f4f45cbb9c5c5619040505483c88d9b525ad66dc4624096987fc678a4b8')
+        self.assertEqual(COMPATIBILITY['minimum'], '2027.01.1-alpha.46')
         self.assertEqual(COMPATIBILITY['maximum'], COMPATIBILITY['minimum'])
         for field in ('version', 'sha256', 'extended_compatibility'):
             self.assertFalse(validate({**entry, field: historical[field]}))
